@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1666" viewBox="0 0 1600 1666" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1666" fill="#fafaf9"/>
+<path d="M 360 833 C 430 833, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 136, 680 136" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 248, 680 248" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 349, 680 349" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 439, 680 439" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 540, 680 540" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 833 C 430 833, 440 646, 500 646" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 646 C 590 646, 590 711, 680 711" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 646 C 590 646, 590 812, 680 812" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 646 C 590 646, 590 913, 680 913" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 646 C 590 646, 590 1003, 680 1003" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 833 C 430 833, 440 1098, 500 1098" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 1098 C 590 1098, 590 1163, 680 1163" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1098 C 590 1098, 590 1253, 680 1253" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1098 C 590 1098, 590 1343, 680 1343" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1098 C 590 1098, 590 1433, 680 1433" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 833 C 430 833, 440 1528, 500 1528" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1528 C 590 1528, 590 1590, 680 1590" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="749" width="320" height="168" rx="16" fill="#1c1917"/>
+<text x="200" y="785" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">我 30 岁了。如果你 20 多</text>
+<text x="200" y="815" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">岁觉得迷茫，读这篇</text>
+<text x="200" y="847" font-size="16" fill="#d6d3d1" text-anchor="middle">别再找「学了就安全」的技能：先选一个</text>
+<text x="200" y="871" font-size="16" fill="#d6d3d1" text-anchor="middle">自己的东西做出来，探索和承诺同时发生</text>
+<text x="200" y="895" font-size="16" fill="#d6d3d1" text-anchor="middle">，迷茫才有出口。</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="100" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="100" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">确定性本来就是谎</text>
+<text x="700" y="145" font-size="15" fill="#44403c">稳定职业、保底工作、学了就赚钱的技能从来不存在，AI 只是把这件事放大；以为能「上岸躺平」是最大陷阱，不投入能量一切</text>
+<text x="700" y="167" font-size="15" fill="#44403c">都会散。</text>
+<rect x="680" y="198" width="880" height="100" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="198" width="6" height="100" rx="3" fill="#2563eb"/>
+<text x="700" y="229" font-size="17" font-weight="700" fill="#1c1917">迷茫是探索与承诺错位</text>
+<text x="700" y="257" font-size="15" fill="#44403c">借 Marcia 的框架：没探索没承诺是弥散，只承诺是早闭（接别人的路），只探索不承诺是延缓（教程地狱），探索后再承诺才</text>
+<text x="700" y="279" font-size="15" fill="#44403c">是达成。</text>
+<rect x="680" y="310" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="310" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="341" font-size="17" font-weight="700" fill="#1c1917">学习顺序反过来</text>
+<text x="700" y="369" font-size="15" fill="#44403c">先选要做的东西，再学做它需要的技能；先学完所有功能再想做什么，轮到真做时反而不知道做啥。</text>
+<rect x="680" y="400" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="400" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="431" font-size="17" font-weight="700" fill="#1c1917">心流需要自选目标</text>
+<text x="700" y="459" font-size="15" fill="#44403c">没事做时注意力会飘向焦虑；有自选目标、难度和技能匹配时人才进入心流，休息不等于无所事事。</text>
+<rect x="680" y="490" width="880" height="100" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="490" width="6" height="100" rx="3" fill="#2563eb"/>
+<text x="700" y="521" font-size="17" font-weight="700" fill="#1c1917">做构建者，不做齿轮或隐士</text>
+<text x="700" y="549" font-size="15" fill="#44403c">人要同时分化（变得独特）和整合（为更大东西贡献）；只整合是可替换的齿轮，只分化是没人看见的隐士，构建同时喂养两者</text>
+<text x="700" y="571" font-size="15" fill="#44403c">。</text>
+<rect x="500" y="626" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="653" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="672" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="672" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="703" font-size="17" font-weight="700" fill="#1c1917">Photoshop 与吉他类比</text>
+<text x="700" y="731" font-size="15" fill="#44403c">先学完所有工具再做图 vs 选一首歌逐个音学——类比生动，但只是经验之谈，无实测数据（经验）。</text>
+<rect x="680" y="762" width="880" height="100" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="762" width="6" height="100" rx="3" fill="#059669"/>
+<text x="700" y="793" font-size="17" font-weight="700" fill="#1c1917">Marcia 的身份状态框架</text>
+<text x="700" y="821" font-size="15" fill="#44403c">1960 年代访谈大学生得出的探索/承诺四分法，是成熟心理学框架，但从身份认同推到「只能创业」是作者的跳跃（经验+推测</text>
+<text x="700" y="843" font-size="15" fill="#44403c">）。</text>
+<rect x="680" y="874" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="874" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="905" font-size="17" font-weight="700" fill="#1c1917">Csikszentmihalyi 传呼机研究</text>
+<text x="700" y="933" font-size="15" fill="#44403c">人们工作时比休闲时更常进入心流，却仍想做别的事——有研究支撑，但「所以必须创业」不由它推出（实测支撑一半）。</text>
+<rect x="680" y="964" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="964" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="995" font-size="17" font-weight="700" fill="#1c1917">「$10m 一人公司」与推广</text>
+<text x="700" y="1023" font-size="15" fill="#44403c">作者自述经验，文中夹带自家 workshop 和 PDF 推广，无第三方验证（推测/立场）。</text>
+<rect x="500" y="1078" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="1105" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="1124" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1124" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1155" font-size="17" font-weight="700" fill="#1c1917">「只能创业」太绝对</text>
+<text x="700" y="1183" font-size="15" fill="#44403c">自选目标、心流、掌控感在很多职业形态里也能部分获得；把出口收窄到创业，可能正是卖课叙事的需要。</text>
+<rect x="680" y="1214" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1214" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1245" font-size="17" font-weight="700" fill="#1c1917">探索也要有预算</text>
+<text x="700" y="1273" font-size="15" fill="#44403c">延缓不全是坏事：没有期限和反馈的探索是逃避，有期限、有产出的探索是投资，区别在有没有真实反馈。</text>
+<rect x="680" y="1304" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1304" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1335" font-size="17" font-weight="700" fill="#1c1917">迁移到任何学习</text>
+<text x="700" y="1363" font-size="15" fill="#44403c">「先做东西再补技能」适用于语言、乐器、写作等一切技能型学习：作品是课程表，障碍是教材目录。</text>
+<rect x="680" y="1394" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1394" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1425" font-size="17" font-weight="700" fill="#1c1917">幸存者偏差</text>
+<text x="700" y="1453" font-size="15" fill="#44403c">讲「做自己的东西」的人多是做成的人；没做成的人的样本不在台面上，风险和本金约束被低估了。</text>
+<rect x="500" y="1508" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1535" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1554" width="880" height="72" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1554" width="6" height="72" rx="3" fill="#dc2626"/>
+<text x="700" y="1585" font-size="15" fill="#44403c">安全感不来自选对一条不会变的路，而来自快速学新东西、做出有价值之物的能力。方向不是想出来的，是在做一件具体东西的</text>
+<text x="700" y="1607" font-size="15" fill="#44403c">过程中被反馈修正出来的。</text>
+</svg>

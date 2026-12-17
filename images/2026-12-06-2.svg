@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1466" viewBox="0 0 1600 1466" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1466" fill="#fafaf9"/>
+<path d="M 360 733 C 430 733, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 125, 680 125" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 215, 680 215" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 305, 680 305" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 395, 680 395" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 485, 680 485" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 733 C 430 733, 440 580, 500 580" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 580 C 590 580, 590 645, 680 645" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 735, 680 735" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 825, 680 825" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 733 C 430 733, 440 920, 500 920" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 920 C 590 920, 590 985, 680 985" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 920 C 590 920, 590 1075, 680 1075" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 920 C 590 920, 590 1165, 680 1165" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 920 C 590 920, 590 1255, 680 1255" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 733 C 430 733, 440 1350, 500 1350" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1350 C 590 1350, 590 1401, 680 1401" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="664" width="320" height="138" rx="16" fill="#1c1917"/>
+<text x="200" y="700" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">如何构建常驻 Agent</text>
+<text x="200" y="732" font-size="16" fill="#d6d3d1" text-anchor="middle">常驻 agent 不是一直醒着，而是靠收件</text>
+<text x="200" y="756" font-size="16" fill="#d6d3d1" text-anchor="middle">箱、定时器、记忆、权限、发件箱五个组</text>
+<text x="200" y="780" font-size="16" fill="#d6d3d1" text-anchor="middle">件，睡了又醒、接着干。</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">区别在外围，不在核心</text>
+<text x="700" y="145" font-size="15" fill="#44403c">底层还是普通 agent 的循环，决定它何时醒、记住什么、怎么交付的，是外围架构。</text>
+<rect x="680" y="176" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="176" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="207" font-size="17" font-weight="700" fill="#1c1917">事件先入收件箱，别直连</text>
+<text x="700" y="235" font-size="15" fill="#44403c">事件源直接调用 agent 会并发打架、崩溃丢事件；先落持久收件箱再由 worker 取，状态才有权威来源。</text>
+<rect x="680" y="266" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="266" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="297" font-size="17" font-weight="700" fill="#1c1917">记忆只存查不到的</text>
+<text x="700" y="325" font-size="15" fill="#44403c">别处已有的存引用即可；用户指令、笔记、历史消息、任务进度才值得自己存。</text>
+<rect x="680" y="356" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="356" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="387" font-size="17" font-weight="700" fill="#1c1917">权限是风险最大的组件</text>
+<text x="700" y="415" font-size="15" fill="#44403c">每轮运行都握着用户权限且无人值守，所以凭据要外置代理注入，危险操作要审查或等批准。</text>
+<rect x="680" y="446" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="446" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="477" font-size="17" font-weight="700" fill="#1c1917">先安静，再赢得注意力</text>
+<text x="700" y="505" font-size="15" fill="#44403c">后台干活、只送结果；消息发多少靠评测调，宁可少发也别变噪声。</text>
+<rect x="500" y="560" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="587" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="606" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="606" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="637" font-size="17" font-weight="700" fill="#1c1917">Opus 5.5 成本降幅</text>
+<text x="700" y="665" font-size="15" fill="#44403c">长时程编码基准上每成功解决一个任务成本比 Opus 5 降 78%，一般负载降 40%——这是常驻 agent 回潮的经济前提。</text>
+<rect x="680" y="696" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="696" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="727" font-size="17" font-weight="700" fill="#1c1917">Claude Code 的现成做法</text>
+<text x="700" y="755" font-size="15" fill="#44403c">自动记忆文件、自动模式分类器、hook 延后工具调用，都是已在产品里跑的机制。</text>
+<rect x="680" y="786" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="786" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="817" font-size="17" font-weight="700" fill="#1c1917">收件箱单 worker 等最佳实践</text>
+<text x="700" y="845" font-size="15" fill="#44403c">快速确认、批量合并、同一收件箱只留一个活跃 worker，来自工程经验而非对照实验。</text>
+<rect x="500" y="900" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="927" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="946" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="946" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="977" font-size="17" font-weight="700" fill="#1c1917">主动的代价是失控面变大</text>
+<text x="700" y="1005" font-size="15" fill="#44403c">能自己醒来干活，也意味着没人看着时它也能闯祸；权限设计不是配角，是主线。</text>
+<rect x="680" y="1036" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1036" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1067" font-size="17" font-weight="700" fill="#1c1917">记忆的难点是遗忘</text>
+<text x="700" y="1095" font-size="15" fill="#44403c">存下来容易，过期条目怎么清、错误记忆怎么纠，才决定它会不会越用越糊涂——「做梦」整理正是补这一课。</text>
+<rect x="680" y="1126" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1126" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1157" font-size="17" font-weight="700" fill="#1c1917">这套结构像一家小公司</text>
+<text x="700" y="1185" font-size="15" fill="#44403c">收件箱是前台、定时器是日程、记忆是档案、权限是审批、发件箱是汇报——组织问题在 agent 身上重演。</text>
+<rect x="680" y="1216" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1216" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1247" font-size="17" font-weight="700" fill="#1c1917">值得怀疑：复杂度值不值</text>
+<text x="700" y="1275" font-size="15" fill="#44403c">五组件全套不便宜；任务若不需跨会话主动行动，普通一问一答可能更划算。</text>
+<rect x="500" y="1330" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1357" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1376" width="880" height="50" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1376" width="6" height="50" rx="3" fill="#dc2626"/>
+<text x="700" y="1407" font-size="15" fill="#44403c">让机器「常驻」靠的不是更强的模型，而是一套能醒、能记、能被约束、能汇报的规矩。自主性每多一分，护栏就要多一分。</text>
+</svg>

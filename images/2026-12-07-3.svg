@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1556" viewBox="0 0 1600 1556" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1556" fill="#fafaf9"/>
+<path d="M 360 778 C 430 778, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 125, 680 125" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 215, 680 215" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 305, 680 305" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 395, 680 395" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 485, 680 485" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 778 C 430 778, 440 580, 500 580" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 580 C 590 580, 590 645, 680 645" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 735, 680 735" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 825, 680 825" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 915, 680 915" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 778 C 430 778, 440 1010, 500 1010" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 1010 C 590 1010, 590 1075, 680 1075" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1165, 680 1165" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1255, 680 1255" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1345, 680 1345" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 778 C 430 778, 440 1440, 500 1440" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1440 C 590 1440, 590 1491, 680 1491" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="721" width="320" height="114" rx="16" fill="#1c1917"/>
+<text x="200" y="757" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">智能的两大前沿</text>
+<text x="200" y="789" font-size="16" fill="#d6d3d1" text-anchor="middle">光把模型做强不够，真正的竞争是：用多</text>
+<text x="200" y="813" font-size="16" fill="#d6d3d1" text-anchor="middle">便宜的智能，换多实在的成果。</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">两条前沿要一起推</text>
+<text x="700" y="145" font-size="15" fill="#44403c">一条是把智能做强，一条是拿智能去创造；只推前者，像修一条没目的地的铁路。</text>
+<rect x="680" y="176" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="176" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="207" font-size="17" font-weight="700" fill="#1c1917">智能是投入，不是成绩</text>
+<text x="700" y="235" font-size="15" fill="#44403c">该问的不是「能塞多少智能」，而是「这件事值得塞多少」——多了就是浪费。</text>
+<rect x="680" y="266" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="266" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="297" font-size="17" font-weight="700" fill="#1c1917">很多任务已经饱和</text>
+<text x="700" y="325" font-size="15" fill="#44403c">日常办公现有模型绰绰有余，再强的模型边际收益很小，用过头反而添安全风险。</text>
+<rect x="680" y="356" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="356" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="387" font-size="17" font-weight="700" fill="#1c1917">能力来自系统，不来自单个模型</text>
+<text x="700" y="415" font-size="15" fill="#44403c">评测、上下文、工具、反馈拼起来的系统，才决定最后能拿到什么成果。</text>
+<rect x="680" y="446" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="446" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="477" font-size="17" font-weight="700" fill="#1c1917">优势在模型之外</text>
+<text x="700" y="505" font-size="15" fill="#44403c">大家都能用同样的模型时，胜负在谁的评测、专有知识和反馈循环更扎实。</text>
+<rect x="500" y="560" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="587" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="606" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="606" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="637" font-size="17" font-weight="700" fill="#1c1917">联合利华贸易索赔系统</text>
+<text x="700" y="665" font-size="15" fill="#44403c">先用前沿模型建评测、收集数据，再优化开放权重模型，远低成本拿到相当结果。</text>
+<rect x="680" y="696" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="696" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="727" font-size="17" font-weight="700" fill="#1c1917">GitHub Copilot Fusion 登顶榜单</text>
+<text x="700" y="755" font-size="15" fill="#44403c">多模型协同以显著更低成本拿到前沿级编程表现，上周登顶 Artificial Analysis 编程 agent 榜。</text>
+<rect x="680" y="786" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="786" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="817" font-size="17" font-weight="700" fill="#1c1917">决策引擎毫秒级分类</text>
+<text x="700" y="845" font-size="15" fill="#44403c">范围明确的决策、路由、分类，高度优化的分类器成本只是大模型的一小部分。</text>
+<rect x="680" y="876" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="876" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="907" font-size="17" font-weight="700" fill="#1c1917">斯蒂格勒 1961 年信息经济学</text>
+<text x="700" y="935" font-size="15" fill="#44403c">信息搜得越多收益越递减——借来类比智能也要算边际成本与收益。</text>
+<rect x="500" y="990" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="1017" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="1036" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1036" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1067" font-size="17" font-weight="700" fill="#1c1917">便宜会催生新需求</text>
+<text x="700" y="1095" font-size="15" fill="#44403c">他提杰文斯悖论：智能越便宜，用得越多，原来不值得做的事变得值得——省钱和增长是一回事。</text>
+<rect x="680" y="1126" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1126" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1157" font-size="17" font-weight="700" fill="#1c1917">「最强」会变成一种懒</text>
+<text x="700" y="1185" font-size="15" fill="#44403c">什么都上最强模型，看似稳妥，其实是没想清任务；匹配比堆料更考验判断。</text>
+<rect x="680" y="1216" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1216" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1247" font-size="17" font-weight="700" fill="#1c1917">值得怀疑：谁来定义「成果」</text>
+<text x="700" y="1275" font-size="15" fill="#44403c">成本—成果框架假设成果可衡量；但很多价值（信任、品牌、长期能力）难量化，容易被框架挤掉。</text>
+<rect x="680" y="1306" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1306" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1337" font-size="17" font-weight="700" fill="#1c1917">可迁移到任何投入</text>
+<text x="700" y="1365" font-size="15" fill="#44403c">时间、注意力、预算都一样：问题不是投入越多越好，而是每一份投入换回了什么。</text>
+<rect x="500" y="1420" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1447" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1466" width="880" height="50" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1466" width="6" height="50" rx="3" fill="#dc2626"/>
+<text x="700" y="1497" font-size="15" fill="#44403c">别只盯着工具多强，要盯着它换回了什么成果、花了多少成本。能随时换掉某个模型还越做越好，才是真本事。</text>
+</svg>

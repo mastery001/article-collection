@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 团队怎么用 Artifacts · 文章收藏</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--line:#2c2f36;--accent:#7aa7ff;--card:#1c1f24;--code:#23262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{padding:32px 0 8px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.site-head h1{font-size:32px;margin:0 0 4px}
+.site-head p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .takeaway{margin:0;font-size:15.5px;line-height:1.7}
+.tags{margin-top:10px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 4px 0}
+h1.title{font-size:28px;line-height:1.4;margin:16px 0 8px}
+.subtitle{color:var(--muted);font-style:italic;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14.5px;line-height:1.9;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.meta .tag{margin-bottom:0}
+.takeaway-box{background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 28px}
+h2.sec{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h2{font-size:22px;margin:36px 0 12px;line-height:1.45}
+article h3{font-size:19px;margin:28px 0 10px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;border-radius:8px;display:block;margin:20px auto}
+article blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--line);color:var(--muted)}
+article code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:15px;word-break:break-all}
+article pre{background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
+article pre code{background:none;padding:0;font-size:14px;word-break:normal}
+article table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+article ul,article ol{padding-left:26px;margin:0 0 18px}
+article li{margin-bottom:6px}
+.mindmap img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mindmap figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+figure.mindmap{margin:0}
+.pager{display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;line-height:1.6}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager .dir{color:var(--muted);font-size:13px;display:block}
+.pager .spacer{flex:1}
+.back{font-size:15px}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 文章收藏</a>
+<h1 class="title">Claude Code 团队怎么用 Artifacts</h1>
+<p class="subtitle">How the Claude Code team uses Artifacts</p>
+<div class="meta">作者：Claude Code 团队（Anthropic）<br>原文日期：2026-12-16　收录日期：2026-12-17<br>原文链接：<a href="https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts" target="_blank" rel="noopener">https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts</a><br>译文来源：Muse 翻译（未找到现成全文中文翻译）<div class="tags"><span class="tag">Agent</span><span class="tag">Artifacts</span><span class="tag">工作方法</span></div></div>
+<div class="takeaway-box"><strong>一句话要点</strong>：做 artifact 前先问它能用多久：一次性的用完就扔，活的必须有负责人或定时刷新，不然就会变成没人敢信的旧页面。</div>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><a href="../images/2026-12-17-14.svg" target="_blank" rel="noopener"><img src="../images/2026-12-17-14.svg" alt="Claude Code 团队怎么用 Artifacts 思维导图"></a><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">总结</h2><article><p>Claude Code 团队把 artifact 分成两类：一次性的，为一次会议、评审或验证假设而做，用完就扔；活的，支撑持续工作，靠负责人、routine 定时刷新或连接器实时数据保持最新。判断标准只有一句：这东西能保持相关多久？文中例子很具体：10 月做的项目跟踪器一直被更新引用，同一天的会议简报开完会再没打开；验证假设的时间线只刷新一次；设计决策的「中途产物」用完后格式被存成 skill 复用。活的 artifact 的关键件是同一链接持续更新、显示上次刷新时间、存储默认上限 100MB。扔掉一次性 artifact 前，先看它的提示词或布局值不值得留。文中图片均为示意、无真实数据，这点作者自己注明了；本质是 Anthropic 讲自家用法，顺带介绍付费功能。</p></article>
+<h2 class="sec">中文全文</h2><article><p>今年 10 月，Claude Code 团队做了一个「项目跟踪器」（Project Tracker）artifact，分享给全队，里面放着团队的整体目标、里程碑、负责人和规则。同一天，我们又让 Claude 做了另一个 artifact：一份会议简报，帮我们准备项目的第一阶段。会议开完之后，那份简报我们再也没打开过；但跟踪器我们一直更新、一直引用。它是一个活着的、大家都认的事实来源。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个项目跟踪器 artifact 的截图，展示团队的目标、里程碑、负责人和规则。" src="https://assets.claude.com/e2fcc9186bdc2f2b2212997db50350b89891e7d3.png" /></p>
+<p><em>图：一个项目跟踪器 artifact 的截图，展示团队的目标、里程碑、负责人和规则。</em></p>
+<p>在让 Claude 给我们做一个 artifact 之前，我们会先问：这东西能用多久？一个「活的」artifact，也就是团队离不开的那种，需要有人负责、有人维护，我们常常把维护交给 Claude，用一个 routine（Claude 按计划定时跑的任务）。一个「一次性的」artifact，下周就没人打开了，就不用花这个心思。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一份会议简报 artifact 的截图，为项目第一阶段做准备。" src="https://assets.claude.com/4fa8c10794e03b1cc40a102c50116d676accedd5.png" /></p>
+<p><em>图：一份会议简报 artifact 的截图，为项目第一阶段做准备。</em></p>
+<p>这篇文章讲我们团队做的两类 artifact、各举几个例子，再讲 routine 和实时数据怎么让活的 artifact 保持最新，以及一次性 artifact 扔掉之前该留下什么。</p>
+<h2>先问：这东西能用多久</h2>
+<p>Artifact 就是 Claude 给你做的任何东西：可以是一份文档、一个仪表盘、一个原型，或者一个小的交互工具。种类很多，但我们发现它们基本就分两类：</p>
+<ol>
+<li><strong>一次性 artifact</strong>：只在很短一段时间里有用，不维护，时间一过就没人管了。</li>
+<li><strong>活的 artifact</strong>：长期有价值，经常维护，或者连着实时数据，经常有人打开看、引用它。</li>
+</ol>
+<p>想快速分清属于哪类，就问一句：「这个 artifact 能保持相关多久？」</p>
+<p>我们两种都做很多，有时候一个 artifact 会从一类慢慢变成另一类。区别在这张表里：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>一次性</th>
+<th>活的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>干什么用</td>
+<td>撑住一个时刻，比如一次会议、一次评审</td>
+<td>撑住持续进行的工作，比如一个项目、一次产品发布</td>
+</tr>
+<tr>
+<td>谁打开它</td>
+<td>你和少数几个人，就在那个时间点</td>
+<td>有人持续回来用，哪怕只有你自己</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>一个快照</td>
+<td>通过 Claude Data 实时拉，或由 routine 刷新，并显示上次刷新时间</td>
+</tr>
+<tr>
+<td>维护</td>
+<td>不用维护</td>
+<td>有明确的负责人，或者一个 routine</td>
+</tr>
+<tr>
+<td>什么时候结束</td>
+<td>有人照着它行动完了</td>
+<td>它支撑的那件事结束了</td>
+</tr>
+<tr>
+<td>例子</td>
+<td>会议简报或会议页、发布排期、评审简报、效果图</td>
+<td>项目或计划跟踪器、常驻仪表盘、参考页</td>
+</tr>
+</tbody>
+</table>
+<h2>一次性 artifact：为一个短期目的服务</h2>
+<p>我们做一次性 artifact，是为了一个单一的、通常很短命的目的，比如验证一个假设，或者给评审的人做个简报。几个例子：</p>
+<h3>验证一个假设</h3>
+<p>我们团队一位工程师想看看产品发布时时间都花在哪了。Claude 做了一个时间线 artifact 帮他看清楚。有几根条明显比其他长，他据此提了个假设；但他让 Claude 去核对时，发现假设是错的。</p>
+<p>那个 artifact 在 Claude 核对假设时刷新了一次，然后就结束了。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个时间线 artifact 的截图，展示发布过程中时间怎么分配。" src="https://assets.claude.com/16488e0498f9fab2ca3e1ad00c307e39734886ce.png" /></p>
+<p><em>图：一个时间线 artifact 的截图，展示发布过程中时间怎么分配。</em></p>
+<h3>一个临时的收集筐</h3>
+<p>今年 10 月，我们请了一些 Claude Code 社区的成员来办公室，想直接听听用户怎么用 Claude Code、希望它哪里变好。客人一给反馈，我们就让 Claude 把反馈加进同一个 artifact。到了晚上，所有反馈都在一个地方，还分好了类，我们就能看出共同主题，开始行动。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个收集活动反馈的 artifact 截图。" src="https://assets.claude.com/1de8a379ee0c74915e9c8e2837d17fe96867002a.png" /></p>
+<p><em>图：一个收集活动反馈的 artifact 截图。</em></p>
+<p>我们在 Claude Meetings（beta 版）里用白板也是这样。开会时我们让 Claude 开一块白板，把讨论可视化、把大家的想法记下来。白板常常变成下一场工作会的原始输入，处理完就扔掉。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个把会议讨论可视化的 artifact 截图，Claude Meetings beta 版白板。" src="https://assets.claude.com/f21c90d1f3eeefb1a55d530766ff18c6e48ad515.png" /></p>
+<p><em>图：一个把会议讨论可视化的 artifact 截图，Claude Meetings beta 版白板。</em></p>
+<h3>评审简报</h3>
+<p>有时候我们让 Claude 做一个 artifact，讲清一批等着评审的改动。它从第一性原理出发介绍这些改动，写给可能几乎没有上下文的评审者看。这批改动一合并，artifact 就扔掉。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个评审简报 artifact 的截图，把一批改动可视化。" src="https://assets.claude.com/c62292ee8033878b1645ee41ef7d6e30e471820d.png" /></p>
+<p><em>图：一个评审简报 artifact 的截图，把一批改动可视化。</em></p>
+<h3>「中途产物」：在输入和输出之间</h3>
+<p>我们的用户研究（UXR）团队把 Claude 做的半成品——夹在输入和输出之间的东西——叫作「midput」（中途产物）。软件开发里，输入常常是一个想法或假设，中途产物是一个原型 artifact，输出是一份正式的变更请求，前提是原型站得住。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个原型 artifact 的截图，帮团队验证想法。" src="https://assets.claude.com/7b5425dc4435ba6050e5108bf582102db2a034c0.png" /></p>
+<p><em>图：一个原型 artifact 的截图，帮团队验证想法。</em></p>
+<p>在做一个有很多开放设计选择的东西之前，我们团队一位工程师让 Claude 把每个设计决策都放到一个 artifact 上。每个决策都有说明、示意图、例子，还有 Claude 的推荐和支撑证据。</p>
+<p>第二天早上，这位工程师提交了自己的选择，在几个地方否决了 Claude 的推荐，然后 Claude 开始在仓库里动手做。那个中途产物完成了它的任务，而工程师很喜欢这个格式，让 Claude 把它存成了一个以后能复用的 skill。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个设计决策 artifact 的截图，带 Claude 的推荐；后来被存成了 skill。" src="https://assets.claude.com/7db1f577a6345349ad038086c92e769f23858891.png" /></p>
+<p><em>图：一个设计决策 artifact 的截图，带 Claude 的推荐；后来被存成了 skill。</em></p>
+<h2>活的 artifact：给人一个回来的理由</h2>
+<p>有些 artifact 能用多久，取决于它支撑的工作持续多久。下面每个例子都靠 routine 或连接器的实时数据保持最新。</p>
+<h3>一份一直是最新的文档</h3>
+<p>团队讨论某个项目或计划进展到哪一步时，大家指的就是跟踪器。大家在每周总结里按编号引用行动项，链接回跟踪器。Claude Tag 里的 routine 让它保持最新，我们把每次改动都记下来，所以能看到事情是怎么一步步变的。</p>
+<h3>一个常驻仪表盘</h3>
+<p>我们发布一个产品时，数据科学团队会用 Claude Data 做一个仪表盘 artifact。仪表盘通过连接器拉实时数据，我们能跟踪 KPI 和趋势线。这个仪表盘成了团队对这个产品「我们知道什么」的参考，大家一直回来用。想多跟踪一个指标时，我们让 Claude 加上就行。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个常驻仪表盘 artifact 的截图，通过连接器拉实时数据。" src="https://assets.claude.com/55ab6a2765a9e474685bcdbf444ab83bc56f6436.png" /></p>
+<p><em>图：一个常驻仪表盘 artifact 的截图，通过连接器拉实时数据。</em></p>
+<h3>一个个人的评审队列</h3>
+<p>我们一位要评审很多关键改动的工程师，维护着一个 artifact，列出每个等着他评审的改动。artifact 显示每个改动的改前改后状态，还带 UX 流程的小视频。Claude 用定时任务（以前叫 routine，还在研究预览阶段）让它保持最新。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个个人评审 artifact 的截图，显示每个改动的改前改后状态。" src="https://assets.claude.com/c672828e7f12748d0e91474c9fb1db135c35bfad.png" /></p>
+<p><em>图：一个个人评审 artifact 的截图，显示每个改动的改前改后状态。</em></p>
+<h3>怎么让活的 artifact 保持最新</h3>
+<ul>
+<li><strong>一个链接。</strong> 每次发布更新，都是同一个 URL 下的新版本，一个新的会话也能更新已有的 artifact。</li>
+<li><strong>实时数据。</strong> Artifact 可以在每次有人打开时调用连接器。默认情况下，这些调用用的是每个查看者自己的连接器，不是发布者的。</li>
+<li><strong>存储数据。</strong> Artifact 可以在多次访问之间保存信息，可以是每个查看者私有的，也可以是团队共享的。存储默认上限 100MB。需要更多空间的话，我们建议用单独的后端，通过连接器暴露出来。</li>
+<li><strong>定时任务（以前叫 routine）。</strong> 你可以把一个定时任务指向一个你已经发布过的 artifact，让它保持最新。在云端跑这个 routine，这样你合上笔记本它也继续跑。</li>
+</ul>
+<p>这些功能大多在 Claude Code 和网页版、桌面版的 Claude 应用里都能用，付费计划可用。</p>
+<h2>扔掉一次性 artifact 之前，留下提示词或布局</h2>
+<p>上面好几个例子里，artifact 的寿命都很短，但我们留下了其中一部分以后复用。</p>
+<p>那位让 Claude 把每个设计决策放到一个 artifact 上的工程师，把格式留成了一个 skill，可以再跑。另一位用户研究员做了一个 artifact 探索开放式问卷答案。开始它只是个快照，但主题列表和筛选器值得留，于是第二天他们把这两样挪进了团队的常驻研究工具里。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图：一个探索问卷答案的 artifact 截图，按主题分组。" src="https://assets.claude.com/38486f8517bb2bebcf4c164c28c07a7aeed274e5.png" /></p>
+<p><em>图：一个探索问卷答案的 artifact 截图，按主题分组。</em></p>
+<p>在你让一个一次性 artifact 就这么过去之前，先看看它的提示词或布局值不值得留。</p>
+<h2>怎么开始</h2>
+<p>想做一个 artifact，就跟 Claude 说一声，描述你想看到什么。拿到第一版之后，你可以用大白话让它改。</p>
+<p>如果你从来没做过，从这里开始：</p>
+<pre><code>做一个 artifact，展示［你想看的东西］。
+</code></pre>
+<p>活的 artifact 还需要维护，有两种办法：</p>
+<ul>
+<li><strong>连接器</strong>在每次有人打开 artifact 时带进实时数据。</li>
+<li><strong>定时任务</strong>让 Claude 按节奏更新 artifact。</li>
+</ul>
+<p>要一个活的 artifact，可以这样说：</p>
+<pre><code>做一个我的团队能每天用的 artifact。从［连接器］拉实时数据，并显示数据上次是什么时候刷新的。
+</code></pre>
+<p>如果你的团队也在做 artifact，告诉我们你们留下了哪些、扔掉了哪些，以及我们可以怎么让 artifact 对你们更好用。</p>
+<p><em>感谢 Erik Olesund、Jane Leibrock、Celeste Ridlen、JB Lau、Euan Lau 和 Lily Zhao 让我描述他们的工作，也感谢 Aleksandra Todorova、Addy Osmani 和 Lydia Hallie 的评审。</em></p>
+<p><em>这篇文章里的所有图片都是示意，不含真实数据或信息。</em></p></article>
+<nav class="pager"><a href="2026-12-17-15.html"><span class="dir">← 上一篇</span>重新思考 Claude Code 最佳实践</a><a href="2026-12-16-13.html"><span class="dir">下一篇 →</span>在 Anthropic 把 agent 规模做大的证据</a></nav>
+<footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
+</div>
+</body>
+</html>

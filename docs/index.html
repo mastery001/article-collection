@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章收藏</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--line:#2c2f36;--accent:#7aa7ff;--card:#1c1f24;--code:#23262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{padding:32px 0 8px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.site-head h1{font-size:32px;margin:0 0 4px}
+.site-head p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .takeaway{margin:0;font-size:15.5px;line-height:1.7}
+.tags{margin-top:10px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 4px 0}
+h1.title{font-size:28px;line-height:1.4;margin:16px 0 8px}
+.subtitle{color:var(--muted);font-style:italic;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14.5px;line-height:1.9;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.meta .tag{margin-bottom:0}
+.takeaway-box{background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 28px}
+h2.sec{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h2{font-size:22px;margin:36px 0 12px;line-height:1.45}
+article h3{font-size:19px;margin:28px 0 10px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;border-radius:8px;display:block;margin:20px auto}
+article blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--line);color:var(--muted)}
+article code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:15px;word-break:break-all}
+article pre{background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
+article pre code{background:none;padding:0;font-size:14px;word-break:normal}
+article table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+article ul,article ol{padding-left:26px;margin:0 0 18px}
+article li{margin-bottom:6px}
+.mindmap img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mindmap figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+figure.mindmap{margin:0}
+.pager{display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;line-height:1.6}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager .dir{color:var(--muted);font-size:13px;display:block}
+.pager .spacer{flex:1}
+.back{font-size:15px}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site-head"><h1>文章收藏</h1><p>共 15 篇 · 思维导图、总结与中文全文</p></header><a class="card" href="articles/2026-12-17-15.html"><h2>重新思考 Claude Code 最佳实践</h2><p class="meta">Lydia Hallie（Anthropic Claude Code 团队） · 收录于 2026-12-17</p><p class="takeaway">最佳实践从提示词搬到了配置：把握方向交给模型、批准交给自动模式、说不交给拒绝规则和环境、检查交给测试与 CI，人只启动和评审结果。</p><div class="tags"><span class="tag">Agent</span><span class="tag">Claude Code</span><span class="tag">验证</span></div></a>
+<a class="card" href="articles/2026-12-17-14.html"><h2>Claude Code 团队怎么用 Artifacts</h2><p class="meta">Claude Code 团队（Anthropic） · 收录于 2026-12-17</p><p class="takeaway">做 artifact 前先问它能用多久：一次性的用完就扔，活的必须有负责人或定时刷新，不然就会变成没人敢信的旧页面。</p><div class="tags"><span class="tag">Agent</span><span class="tag">Artifacts</span><span class="tag">工作方法</span></div></a>
+<a class="card" href="articles/2026-12-16-13.html"><h2>在 Anthropic 把 agent 规模做大的证据</h2><p class="meta">Zhengdong Wang（Anthropic Institute，Marina Favaro 与 Jack Clark 研究指导） · 收录于 2026-12-16</p><p class="takeaway">把 agent 团队做大，主要买到的是速度，不是必然更好的答案；能拆成独立小块的任务才吃得下并行，验证和治理必须跟着一起放大。</p><div class="tags"><span class="tag">Agent</span><span class="tag">多智能体</span><span class="tag">规模化</span></div></a>
+<a class="card" href="articles/2026-12-15-12.html"><h2>别让基础设施拖慢你的 agent</h2><p class="meta">Alexander Bricken（Anthropic） · 收录于 2026-12-15</p><p class="takeaway">agent 上不了生产，通常不是 agent 本身难做，而是数据、权限、运行环境和评测这些周边没提前备好；第一周就把依赖要齐，别等第一次评测才发现缺东西。</p><div class="tags"><span class="tag">Agent</span><span class="tag">基础设施</span><span class="tag">评测</span></div></a>
+<a class="card" href="articles/2026-12-14-11.html"><h2>我 30 岁了。如果你 20 多岁觉得迷茫，读这篇</h2><p class="meta">Dan Koe · 收录于 2026-12-14</p><p class="takeaway">别再问「学什么技能才安全」，先选一个东西去做出来——探索和承诺同时发生，迷茫才会变成方向。</p><div class="tags"><span class="tag">自我改变</span><span class="tag">身份</span><span class="tag">构建</span></div></a>
+<a class="card" href="articles/2026-12-13-10.html"><h2>让防御方在 AI 转型中占上风</h2><p class="meta">Michael Moore（Anthropic 网络安全负责人） · 收录于 2026-12-13</p><p class="takeaway">AI 同时给攻击和防御加速；防御方真正的优势不在新工具，而在先把暴露面、补丁、认证、常驻权限、终端防护和日志这些基本功做扎实，再让 agent 读日志、做第一遍排查。</p><div class="tags"><span class="tag">Agent</span><span class="tag">安全</span><span class="tag">权限</span></div></a>
+<a class="card" href="articles/2026-12-13-9.html"><h2>万能提示词（修复任何 vibe coding 项目）</h2><p class="meta">gabriel（@gabriel1） · 收录于 2026-12-13</p><p class="takeaway">先读懂意图、退后十步、质疑一切、无情简化、证明而非假设——规则越少，模型越聪明。</p><div class="tags"><span class="tag">Agent</span><span class="tag">提示词</span><span class="tag">工作方法</span></div></a>
+<a class="card" href="articles/2026-12-12-8.html"><h2>我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的</h2><p class="meta">Mohamed Hegazy（Anthropic） · 收录于 2026-12-12</p><p class="takeaway">只加 AI 评审不够，只要每个变更都要人点头，人就是瓶颈；按风险决定谁来审、用真实结果调校验证，人只看真正需要判断的地方。</p><div class="tags"><span class="tag">Agent</span><span class="tag">代码评审</span><span class="tag">验证</span></div></a>
+<a class="card" href="articles/2026-12-11-7.html"><h2>给 Agent Harness 松绑</h2><p class="meta">Lance Martin（Anthropic） · 收录于 2026-12-11</p><p class="takeaway">模型变强后，旧 harness 里的补丁会从保护变成束缚；结构要定期做减法，只保留目标、边界和完成标准。</p><div class="tags"><span class="tag">Agent</span><span class="tag">Harness</span><span class="tag">工程</span></div></a>
+<a class="card" href="articles/2026-12-11-6.html"><h2>多智能体治理的政治经济学</h2><p class="meta">Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguli（Anthropic） · 收录于 2026-12-11</p><p class="takeaway">多个 agent 各自理性也可能集体失败；最有效的治理是明确写清谁负责什么，而不是虚构奖惩。</p><div class="tags"><span class="tag">Agent</span><span class="tag">多智能体</span><span class="tag">治理</span></div></a>
+<a class="card" href="articles/2026-12-11-5.html"><h2>好文章，有没有 agent 都一样</h2><p class="meta">Addy Osmani（Anthropic Claude Code 团队） · 收录于 2026-12-11</p><p class="takeaway">好文章要有用、清楚、是你自己的；agent 能润色一切技巧，唯独给不出只有你能写的观点和经历。</p><div class="tags"><span class="tag">写作</span><span class="tag">Agent</span></div></a>
+<a class="card" href="articles/2026-12-07-4.html"><h2>如何在一天内修复你的整个人生</h2><p class="meta">Dan Koe · 收录于 2026-12-07</p><p class="takeaway">改变失败不是因为不自律，而是只改行为没改身份；先挖出反愿景和愿景，再用一天的协议把方向校准。</p><div class="tags"><span class="tag">自我改变</span><span class="tag">身份</span></div></a>
+<a class="card" href="articles/2026-12-07-3.html"><h2>智能的两大前沿</h2><p class="meta">Satya Nadella（微软 CEO） · 收录于 2026-12-07</p><p class="takeaway">赢家不是用最多智能的企业，而是从智能中榨出最多可验证成果的企业；按任务价值匹配智能投入，而不是每件事都上最强模型。</p><div class="tags"><span class="tag">AI 战略</span><span class="tag">成本</span></div></a>
+<a class="card" href="articles/2026-12-06-2.html"><h2>如何构建常驻 Agent</h2><p class="meta">William Hu（Anthropic） · 收录于 2026-12-06</p><p class="takeaway">常驻 agent 不是一直醒着，而是大部分时间休眠、被事件唤醒跑一轮；靠事件收件箱、定时器、记忆、权限、发件箱五个组件拼出「始终在线」的体验。</p><div class="tags"><span class="tag">Agent</span><span class="tag">架构</span></div></a>
+<a class="card" href="articles/2026-12-05-1.html"><h2>你的野心，就是你 agent 的瓶颈</h2><p class="meta">Addy Osmani（Anthropic Claude Code 团队） · 收录于 2026-12-05</p><p class="takeaway">你给 agent 的任务有多大，决定你能探到它能力上限的哪里；目标放大后，瓶颈从「做出来」变成验证、决策和砍掉。</p><div class="tags"><span class="tag">Agent</span><span class="tag">工作方法</span></div></a>
+<footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
+</div>
+</body>
+</html>

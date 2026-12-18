@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1622" viewBox="0 0 1600 1622" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1622" fill="#fafaf9"/>
+<path d="M 360 811 C 430 811, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 125, 680 125" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 215, 680 215" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 305, 680 305" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 395, 680 395" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 485, 680 485" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 811 C 430 811, 440 580, 500 580" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 580 C 590 580, 590 645, 680 645" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 735, 680 735" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 836, 680 836" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 948, 680 948" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 811 C 430 811, 440 1054, 500 1054" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 1054 C 590 1054, 590 1119, 680 1119" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1054 C 590 1054, 590 1209, 680 1209" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1054 C 590 1054, 590 1299, 680 1299" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1054 C 590 1054, 590 1389, 680 1389" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 811 C 430 811, 440 1484, 500 1484" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1484 C 590 1484, 590 1546, 680 1546" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="727" width="320" height="168" rx="16" fill="#1c1917"/>
+<text x="200" y="763" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">我们的 PR 每 45 天翻一倍</text>
+<text x="200" y="793" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">，代码评审是怎么跟上的</text>
+<text x="200" y="825" font-size="16" fill="#d6d3d1" text-anchor="middle">只加 AI 评审不够：只要每个变更都要人</text>
+<text x="200" y="849" font-size="16" fill="#d6d3d1" text-anchor="middle">点头，人就是瓶颈；要按风险决定谁审、</text>
+<text x="200" y="873" font-size="16" fill="#d6d3d1" text-anchor="middle">用真实结果调校。</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">瓶颈在批准，不在评审</text>
+<text x="700" y="145" font-size="15" fill="#44403c">PR 每 45 天翻一倍时，逐个人审要么互相盖章、要么积压几周，两种都是崩。</text>
+<rect x="680" y="176" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="176" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="207" font-size="17" font-weight="700" fill="#1c1917">按风险分级批准</text>
+<text x="700" y="235" font-size="15" fill="#44403c">细粒度分类器判断每个变更的风险和该谁批准；低风险信号全绿可一人甚至零人工，计费/数据/安全仍双人。</text>
+<rect x="680" y="266" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="266" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="297" font-size="17" font-weight="700" fill="#1c1917">用结果而非评论调校</text>
+<text x="700" y="325" font-size="15" fill="#44403c">评审评论主观不一致；改用过去 12 个月真实事故、回滚、用户问题建评测，绿灯才有含义。</text>
+<rect x="680" y="356" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="356" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="387" font-size="17" font-weight="700" fill="#1c1917">外循环守底线</text>
+<text x="700" y="415" font-size="15" fill="#44403c">每天看事故、回滚等结果数据反哺分类器，放行多少由质量指标说了算，信任靠数据慢慢建。</text>
+<rect x="680" y="446" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="446" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="477" font-size="17" font-weight="700" fill="#1c1917">策略要能分层定制</text>
+<text x="700" y="505" font-size="15" fill="#44403c">一套中央策略跨产品要么太严要么太松；默认策略加团队覆盖，风险判断交给最懂系统的人。</text>
+<rect x="500" y="560" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="587" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="606" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="606" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="637" font-size="17" font-weight="700" fill="#1c1917">23 周涨 12 倍多</text>
+<text x="700" y="665" font-size="15" fill="#44403c">每周合并变更量 23 周涨 12 倍以上，PR 约每 45 天翻一倍——自家仓库口径（实测）。</text>
+<rect x="680" y="696" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="696" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="727" font-size="17" font-weight="700" fill="#1c1917">抓到近 80% 真实事故</text>
+<text x="700" y="755" font-size="15" fill="#44403c">到 9 月底 Code Review 能抓到评测里近 80% 的真实事故，评测集来自自家历史结果（实测，自家口径）。</text>
+<rect x="680" y="786" width="880" height="100" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="786" width="6" height="100" rx="3" fill="#059669"/>
+<text x="700" y="817" font-size="17" font-weight="700" fill="#1c1917">96% 至多一人审</text>
+<text x="700" y="845" font-size="15" fill="#44403c">到 11 月初 96% 变更至多一人审、约三分之一零人工审；每千次变更回滚 6 月 4.9 降到 10 月 1.6，合并量涨 7 倍多（实</text>
+<text x="700" y="867" font-size="15" fill="#44403c">测，自家口径）。</text>
+<rect x="680" y="898" width="880" height="100" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="898" width="6" height="100" rx="3" fill="#059669"/>
+<text x="700" y="929" font-size="17" font-weight="700" fill="#1c1917">哈佛 655 家公司研究</text>
+<text x="700" y="957" font-size="15" fill="#44403c">编程 agent 让 PR 变多、提交到批准反而变长，且 79% 已在用 AI 评审——第三方研究，支撑「只加 AI 评审不够」（实测）</text>
+<text x="700" y="979" font-size="15" fill="#44403c">。</text>
+<rect x="500" y="1034" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="1061" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="1080" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1080" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1111" font-size="17" font-weight="700" fill="#1c1917">自动化要改流程不只加工具</text>
+<text x="700" y="1139" font-size="15" fill="#44403c">把新工具塞进旧审批链，瓶颈只是挪位；真正提速的是重新决定哪一步还需要人。</text>
+<rect x="680" y="1170" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1170" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1201" font-size="17" font-weight="700" fill="#1c1917">用结果校准判断</text>
+<text x="700" y="1229" font-size="15" fill="#44403c">拿真实事故而非主观意见当标准，适用于一切质检：先定义「坏结果」，再谈检查是否有效。</text>
+<rect x="680" y="1260" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1260" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1291" font-size="17" font-weight="700" fill="#1c1917">零人工审的信任问题</text>
+<text x="700" y="1319" font-size="15" fill="#44403c">政策允许后仍有人主动等评审，说明制度落地一半是工具、一半是信任，信任只能靠持续数据挣。</text>
+<rect x="680" y="1350" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1350" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1381" font-size="17" font-weight="700" fill="#1c1917">值得怀疑处</text>
+<text x="700" y="1409" font-size="15" fill="#44403c">数字全是自家仓库、文中推广自家 beta 产品；换到合规更严、事故代价更高的行业，分级线要重画。</text>
+<rect x="500" y="1464" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1491" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1510" width="880" height="72" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1510" width="6" height="72" rx="3" fill="#dc2626"/>
+<text x="700" y="1541" font-size="15" fill="#44403c">当产出速度翻倍，逐件人工把关必然失效。出路是按风险分级、把人的判断留给真正危险的那部分，并用真实结果持续验证放行</text>
+<text x="700" y="1563" font-size="15" fill="#44403c">是否安全。</text>
+</svg>

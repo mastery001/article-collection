@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>别让基础设施拖慢你的 agent · 文章收藏</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--line:#2c2f36;--accent:#7aa7ff;--card:#1c1f24;--code:#23262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{padding:32px 0 8px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.site-head h1{font-size:32px;margin:0 0 4px}
+.site-head p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .takeaway{margin:0;font-size:15.5px;line-height:1.7}
+.tags{margin-top:10px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 4px 0}
+h1.title{font-size:28px;line-height:1.4;margin:16px 0 8px}
+.subtitle{color:var(--muted);font-style:italic;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14.5px;line-height:1.9;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.meta .tag{margin-bottom:0}
+.takeaway-box{background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 28px}
+h2.sec{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h2{font-size:22px;margin:36px 0 12px;line-height:1.45}
+article h3{font-size:19px;margin:28px 0 10px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;border-radius:8px;display:block;margin:20px auto}
+article blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--line);color:var(--muted)}
+article code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:15px;word-break:break-all}
+article pre{background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
+article pre code{background:none;padding:0;font-size:14px;word-break:normal}
+article table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+article ul,article ol{padding-left:26px;margin:0 0 18px}
+article li{margin-bottom:6px}
+.mindmap img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mindmap figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+figure.mindmap{margin:0}
+.pager{display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;line-height:1.6}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager .dir{color:var(--muted);font-size:13px;display:block}
+.pager .spacer{flex:1}
+.back{font-size:15px}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 文章收藏</a>
+<h1 class="title">别让基础设施拖慢你的 agent</h1>
+<p class="subtitle">Don&#x27;t let infrastructure slow down your agent build</p>
+<div class="meta">作者：Alexander Bricken（Anthropic）<br>原文日期：2026-12-14　收录日期：2026-12-15<br>原文链接：<a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build" target="_blank" rel="noopener">https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build</a><br>译文来源：Muse 翻译（未找到现成全文中文翻译；网上只有中文解读）<div class="tags"><span class="tag">Agent</span><span class="tag">基础设施</span><span class="tag">评测</span></div></div>
+<div class="takeaway-box"><strong>一句话要点</strong>：agent 上不了生产，通常不是 agent 本身难做，而是数据、权限、运行环境和评测这些周边没提前备好；第一周就把依赖要齐，别等第一次评测才发现缺东西。</div>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><a href="../images/2026-12-15-12.svg" target="_blank" rel="noopener"><img src="../images/2026-12-15-12.svg" alt="别让基础设施拖慢你的 agent 思维导图"></a><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">总结</h2><article><p>Anthropic 一线部署工程师 Alexander Bricken 复盘企业 agent 项目：拖慢进度的很少是 agent 本身，而是它周围的基础设施，而且这些东西分属不同团队。他们问了 15 名一线部署工程师，14 人说开工时所需基础设施还没就位；有项目光数据权限就等了约五个月，另一个生产级 MCP 服务器等了约两个月。文章把「能上线」的底座拆成七件：后端接口与容量、测试用例格式与数据入口、MCP 网关、agent 运行时、可观测平台、评测框架、发布 CI/CD 流水线，并用一个处理发票异常的应付账款 agent 贯穿说明每件缺了会怎样。核心做法是第一周就把生产数据、接口、5 个专家测试用例、网关、运行时、日志存储、评测负责人和安全合规要求全部提出来，并明确谁负责什么。同时提醒：还在验证想法、单次模型调用、只读静态文档或想先拿个小胜利时，不必一上来就搭全套，先用真实用例决定平台该做多少。文中数字来自 Anthropic 自家工程师访谈和公开 API 工具调用分析，属自家口径；也顺带推荐了自家的 Claude Managed Agents。</p></article>
+<h2 class="sec">中文全文</h2><article><h3>原文配图</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="原文配图 1" src="https://assets.claude.com/4656a21629720362d1cefc47ef85cabf3b28a107.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="原文配图 2" src="https://assets.claude.com/08cea8a7b86ac97f75c8bb10f790209ef6c27ed4.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="原文配图 3" src="https://assets.claude.com/87bc53f46b7bfa66b735f70ec8463e203b3ae280.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="原文配图 4" src="https://assets.claude.com/c59823b698389a4aec99004234b8c6db0b97f758.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="原文配图 5" src="https://assets.claude.com/f04f94c540b14291fce9bfaf0711d4e1d8b9dc79.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="原文配图 6" src="https://assets.claude.com/057f2a666ecbe57233ed19c7d7a2828d46c67de4.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="原文配图 7" src="https://assets.claude.com/9e7c4f628ca6385ff68b77ec01fb26368430cf7d.png" /></p>
+<p>在我们的《一线笔记》（Notes from the Field）系列里，Anthropic 的一线部署工程师和技术部署负责人会分享真实客户部署中的经验。</p>
+<p>一个 agent 什么时候算「能上生产」？当它能通过一条受管的通道访问各个系统，每次运行都留有完整记录，并且在贴近真实业务的数据上拿到了像样的评测结果。</p>
+<p>按我们的经验，拖慢项目的很少是 agent 本身。拖延来自它周围的基础设施，而这些东西通常分属好几个不同的团队。我们自己也是吃过亏才学会的：刚开始做 agent 时，我们碰到了一模一样的协调问题，也不知道该提前要什么。到今天，这仍然是我们最常见的模式。</p>
+<p>我们问了 15 名一线部署工程师最近的部署情况，14 人说，开工的时候 agent 需要的基础设施还没就位。有一个项目，数据权限等了大约五个月；另一个项目，生产级 MCP 服务器等了大约两个月。</p>
+<p>从大家都在做哪类 agent，也能看出这个问题。今年早些时候，我们分析了公开 API 上近一百万次 agent 工具调用，几乎一半是软件工程。金融、销售、客服各自只占几个百分点。</p>
+<p>我们觉得原因之一是：软件团队手里本来就有 agent 需要的东西——能读的代码、能跑的地方、能证明对错的测试。而企业里大多数团队，开工时这些都没有。</p>
+<p>麻烦在于，每一项需求（专家知识、生产数据、内部系统访问权限等等）往往都要靠另一个团队，于是产生组织层面的拖延。拖延一层层叠加，最后把 agent 上线的时间拉长好几个月。</p>
+<p>这篇文章讲企业需要哪几块基础设施，以及怎么把它们凑齐，免得第一次跑评测时才发现缺东西。</p>
+<h2>示例项目</h2>
+<p>全文我们跟着一个假想的 agent 走：它帮一家制造企业的应付账款团队处理发票异常，也就是供应商发票和背后的采购订单、收货单对不上的情况。</p>
+<p>每碰到一个异常，它读完三份单据，查供应商的合同条款，判断原因（少了收货单、多了运费、发票重复），然后提出处理办法。</p>
+<p>图 2 说明：单次调用可以用「输出对不对」来测；工作流的路径写在代码里，每一步也能这样测；但 agent 会跨很多步去动真实系统，所以测试需要有工具可调、工具背后有数据、还要有办法检查到底改了什么。</p>
+<h2>能上生产的那套底座</h2>
+<p>一个能上生产的 agent（以及你的评测），依赖下面这几块基础设施：</p>
+<ol>
+<li><strong>后端访问与容量</strong>：让 agent 能通过 API 调用你的系统，又不把系统压垮。</li>
+<li><strong>测试用例格式与数据入口</strong>：让专家能立刻贡献第一批测试用例；之后真实数据的冻结副本，能以同样的格式提供贴近现实的输入和预期输出。</li>
+<li><strong>MCP 网关</strong>：给 agent 一条受管的通道去访问各个系统，并决定一次调用是去冻结副本还是去生产环境。</li>
+<li><strong>agent 运行时</strong>：让 agent 能规模化运行，而且评测和生产用的是同一套跑法。</li>
+<li><strong>可观测平台</strong>：保存每一次运行的完整记录，连同产生它的版本号，让专家能读、能说清哪里出了错。评测和生产都能用。</li>
+<li><strong>评测框架</strong>：把每个任务跑过 agent、打分、出成绩。它还能给每次发布把关，也能让 agent 以影子模式运行——跟人工流程并行，但不做真实决定。</li>
+<li><strong>agent 发布 CI/CD 流水线</strong>：新版本打上标签后，先跑回归评测集，只有过了你认可的门槛，才放行上线。</li>
+</ol>
+<p>安全、治理和合规要求同样适用。这篇文章不深入讲，因为大多数企业在第一次采用 Claude 时就把这些定好了，而不是等到做某个具体 agent 时才定。</p>
+<p>图 3 是这套底座的闭环：冻结副本里的已结案例，按测试用例格式装进来，和专家手写的用例放在一起（1）；评测框架拿着测试用例和 agent 配置（2），在运行时里启动试验（3）；agent 的工具调用经网关去到冻结副本（4）；运行记录存进可观测平台（5），专家在那里复核（6），他们新增的测试用例和规则修正进入下一轮（7）。后端访问与容量，管的是生产通道上的真实系统。</p>
+<h2>每块东西是干什么的，缺了会怎样</h2>
+<h3>1. 后端访问与容量</h3>
+<p>没有 API 访问权限，agent 在生产环境里就没有工具可调。把这个权限开放出来是系统负责人的活，视组织情况，可能要花几个月。</p>
+<p>按我们的经验，容量是个经常被漏掉的问题。因为大多数内部系统是给人用的，从没开放过 API。服务器有限流，人点网页没问题，但这个限额不是为多个 agent 并发调用准备的。</p>
+<h3>2. 测试用例格式与数据入口</h3>
+<p>上线之前，你得先评测 agent。信心来自于：在贴近真实的数据上跑评测，而且走的网关和运行时，就是生产要用的那套。评测还给你一组目标结果和一条及格线，让你能对着它迭代 agent 的规格，这个过程叫「爬山」（hillclimbing）。</p>
+<p>agent 评测的很多最佳实践和具体做法，我们在《把 agent 评测讲清楚》里讲过，这里只聚焦最关键的依赖：专家判断。</p>
+<p>一个常见难题是：专家很难一开口就把多年的职业判断说全。拿我们的例子说，如果让应付账款团队立刻把所有知识都写成文档，他们肯定会卡住。但他们能做的是：看一个具体的异常，读 agent 的结论，然后说「这不对，这家供应商多出来的那一点，一向是运费附加费」。</p>
+<p>AI 应用还简单的时候，测试用例很好写。《把 agent 评测讲清楚》说，从真实失败里挑 20 到 50 个简单任务，就是很好的起点。这一点现在依然成立。</p>
+<p>但模型变强了，生产级 agent 变复杂了，测试用例也跟着变复杂。没有贴近真实的数据打底，专家写不出有分量的测试用例；而有代表性的流程样本很难凑，运营团队还得手工标注。这些活要跟日常业务抢时间，于是被一推再推，你做好的 agent 就干等着被评测。</p>
+<p>收集数据时，你得先和专家约好一个格式。为头五个测试用例临时凑的格式，往往后面要重做。然后给团队一条批准过的通道，让他们按这个格式提交用例。历史数据里的测试和专家手写的用例，要能合成一个连贯的测试集。</p>
+<p>这常常意味着要先摸清业务现有的记录方式。比如应付账款：异常进来，人去调查，处理结果存回同一个系统。每个已结案例都是一道做好的例题，于是测试集能从几个手写用例长成有代表性的样本，不用推倒重来。</p>
+<p>实际做起来可能很难，尤其是数据量大、含个人敏感信息的时候。我们建议只从这个流程读写的那些表开始，并和数据负责人约好多久复制一次、谁能看。</p>
+<p>很多时候，你还得和工程团队一起搭预发布或用户验收环境，自动生成带时间戳的后端数据副本，专供做评测用。有一个一线部署项目，评测数据里有客户个人敏感信息，我们就约定只在客户内网里处理。</p>
+<p>之后数据被标注、转换成评测用例，格式按事先约好的来，过程中常有业务专家的输入和反馈。在这些用例上跑 agent 时，要把每个案例的处理结果、以及结果之后记录的任何东西都藏起来，免得 agent 直接抄答案。</p>
+<p>图 4：一张快照，把过去的决定变成标准答案。每个已结案例里本来就有一份输入和一个人工决定，冻结副本把两者都留住，于是标准答案在 agent 出现之前就存在了。没有它，运营团队就得手工重造。</p>
+<h3>3. MCP 网关</h3>
+<p>agent 通过 MCP 服务器访问你的系统。没有 MCP 网关，每个系统都是一次单独的集成、一次单独的审批。agent 规模变大后，这会拖慢一切。你也没有一个统一的地方控制 agent 能碰哪些数据，于是从评测里的历史数据切到生产里的真实数据时，每个连接都得单独改配置。</p>
+<p>在示例里，我们的发票 agent 要调用三个 MCP 服务器：</p>
+<ul>
+<li><strong>采购</strong>：采购订单和收货单</li>
+<li><strong>发票</strong>：发票明细和付款状态</li>
+<li><strong>供应商主数据</strong>：供应商信息和合同条款</li>
+</ul>
+<p>直连的话，每一个都要自己的凭据、自己的安全评审、自己的审计日志。</p>
+<p>网关在它们前面放一个统一认证的入口。给 agent 一个 URL，每个环境一份单独的凭据，让网关去核身份、给每个工具授权、记录每次调用、并按凭据决定走哪条路。每份凭据都放在公司的密钥库里，运行时启动时去取，绝不写进 agent 的代码或配置。</p>
+<p>同一个网关可以服务公司里所有 AI 工具，比如 Claude.ai，所以这份投入不只惠及这一个 agent。有了网关，每次工具调用都经过同一个点，你可以在那里记录调用和响应，补进日志和运行记录里。</p>
+<p>图 5：agent 在两个环境里发出的工具调用一模一样，网关负责路由；但网关背后的工具，决定 agent 干得好不好。《给 agent 写好用的工具》详细讲了这一点。</p>
+<h3>4. agent 运行时</h3>
+<p>agent 的第一个版本通常跑在某个工程师的笔记本上。做演示够了。但对发票 agent 来说，100 个测试用例、每个跑五遍，已经是 500 次运行。</p>
+<p>没有共享运行时，几百次运行排着队跑太慢，出错后状态难维护，别人也复现不了结果。分数的意义也打折，因为你测的环境不是你部署的环境。</p>
+<p>运行时让你能固定 harness、打包进容器、设好带资源限额的网络策略。在大多数企业，这个策略会让运行时的出站流量走公司的出口代理，而代理必须放行 agent 调用的每个主机。评测和生产的 agent 都应该跑在这里。如果你不想自己运维，Claude Managed Agents 是个选项。</p>
+<h3>5. 可观测平台</h3>
+<p>没有可观测平台，你解释不了评测或生产为什么失败，自然也就修不了。</p>
+<p>每次 agent 运行都会产生一份记录：它调了哪些工具、返回了什么、接下来决定做什么。可观测平台为全业务的 agent 记录提供一个统一格式。每份记录可以存进持久、可搜索的存储，连同关联的测试用例或真实数据编号，以及产生它的所有版本号。结果出现分歧时，你能打开记录，定位问题出在哪。</p>
+<p>它也是专家复核 agent 工作的地方。工程师判断不了异常处理得对不对，专家也不会去读原始 JSON。</p>
+<p>在很多一线部署里，可观测平台帮我们抓到了本来会漏掉的问题，因为它能让你一路钻到 agent 卡住的那个具体点。</p>
+<p>有一个项目，agent 老把案例判错，摘要里只说某些数据拿不到。记录显示，取那个数据的工具每次调用都失败，原因是一个输入键需要去掉首尾空格。我们改了一行代码就修好了。</p>
+<p>图 6 是一个轻量前端的示意，用来查看和标注评测运行、测试用例和运行记录。每次运行有一个分数，专家打开一次运行，挑一个失败的用例，读记录和 agent 的推理，一路看到出错的那一步，留下判断和评论。</p>
+<p>运行记录还让自我改进的闭环成为可能，我们部署的很多 agent 都在用。做法是：第二个 agent 通读大量记录，找出常见的失败模式，把最重要的变成评测，再对着这些评测「爬山」，调整第一个 agent 或它的架构。留一部分评测在这个闭环之外当保留集，这样你能分清 agent 是真变好了，还是过拟合了。《用 Claude 自动化评测设计与爬山》讲了怎么用 Claude Code 搭这一套。</p>
+<p>可观测平台本身也需要审批。记录里装着 agent 读过的一切，所以合规会想决定存在哪、谁能打开、留多久。复核页面展示的是同样的记录，所以它得托管在你的内网里，带单点登录和部署审批。</p>
+<h3>6. 评测框架</h3>
+<p>评测框架以可规模化的方式，把你的测试用例跑过 agent 并打分。</p>
+<p>没有它，评测就是工程师手工跑任务、把答案粘进电子表格。规模一大就崩，而且每次跑法略有不同，结果没法比较。</p>
+<p>评测框架装入每个测试用例，在 agent 运行时上启动一次试验。agent 跑完后，框架运行评分器，把结果写进可观测平台。评测期间，agent 的改动只写进日志，不动你的真实系统，评分器检查的是那份日志。这一整套，你应该能用一条命令跑完。</p>
+<p>我们建议在做底座其他部分的同时，用合成数据并行把框架搭起来。上线之后，每次换模型、改提示词或改工具，都能拿它当回归测试。</p>
+<p>也值得抽样生产运行，把新失败变成测试用例，给测试集添新样本。同样，评测也需要维护，才能给出高质量信号。业务流程变了，就刷新冻结副本和测试用例。专家也该定期检查，评分器打分的方式还对不对。</p>
+<h2>第一周就该提出的要求</h2>
+<ul>
+<li><strong>生产数据访问</strong>：对业务流输入、输出数据源的只读权限。通常由业务部门 IT 或中央平台基础设施团队负责；容易卡在各团队的审批和签字上。</li>
+<li><strong>后端访问与容量</strong>：agent 要调用的每个真实系统的 API 访问、连接与限流上限，以及一个能在首次生产运行前用突发和重试做压测的副本。由系统负责人负责；容易卡在开放 API 和准备副本上。</li>
+<li><strong>测试用例格式与数据入口</strong>：约好的测试输入与预期答案格式，外加 5 个专家写的测试用例。由业务发起人、专家、数据治理和系统负责人负责；容易卡在专家有没有时间、数据访问批不批。</li>
+<li><strong>MCP 网关</strong>：一个覆盖所有系统的入口，评测和生产各有单独的服务身份和路由。由平台和安全团队负责；容易卡在认证设计和打通到私有系统的网络路径。</li>
+<li><strong>agent 运行时</strong>：一个跑 agent 的地方（通常是沙箱容器），外加 agent harness 和负责启动、管理运行的基础设施。由平台和安全团队负责；容易卡在沙箱及其出站网络的安全评审。</li>
+<li><strong>可观测平台</strong>：批准过的运行记录存储、谁能看和留多久的政策，以及托管这个平台的地方。由合规和平台团队负责；容易卡在判断记录有多敏感、拿到部署批准。</li>
+<li><strong>评测框架</strong>：一个有名有姓的工程师，有时间做运行器和第一批评分器。由做 agent 的团队负责；容易卡在工程人力不够。</li>
+<li><strong>安全与合规要求</strong>：在设计开始前，写清 agent 和每个组件的信息安全、隐私与审计要求。由安全、合规、审计团队负责；容易卡在要求散落在好几个团队手里。</li>
+</ul>
+<p>几个问题，能让你很快知道自己离「能上生产」还有多远：</p>
+<ul>
+<li>agent 今天能读到贴近真实的数据、又不碰生产吗（在评测环境里）？它能拿到生产数据吗？</li>
+<li>同一个测试用例隔一周跑两次，输入会一模一样吗？</li>
+<li>从评测切到生产，需要改 agent 本身吗？</li>
+<li>除了 agent 的作者，别人能启动一整轮评测吗？</li>
+<li>有批准过的部署位置吗，网络策略审过了吗？</li>
+<li>上周一个失败的用例，你能打开它的运行记录、说出是哪个 agent 版本产生的吗？</li>
+<li>你的专家知道要写多少测试用例、什么格式、什么时候交吗？</li>
+<li>安全与合规要求，你手里有书面版吗？</li>
+<li>每个真实系统能承受多少 agent 流量，你知道吗？</li>
+</ul>
+<p>把这些结果的归属约好，会很有帮助。我们建议这样分：做 agent 的团队，负责评测框架和可观测平台；系统负责人，负责他们系统前面的 MCP 服务器和背后的容量；安全与数据治理，负责访问和留存；业务方，负责测试集和专家复核的时间。</p>
+<p>我们也建议，在开始做生产级建设之前，先向信息安全、隐私和审计团队要他们的要求。</p>
+<h2>什么时候不需要这一整套</h2>
+<p>不是每次都非得把上面这套基础设施搭齐。下面这些情况，你可能不必一开始就全要：</p>
+<ul>
+<li><strong>你还在判断这个用例值不值得做。</strong>用模拟数据做原型，尽快展示出来。Claude 很擅长从原型倒推，我们一般建议所有情况都这样做。而且，一个看起来很真的现场演示，比任何架构图都更能说服你的团队。</li>
+<li><strong>任务是单次模型调用，没有工具。</strong>一张输入和预期输出的表格加一个小脚本就够了，没有需要隔离的环境。</li>
+<li><strong>agent 只读静态文档。</strong>如果 agent 处理的是静态数据，我们建议用我们的 agent 产品之一，比如 Claude Code。</li>
+<li><strong>你想先拿一个早期胜利。</strong>用 Claude.ai 里的定时任务或其他简单的工作流/agent，就能做成很多事。如果你在追求快速结果、且安全与合规风险低，不需要这一整套基础设施。</li>
+</ul>
+<p>我们建议把价值放在前面，而不是先搭一个覆盖所有用例的宏大系统。最近一个项目里，客户请我们帮忙做 agent 平台基础设施。我们和他们约好，先挑几个真实的 agent 用例，用它们来决定和验证平台该做什么。</p>
+<p>想了解更多，我们推荐：</p>
+<ul>
+<li>读《把 agent 评测讲清楚》，了解怎么设计任务和评分器。</li>
+<li>读《用 Claude 自动化评测设计与爬山》，了解怎么建评测、怎么对着评测改进 agent。</li>
+<li>读《用 MCP 构建能访问生产系统的 agent》，了解怎么把 agent 接到内部系统。</li>
+<li>如果你不想自己运维运行时，读《扩展 Managed Agents》。</li>
+<li>读《Anthropic 的工程师如何把想法变成 AI agent》，了解我们的一线部署工程师怎么把 agent 从想法带到生产。</li>
+</ul>
+<h2>致谢</h2>
+<p>本文由 Alexander Bricken 撰写。感谢 Alex Paris、Mikaela Grace、Tobias Harrison-Noonan、Michael Segner 和 Willem Pienaar 的贡献。这项工作凝聚了 Anthropic 应用 AI 与一线部署工程团队的共同努力。</p></article>
+<nav class="pager"><a href="2026-12-16-13.html"><span class="dir">← 上一篇</span>在 Anthropic 把 agent 规模做大的证据</a><a href="2026-12-14-11.html"><span class="dir">下一篇 →</span>我 30 岁了。如果你 20 多岁觉得迷茫，读这篇</a></nav>
+<footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
+</div>
+</body>
+</html>

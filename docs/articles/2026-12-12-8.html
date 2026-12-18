@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的 · 文章收藏</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--line:#2c2f36;--accent:#7aa7ff;--card:#1c1f24;--code:#23262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{padding:32px 0 8px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.site-head h1{font-size:32px;margin:0 0 4px}
+.site-head p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .takeaway{margin:0;font-size:15.5px;line-height:1.7}
+.tags{margin-top:10px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 4px 0}
+h1.title{font-size:28px;line-height:1.4;margin:16px 0 8px}
+.subtitle{color:var(--muted);font-style:italic;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14.5px;line-height:1.9;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.meta .tag{margin-bottom:0}
+.takeaway-box{background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 28px}
+h2.sec{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h2{font-size:22px;margin:36px 0 12px;line-height:1.45}
+article h3{font-size:19px;margin:28px 0 10px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;border-radius:8px;display:block;margin:20px auto}
+article blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--line);color:var(--muted)}
+article code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:15px;word-break:break-all}
+article pre{background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
+article pre code{background:none;padding:0;font-size:14px;word-break:normal}
+article table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+article ul,article ol{padding-left:26px;margin:0 0 18px}
+article li{margin-bottom:6px}
+.mindmap img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mindmap figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+figure.mindmap{margin:0}
+.pager{display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;line-height:1.6}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager .dir{color:var(--muted);font-size:13px;display:block}
+.pager .spacer{flex:1}
+.back{font-size:15px}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+@media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 文章收藏</a>
+<h1 class="title">我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的</h1>
+<p class="subtitle">Our PRs doubled every 45 days. Here&#x27;s how code review kept up.</p>
+<div class="meta">作者：Mohamed Hegazy（Anthropic）<br>原文日期：2026-12-08　收录日期：2026-12-12<br>原文链接：<a href="https://claude.dev/blog/our-prs-doubled-every-45-days/" target="_blank" rel="noopener">https://claude.dev/blog/our-prs-doubled-every-45-days/</a><br>译文来源：Muse 翻译（网上只有中英对照机译和中文解读，无现成纯中文全文译文）<div class="tags"><span class="tag">Agent</span><span class="tag">代码评审</span><span class="tag">验证</span></div></div>
+<div class="takeaway-box"><strong>一句话要点</strong>：只加 AI 评审不够，只要每个变更都要人点头，人就是瓶颈；按风险决定谁来审、用真实结果调校验证，人只看真正需要判断的地方。</div>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><a href="../images/2026-12-12-8.svg" target="_blank" rel="noopener"><img src="../images/2026-12-12-8.svg" alt="我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的 思维导图"></a><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">总结</h2><article><p>Anthropic 的 Mohamed Hegazy 复盘：Claude Code 和 Claude 应用的 PR 约每 45 天翻一倍，每周合并量 23 周涨了 12 倍以上，人工逐个审很快就崩了——要么互相盖章放行，要么积压几周。他们的解法不是多加一个 AI 评审员，而是重做批准策略：Claude Approvals 按细粒度分类器判断每个变更的风险和该由谁批准；Code Review 不拿主观的评审评论当标准，而是用过去 12 个月的真实事故、回滚、用户问题来调校，到 9 月底能抓到评测里近 80% 的真实事故。低风险变更信号全绿就一人合并、甚至零人工批准，计费、用户数据、安全、登录、凭据这类仍要双人。到 11 月初，96% 的变更至多一人审，约三分之一零人工审；6 到 10 月每千次变更的回滚从 4.9 降到 1.6，合并量却涨了 7 倍多。数字都是 Anthropic 自家仓库的口径，文中也顺带推广了两个 beta 产品（Claude Approvals、PR Steward），看的时候要记得这层。</p></article>
+<h2 class="sec">中文全文</h2><article><h2>今年早些时候，我们遇到了一个问题</h2>
+<p>我们开 PR 的速度，比清 PR 的速度快多了。变更越堆越多。</p>
+<p>每周合并的变更量，23 周里涨了 12 倍多。（图 A：2026 年 6 月 1 日到 11 月 15 日每周合并的变更量，网页与桌面、移动、CLI 三个仓库合计；7 月 27 日那周数据不全，没算进去。）</p>
+<p>我们看到大家慢慢分成了两种应对方式：</p>
+<ul>
+<li><strong>有些团队开始互相盖章。</strong> Slack 上有了专门的盖章频道，大家把 PR 贴进去，互相帮忙解阻塞。</li>
+<li><strong>有些团队死守评审。</strong> 结果积压了好几周，根本撑不下去。</li>
+</ul>
+<p>这不是 Anthropic 独有的问题。我们的客户也撞上了，哪怕已经上了 AI 代码评审。</p>
+<p>哈佛一项覆盖 655 家公司的研究发现，编程 agent 让 PR 变多了，但从提交到批准的时间反而变长了。而这些公司里，79% 已经在用 AI 代码评审工具了。</p>
+<p>我的经验是：只加一个 AI 评审员，不够。只要每个变更最后还得有个人点头，人就还是那个上限。</p>
+<p>Claude Code 和 Claude 应用的 PR，大约每 45 天翻一倍。按这个速度，任何靠人把每个变更都看一遍的办法，都跟不上。</p>
+<p>今年 10 月，我们写过 Claude Code 团队怎么做代码评审。这一篇是下一章：我们怎么决定哪些变更需要人看，什么管用，什么不管用。</p>
+<h2>让 PR 批准策略可以调</h2>
+<p>我们想做的第一件事，是能自动控制 PR 的批准策略。</p>
+<p>让所有变更都过人眼，撑不住。但当时我们也不觉得可以完全没人看代码。我们担心结果：这对可靠性意味着什么？对产品质量呢？对用户满意度呢？对性能呢？</p>
+<p>之前我们攒了一堆 GitHub 工作流和机器人，各看 PR 的一个方面。但后来发现，它们之间的相互作用，反而让工程师搞不清到底发生了什么，也让中央的开发者体验团队看不出哪些地方需要关注。</p>
+<p>所以我们需要一套能适应变化的策略，能把信号从噪声里捞出来。</p>
+<p>最后做出来的东西，就是现在的 Claude Approvals（beta 版）。它是一套确定性系统：对每个变更跑一组固定的检查，再定好由谁来批准——可以是人工批准，可以是代码评审，也可以是我们关心的其他信号。</p>
+<p>关键在于它足够细。不是简单说一句「这个文件敏感」，而是能谈「这个文件允许做哪类改动」。我们先建分类器，识别具体的改动类型，再在上面套批准策略。</p>
+<p>早期一个常见问题是：同一个 PR 要走好几轮评审，人就得反复批准同一个 PR。</p>
+<p>于是我们把它简化了。Claude Approvals 能判断 PR 的意图或形态是不是变了足够多、需要重新批准，而不是每次一 push 就盲目再要一遍批准。</p>
+<p>这让工程师的日子好过多了。你批准一个 PR，留一句想让它怎么改，只要后面的改动没超出你评论的范围、没新增风险或范围，就可以放心让它落地，不用再看第二遍。</p>
+<h2>用结果来判断什么变更是安全的</h2>
+<p>有了这套东西，下一步是搞清楚：什么变更安全，什么不安全。</p>
+<p>我们一开始看的是代码评审评论。结果发现没用，因为评审评论可以很主观。它们也不一致、不穷尽，很难在上面建评测。</p>
+<p>我们改看结果：那些真的影响到用户的问题。这类数据的好处是，通常只有一个事实来源。我们能判断一个变更到底安不安全。</p>
+<p>于是我们把过去 12 个月的所有活动都捞了出来：</p>
+<ul>
+<li><strong>事故。</strong> 每一起影响用户的事故，追溯到引起它的变更。</li>
+<li><strong>公开问题。</strong> 用户在 GitHub 上报的、上了热门或引发很多反应的问题。</li>
+<li><strong>回滚。</strong> 全部。</li>
+<li><strong>向前修复。</strong> 那些修了我们自己引入的回归的变更。</li>
+<li><strong>应用专属信号。</strong> 比如 Claude Code CLI 有金丝雀发布。每次金丝雀没能晋升到稳定版，我们就记一个数据点，看看是哪些变更挡住了它。</li>
+</ul>
+<p>有了这个数据集，我们开始建评测，检验我们的流水线到底有没有抓对东西。</p>
+<h2>让代码评审的绿灯真的有含义</h2>
+<p>评测集在手，我们希望代码评审能抓到这类问题的大多数。如果它在某个 PR 上亮了绿灯，我们希望有比较高的把握说：这个 PR 大概率没 bug。</p>
+<p>于是我们建了 Code Review，并在这个数据集上优化它。我们也建了其他公开数据集，跑了业界现有的基准。到 9 月底，Code Review 能抓到我们评测里近 80% 的真实事故。</p>
+<p>我们还花了很多功夫在另一件事上：一个 PR 要走几轮评审和修改才能落地。10 月那篇帖子详细写了这部分。</p>
+<p>这是双向的。我们把编码规范改得更清楚，让 Claude 一次就做对；也优化了评审器，让它少说废话、只说有用的。</p>
+<p>（图 B：每个已合并 PR 的评审轮数和落地时间。轮数指评审反馈后的 push 次数，落地时间指从打开到合并。2026 年 7 月 6 日到 11 月 8 日，网页与桌面、移动、CLI 仓库合计；7 月 27 日那周是插值补的。）</p>
+<p>评审器的这些改动是产品的一部分。比如，Code Review 默认跳过草稿。它按模式给反馈，而不是每个实例都说一遍。我们还让 Code Review 专注于重要问题，而不是吹毛求疵或老问题。后面的轮次只看新改动，不重开已经关掉的发现。</p>
+<p>轮数少了，工程师就不用守着一个 PR，也不用一直盯着它卡在哪。说到底，他们等 PR 落地的时间变少了。</p>
+<h2>决定什么需要人审</h2>
+<p>（图 C：已合并的 PR，以及其中至多一人参与的占比。2026 年 6 月 29 日到 11 月 8 日，网页与桌面、移动、CLI 仓库合计；每日 PR 数是近似值。「至多一人」指一个人工作者，加上批准了最终提交的人。7 月 27 日那周是插值；CLI 在 11 月 4 日并入了网页与桌面仓库。数据截止到变更开始迁往另一个代码托管平台之前——Approvals 在那边不运行。）</p>
+<p>等指标让我们确信 Code Review 是个靠谱的积木之后，下一个问题是：哪些变更可以不加人就落地，哪些不行？</p>
+<p>先交代两个背景：我们还会对变更跑一道额外的安全扫描，抓那些 bug 查找器通常抓不到的深层问题。我们也建了一组分类器，识别每个变更的风险和影响范围。</p>
+<p>我们第一次尝试做得太复杂了。搞了一个多维度的决策树：看哪些文件有风险、做整体风险分析、看变更本身、看变更大小，试图把这些全揉到一起做决定。召回率还行，问题出在精确率：太多安全的变更被误报成问题。太严了。</p>
+<p>有意思的是，最后管用的反而简单得多。我们把自己的系统描述清楚：这是什么产品、风险在哪、哪些地方修起来代价高。然后让一个分类器请模型帮忙判断：这个变更需不需要额外的人工投入。</p>
+<p>因为分类器是在历史数据上调的、测的，还留了一份保留集，所以启用到生产环境之前，我们信心很足。拿同一个分类器跑过去一年的 PR，输出就能很好地预示它将来的表现。</p>
+<p>这样，变更就分成了两组：高风险和低风险。</p>
+<p>低风险的，我们靠信号。信号全绿，变更就以一人入环的方式进去——也就是只被一个人看过。通常这个人就是指挥 Claude 做这个变更的人。信号全绿之后，他看一眼代码，判断可以落地，点合并。</p>
+<p>代码的其他部分，我们保持要求：两个人在环。</p>
+<h3>从一人到零人</h3>
+<p>下一步是：怎么让大多数代码的评审降到零人工批准？我们开始逐项追问：我们为什么在这里要求人工批准？这些风险等级是怎么来的？</p>
+<p>有些是成立的。有些风险是影响范围本身带来的：只要涉及计费、处理用户数据、安全、登录、管理凭据，都算。</p>
+<p>有些是合规要求。和很多客户一样，我们也要遵守行业法规，某些路径永远需要人。</p>
+<p>我们的观察是：绝大多数变更根本不碰这些地方。所以我们把注意力放在其他所有变更上，目标是在不抬高事故率的前提下，把人工评审时间压到最低。</p>
+<p>风险低的地方，我们就放行，<strong>同时留一个监控，一旦目标指标跑偏就报警。</strong> 放行不了的地方，反而促使我们去看系统的设计。这个变更为什么比我们想的更危险？通常答案是：我们的设计该重新想想了。</p>
+<p>举个例子，Claude Code CLI 的启动流程。如果启动时崩溃、自动更新还没来得及介入，恢复的代价比晚一点出 bug 高得多。</p>
+<p>但把大多数组件都加载进启动路径，会让其他代码也变得危险。代码里几乎每个异常，都可能让启动崩溃。</p>
+<p>所以解法是重看启动路径，把它收紧到启动应用所需的最少组件，其余的正常处理异常。我们做了一些这样的设计改动，把风险隔离到了小得多的组件里。</p>
+<p>让批准更自动化的另一半，是赢得用户信任。Claude Approvals 允许零人工批准的 PR 之后，我们还是看到有人主动请求代码评审，卡住自己的变更等别人看。我们学到的是：让策略能落地的工具，只是拼图的一部分。</p>
+<p>剩下的是团队对系统的信任，那需要时间。下一节讲的外循环，就是我们建立这种信任的方式。</p>
+<p>到 11 月初，我们网页与桌面、移动、CLI 仓库里 96% 的变更，至多一人审就进去了；约三分之一在政策允许的地方，完全没人评审。</p>
+<h2>外循环：盯着质量别掉</h2>
+<p>最重要的问题是这些：我们怎么确保自己没有在拉低质量、可靠性和用户满意度？时间长了又怎么保证？</p>
+<p>于是我们在自己的循环之上，又建了一个循环，如下图。</p>
+<p>（图 D：外循环——合并之后发生的事，决定下一个变更需要什么。）</p>
+<p>我们每天都看自己关心的数据：可靠性、事故、bug、回滚，也就是前面提到的所有结果。我们用这些数据指导分类器，决定哪些变更可以不加额外人工监督就落地、哪些不行，然后不断迭代。</p>
+<p>我们建了评测基线，基线告诉我们什么时候出问题了。出了问题，我们就去看，然后更新分类器。</p>
+<p>每千次合并变更的回滚数，从 6 月的 4.9 降到了 10 月的 1.6。（图 E：2026 年 6 月到 10 月，网页与桌面、移动、CLI 仓库合计；向前修复不算回滚。）</p>
+<p><strong>从 6 月到 10 月，我们回滚变更的比率降了约三分之二，而落地的变更量涨了 7 倍多。</strong></p>
+<p>过去三个月，Claude 聊天 API 的可用性从 99.76% 升到 99.988%，Claude Code API 从 99.82% 升到 99.985%。这背后是很多团队的功劳，但关键点是：落地更多变更，并没有妨碍这些工作。</p>
+<p>外循环让我们在优化内部流水线的同时，守住了质量和用户体验的底线。它也帮我们在内部用户那里建立了信任。</p>
+<h2>让团队写自己的策略</h2>
+<p>一开始，我们用一套策略、一组分类器，覆盖网页与桌面、移动、CLI 仓库。后来发现，跨领域的风险分类行不通，尤其当产品不一样的时候——比如 CLI、桌面应用、API、后端服务。它要么太严，要么太松。</p>
+<p>于是我们改了。现在有一套默认策略，覆盖大多数代码。项目和团队再按自己交付的东西、交付的方式，覆盖其中一些风险分类。因为中央策略还在，策略或分类器的变更，仍然可以在所有项目里走同一套流程。</p>
+<p>能按文件夹、按产品、或为整个组织快速定义策略，这帮了大忙。它让团队能自己摸清自己的系统，自己决定策略。</p>
+<p>我们看到大家为这些事情建了自定义分类器：</p>
+<ul>
+<li><strong>风险。</strong> 这个变更要是错了，有多糟？</li>
+<li><strong>架构。</strong> 这个系统、或系统的这一部分，必须守住的不变量是什么？</li>
+<li><strong>决策。</strong> 这个 PR 里有没有一个需要人来做的决定？</li>
+<li><strong>紧急通道。</strong> 这个 PR 是不是正在进行的事故响应的一部分？如果是，可以放松一些落地前的规则。</li>
+</ul>
+<p>它还让我们能做联邦式管理。Claude Approvals 支持嵌套的策略文件，所以不存在一套所有人都必须遵守的单一策略，但有一套默认的顶层策略。</p>
+<p>我们的安全团队用了一个变体，设置批准策略，让大批漏洞修复能快速进去。</p>
+<p>这一点很重要，因为如果没有快速评审和合并修复的办法，这些修复就会堆积起来，工程团队会被处理它们拖垮。</p>
+<h2>从批准到合并</h2>
+<p>PR 被批准不是流程的终点。下一步是从批准走到合并。</p>
+<p>为此我们建了一个工具，叫 PR Steward（beta 版）。它的工作是让 PR 做好落地的准备，不用人守着。</p>
+<p>有合并冲突，它帮你处理。测试挂了，它帮你处理。它的设计是：自己不批准任何东西，也不合并任何东西。</p>
+<p>它还负责围绕主干做协调。如果主干被某个变更弄坏了，它会等主干修好，再更新其他分支，而不是让每个分支都自己去想办法。</p>
+<p>落地也只是故事的一半。每周几万个变更要上生产，这逼着我们也去优化落地和发布流程。那本身就是一个大故事，我们会在后续帖子里分享。</p>
+<h2>把开发者体验当成一个实证问题</h2>
+<p>大家信任这套系统来落地变更，而当他们需要做真正的代码评审时，他们会参与进来。问的是这类问题：这是对的问题吗？这是对的做法吗？约束和权衡是什么？</p>
+<p>他们不用再去求人评审、为评审吵架、守着修复直到做完、一直等测试变绿才能落地。只要安全、只要合理，这套流程的大部分现在都有人（系统）管了。</p>
+<p>这是 claude.ai 网页端的情况：</p>
+<table>
+<thead>
+<tr>
+<th>中位时间</th>
+<th>约三个月前</th>
+<th>11 月初</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>等待批准</td>
+<td>5 小时</td>
+<td>2 小时</td>
+</tr>
+<tr>
+<td>落地到上生产</td>
+<td>11 小时</td>
+<td>4 小时</td>
+</tr>
+<tr>
+<td>首次 push 到上生产</td>
+<td>21 小时</td>
+<td>8 小时</td>
+</tr>
+</tbody>
+</table>
+<p>Approvals 是其中一部分。持续部署、更快更可靠的评审，也都在里面。</p>
+<p>我们取得这些结果，部分靠的是对开发者体验采取实证的方法。我们用结果、用数字来看问题。</p>
+<p>我们不信任系统的任何单一部件能包办一切，或者干脆「应该能用」。我们通过评测、通过拿历史数据调校，一点点建立对这些部件的信心。然后确保每个部件都有某种护栏，让我们知道整个系统在朝对的方向走。</p></article>
+<nav class="pager"><a href="2026-12-13-9.html"><span class="dir">← 上一篇</span>万能提示词（修复任何 vibe coding 项目）</a><a href="2026-12-11-7.html"><span class="dir">下一篇 →</span>给 Agent Harness 松绑</a></nav>
+<footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
+</div>
+</body>
+</html>

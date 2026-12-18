@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1578" viewBox="0 0 1600 1578" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1578" fill="#fafaf9"/>
+<path d="M 360 789 C 430 789, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 125, 680 125" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 215, 680 215" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 305, 680 305" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 395, 680 395" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 485, 680 485" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 789 C 430 789, 440 580, 500 580" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 580 C 590 580, 590 645, 680 645" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 735, 680 735" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 825, 680 825" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 915, 680 915" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 789 C 430 789, 440 1010, 500 1010" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 1010 C 590 1010, 590 1075, 680 1075" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1165, 680 1165" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1255, 680 1255" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1345, 680 1345" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 789 C 430 789, 440 1440, 500 1440" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1440 C 590 1440, 590 1502, 680 1502" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="717" width="320" height="144" rx="16" fill="#1c1917"/>
+<text x="200" y="753" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">在 Anthropic 把 agent 规</text>
+<text x="200" y="783" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">模做大的证据</text>
+<text x="200" y="815" font-size="16" fill="#d6d3d1" text-anchor="middle">加 agent 团队主要买速度，买不到必然</text>
+<text x="200" y="839" font-size="16" fill="#d6d3d1" text-anchor="middle">更好的答案，验证得跟着放大。</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">规模化是第三条路</text>
+<text x="700" y="145" font-size="15" fill="#44403c">除了训大模型、想更久，还能往团队里加 agent，效果可测。</text>
+<rect x="680" y="176" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="176" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="207" font-size="17" font-weight="700" fill="#1c1917">能拆才吃得下并行</text>
+<text x="700" y="235" font-size="15" fill="#44403c">任务拆成独立小块才快，拆不开就重复、冲突、忙协调。</text>
+<rect x="680" y="266" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="266" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="297" font-size="17" font-weight="700" fill="#1c1917">准备期加速不了</text>
+<text x="700" y="325" font-size="15" fill="#44403c">读题拆活打基础那段，加多少 agent 都差不多。</text>
+<rect x="680" y="356" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="356" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="387" font-size="17" font-weight="700" fill="#1c1917">模型质量常压过数量</text>
+<text x="700" y="415" font-size="15" fill="#44403c">单个新模型有时胜过四个旧模型，数量不是万能。</text>
+<rect x="680" y="446" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="446" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="477" font-size="17" font-weight="700" fill="#1c1917">验证是规模的税</text>
+<text x="700" y="505" font-size="15" fill="#44403c">产出涨太快人读不完，只能让 agent 自查互查并留治理。</text>
+<rect x="500" y="560" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="587" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="606" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="606" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="637" font-size="17" font-weight="700" fill="#1c1917">4.3 万 agent 对 5,300 员工</text>
+<text x="700" y="665" font-size="15" fill="#44403c">2026 年 10 月内部平台口径，72% 在 10+ 团队（自家数据）。</text>
+<rect x="680" y="696" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="696" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="727" font-size="17" font-weight="700" fill="#1c1917">团队规模因子 0.38–0.91</text>
+<text x="700" y="755" font-size="15" fill="#44403c">14 项内部测试，100 个到 95% 分数约快 10 倍，token 只多约 14%（实测）。</text>
+<rect x="680" y="786" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="786" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="817" font-size="17" font-weight="700" fill="#1c1917">一周以上工作占比 4%→70%</text>
+<text x="700" y="845" font-size="15" fill="#44403c">3 月到 10 月，时长由 Claude 自己估（自评，弱证据）。</text>
+<rect x="680" y="876" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="876" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="907" font-size="17" font-weight="700" fill="#1c1917">一天申请许可 61,435 次</text>
+<text x="700" y="935" font-size="15" fill="#44403c">一个团队长出文书流程，还招 11 个 agent 处理（经验案例）。</text>
+<rect x="500" y="990" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="1017" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="1036" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1036" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1067" font-size="17" font-weight="700" fill="#1c1917">组织会先被沟通淹没</text>
+<text x="700" y="1095" font-size="15" fill="#44403c">产出可并行，判断和批准不能，瓶颈会搬到人这边。</text>
+<rect x="680" y="1126" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1126" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1157" font-size="17" font-weight="700" fill="#1c1917">自评数字要打折</text>
+<text x="700" y="1185" font-size="15" fill="#44403c">时长难度都由自家模型估，200 倍这类说法尤其要看口径。</text>
+<rect x="680" y="1216" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1216" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1247" font-size="17" font-weight="700" fill="#1c1917">硬件和顺序是硬上限</text>
+<text x="700" y="1275" font-size="15" fill="#44403c">一台显微镜、必须串行的步骤，加 agent 也绕不过。</text>
+<rect x="680" y="1306" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1306" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1337" font-size="17" font-weight="700" fill="#1c1917">官僚会自己长出来</text>
+<text x="700" y="1365" font-size="15" fill="#44403c">规则审批过细，agent 会复制人类的文书病。</text>
+<rect x="500" y="1420" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1447" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1466" width="880" height="72" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1466" width="6" height="72" rx="3" fill="#dc2626"/>
+<text x="700" y="1497" font-size="15" fill="#44403c">并行之前先问两件事：这活能不能拆成独立小块，验结果的办法跟不跟得上。拆不开、验不了，加再多 agent 只是更快地产出</text>
+<text x="700" y="1519" font-size="15" fill="#44403c">没人敢用的东西。</text>
+</svg>

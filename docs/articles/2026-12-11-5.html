@@ -57,6 +57,24 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 #noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
 .video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
 .video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
 </style>
 </head>
@@ -67,7 +85,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <p class="subtitle">Good writing, with or without an agent</p>
 <div class="meta">作者：Addy Osmani（Anthropic Claude Code 团队）<br>原文日期：2026-12-08　收录日期：2026-12-11<br>原文链接：<a href="https://x.com/addyosmani/status/2130198795678015606" target="_blank" rel="noopener">https://x.com/addyosmani/status/2130198795678015606</a><br>译文来源：Muse 翻译（无现成译文，Muse 直接翻译）<div class="tags"><span class="tag">写作</span><span class="tag">Agent</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：好文章要有用、清楚、是你自己的；agent 能润色一切技巧，唯独给不出只有你能写的观点和经历。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><a href="../images/2026-12-11-5.svg" target="_blank" rel="noopener"><img src="../images/2026-12-11-5.svg" alt="好文章，有没有 agent 都一样 思维导图"></a><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-11-5.svg" alt="好文章，有没有 agent 都一样 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
 <h2 class="sec">总结</h2><article><p>Osmani 谈用 agent 写作的边界。好文章是只有作者能写出来的东西：你的视角、经历、热情；没有这些，agent 再润色也救不了。他试过让 agent 找角度、列大纲、当对抗性编辑和技术审稿人，也试过全生成，评价是「还行」——但如果你贡献的只有提示词，内容就和任何人问同一个问题得到的一样。写作的机械部分最容易外包（改语气、改深度、简化技术英语一分钟搞定），难的是模型拿不到的：个人经历、你测出来的数字、你搞砸过的事、你愿意公开捍卫的信念。好文章三要素：有用（为一个你能想象出来的人写；想清读者已有什么上下文、需要什么上下文，文章活在空隙里；全文收成一句可被反驳的主张；用复制粘贴测试删废话——能贴进别人同题文章的段落就是废话）、清楚（具体胜过笼统，可以错但不能不可验证；少用「研究表明」；用短词、拆长句；不用花哨比喻；警惕两个不完整句子拼出的假推理）、是你自己的（表明立场、别两头下注；像说话一样写、朗读检查）。做法上：第一句邀请第二句；每段为下段提供理由；想法完整就停；重写是重组不是磨平；想清楚要说什么后自己写往往更快；语音口述保留声音；Pangram 这类 AI 检测当指南不当目标。</p></article>
 <h2 class="sec">中文全文</h2><article><p>好文章，是只有你能写出来的东西：你的视角、你的经历、你对某件事的热情。没有这些，agent 再怎么润色也救不了。</p>
 <p>写作本质上是人的事。</p>
@@ -134,5 +152,76 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <nav class="pager"><a href="2026-12-11-6.html"><span class="dir">← 上一篇</span>多智能体治理的政治经济学</a><a href="2026-12-07-4.html"><span class="dir">下一篇 →</span>如何在一天内修复你的整个人生</a></nav>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script>
 </body>
 </html>

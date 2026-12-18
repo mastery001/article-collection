@@ -57,6 +57,24 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 #noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
 .video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
 .video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
 </style>
 </head>
@@ -67,7 +85,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <p class="subtitle">Our PRs doubled every 45 days. Here&#x27;s how code review kept up.</p>
 <div class="meta">作者：Mohamed Hegazy（Anthropic）<br>原文日期：2026-12-08　收录日期：2026-12-12<br>原文链接：<a href="https://claude.dev/blog/our-prs-doubled-every-45-days/" target="_blank" rel="noopener">https://claude.dev/blog/our-prs-doubled-every-45-days/</a><br>译文来源：Muse 翻译（网上只有中英对照机译和中文解读，无现成纯中文全文译文）<div class="tags"><span class="tag">Agent</span><span class="tag">代码评审</span><span class="tag">验证</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：只加 AI 评审不够，只要每个变更都要人点头，人就是瓶颈；按风险决定谁来审、用真实结果调校验证，人只看真正需要判断的地方。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><a href="../images/2026-12-12-8.svg" target="_blank" rel="noopener"><img src="../images/2026-12-12-8.svg" alt="我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的 思维导图"></a><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-12-8.svg" alt="我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
 <h2 class="sec">总结</h2><article><p>Anthropic 的 Mohamed Hegazy 复盘：Claude Code 和 Claude 应用的 PR 约每 45 天翻一倍，每周合并量 23 周涨了 12 倍以上，人工逐个审很快就崩了——要么互相盖章放行，要么积压几周。他们的解法不是多加一个 AI 评审员，而是重做批准策略：Claude Approvals 按细粒度分类器判断每个变更的风险和该由谁批准；Code Review 不拿主观的评审评论当标准，而是用过去 12 个月的真实事故、回滚、用户问题来调校，到 9 月底能抓到评测里近 80% 的真实事故。低风险变更信号全绿就一人合并、甚至零人工批准，计费、用户数据、安全、登录、凭据这类仍要双人。到 11 月初，96% 的变更至多一人审，约三分之一零人工审；6 到 10 月每千次变更的回滚从 4.9 降到 1.6，合并量却涨了 7 倍多。数字都是 Anthropic 自家仓库的口径，文中也顺带推广了两个 beta 产品（Claude Approvals、PR Steward），看的时候要记得这层。</p></article>
 <h2 class="sec">中文全文</h2><article><h2>今年早些时候，我们遇到了一个问题</h2>
 <p>我们开 PR 的速度，比清 PR 的速度快多了。变更越堆越多。</p>
@@ -201,5 +219,76 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <nav class="pager"><a href="2026-12-13-9.html"><span class="dir">← 上一篇</span>万能提示词（修复任何 vibe coding 项目）</a><a href="2026-12-11-7.html"><span class="dir">下一篇 →</span>给 Agent Harness 松绑</a></nav>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script>
 </body>
 </html>

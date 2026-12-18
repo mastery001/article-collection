@@ -57,6 +57,24 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 #noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
 .video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
 .video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
 </style>
 </head>
@@ -67,7 +85,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <p class="subtitle">Your Ambition Is Your Agent&#x27;s Bottleneck</p>
 <div class="meta">作者：Addy Osmani（Anthropic Claude Code 团队）<br>原文日期：2026-12-02　收录日期：2026-12-05<br>原文链接：<a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener">https://x.com/addyosmani/status/2128026328871952420</a><br>译文来源：汇智网全文翻译（备选：https://haowenji.com/articles/x-2128044464220540928）<div class="tags"><span class="tag">Agent</span><span class="tag">工作方法</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：你给 agent 的任务有多大，决定你能探到它能力上限的哪里；目标放大后，瓶颈从「做出来」变成验证、决策和砍掉。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><a href="../images/2026-12-05-1.svg" target="_blank" rel="noopener"><img src="../images/2026-12-05-1.svg" alt="你的野心，就是你 agent 的瓶颈 思维导图"></a><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-05-1.svg" alt="你的野心，就是你 agent 的瓶颈 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
 <h2 class="sec">总结</h2><article><p>Osmani 认为，agent 看起来只擅长小事，是因为人们只给它派小事。用今天的模型，把目标放大 10 倍甚至 100 倍，可能比想象中更容易实现——要跨过两道估计：你对模型能力的估计，和模型对自己能力的估计。跨过之后，真正卡住你的不再是「它干不了」，而是三件事：验证做出来的东西对不对、判断值不值得上线、不值得时果断砍掉。他用 20 世纪初工厂电气化的类比（换了电动机却保留蒸汽机时代的厂房布局，生产率没涨）说明：只提速不改计划，等于在旧厂房里换电机。具体工具包括：2x/5x/10x/100x 野心阶梯（每一级换一个瓶颈：写→审→协调→验证→判断/品味，「每一个零都是一个新的瓶颈」）；把工期估算除以 30 的练习，并把挡路的东西分成真实约束、惯性约束、验证约束三堆；目标应是「10 倍经过验证的产出」而非 10 倍产出，否则只是放大版的垃圾（slop）；维护一份 IMPOSSIBLE.md 失败清单，记录 agent 做不到的任务，换新模型时重试；用三个指标衡量野心是否 justified：回滚率、从证据到决策的时间、失败实验按时被砍掉的比例。需要注意：文中 10x/100x 没有实测案例，「除以 30」和「slop 便宜 1000 倍」没有出处；但「瓶颈转向验证」有数据支持（Google DORA 2025 显示写代码省下的时间转移到了审查与验证）。</p></article>
 <h2 class="sec">中文全文</h2><article><p>你想做的事，放大 10 倍甚至 100 倍的那个版本，用今天的模型可能比你想象的更容易做到。拦住你的人可能是你自己。因为你不仅要越过你自己的估计，还要越过模型对它自己能力的估计。而一旦越过去了，你很少会被「它干不了」挡住——你被挡住的地方，是需要验证它、对它做决定，或者在它不该继续的时候砍掉它。所以这篇基本上就是在讲这几件事。</p>
 <h2>引擎与马达</h2>
@@ -350,5 +368,76 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <nav class="pager"><a href="2026-12-06-2.html"><span class="dir">← 上一篇</span>如何构建常驻 Agent</a><span class="spacer"></span></nav>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script>
 </body>
 </html>

@@ -57,6 +57,24 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 #noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
 .video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
 .video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
 </style>
 </head>
@@ -67,7 +85,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <p class="subtitle">the master prompt (fix any vibecoded project)</p>
 <div class="meta">作者：gabriel（@gabriel1）<br>原文日期：2026-12-09　收录日期：2026-12-13<br>原文链接：<a href="https://x.com/gabriel1/status/2130749150522114306" target="_blank" rel="noopener">https://x.com/gabriel1/status/2130749150522114306</a><br>译文来源：Muse 翻译（原文存档：xmdbot.com/c/cR2bC7Pb）<div class="tags"><span class="tag">Agent</span><span class="tag">提示词</span><span class="tag">工作方法</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：先读懂意图、退后十步、质疑一切、无情简化、证明而非假设——规则越少，模型越聪明。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><a href="../images/2026-12-13-9.svg" target="_blank" rel="noopener"><img src="../images/2026-12-13-9.svg" alt="万能提示词（修复任何 vibe coding 项目） 思维导图"></a><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-13-9.svg" alt="万能提示词（修复任何 vibe coding 项目） 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
 <h2 class="sec">总结</h2><article><p>gabriel 分享了他修复任何 vibe coding 项目的「万能提示词」，适用范围不限于代码，研究、文档、演示、交易都行。核心流程九步：先读他写过的所有原始提示词（不要摘要，摘要恰好丢掉最重要的东西），带强烈的近因偏向，找出他真实意图里那 10% 真正重要的；退后十步，用第一性原理和穷尽式调研重新想问题，列 10 个从保守到疯狂的方案；质疑每一个大决策，列出最该质疑的 Top 10；无情简化——人们用 AI 的方式是不断加东西、从不退后看，于是核心抽象层层打补丁，目标是把规模砍到原来的 1/2 到 1/4，删缓存、删重复路径、删没人改的配置，举证责任在「保留」不在「删除」；给人看的东西要简单到 2 秒看懂；证明而非假设，用「显然检查」当测谎仪，区分已证明和猜测；先把一小片做到完美再放大；沟通要大白话、超具体、第一句总结；最后先回报意图、质疑清单、缺口、5 个方案、简化计划和批量问题，并以「还是我直接全部修好？」结尾。全篇的元原则：意图是广阔的，指令只是空间里的小指针；每加一条硬规则，模型就笨 10 个 IQ 点，所以别把这些当清单，当方向用。</p></article>
 <h2 class="sec">中文全文</h2><article><p>在你做任何事之前，先读我为这个项目写过的每一条提示词——原始提示词和完整对话记录，不要摘要——并且带上强烈的近因偏向（越近的越重要）。然后退后十步，不带偏见地深想：我的真实意图到底是什么，而不是我字面上打了什么。我说的话大概 90% 对真正的目标都不重要，找到重要的那 10%。质疑我们做过的每一个大决策，穷尽地考虑所有选项。然后无情地简化，并且证明一切真的能用，而不是假设它能用。人们用 AI 的方式是不断往上加东西、从来不退后看，所以先假设：重要的抽象和核心数据对象已经极度臃肿或根本不合身，上面层层叠着没人质疑过的垃圾和补丁。我们要无情地把这些全清掉。</p>
 <p>这套方法适用于任何项目：代码、研究、知识工作、演示、交易、文档，什么都行。所以下面的例子来自不同类型的项目，挑适合的用，其余的翻译成你正在做的事。</p>
@@ -174,5 +192,76 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <nav class="pager"><a href="2026-12-13-10.html"><span class="dir">← 上一篇</span>让防御方在 AI 转型中占上风</a><a href="2026-12-12-8.html"><span class="dir">下一篇 →</span>我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的</a></nav>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script>
 </body>
 </html>

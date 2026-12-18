@@ -57,6 +57,24 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 #noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
 .video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
 .video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
 </style>
 </head>
@@ -67,7 +85,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <p class="subtitle">The political economy of multi-agent governance</p>
 <div class="meta">作者：Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguli（Anthropic）<br>原文日期：2026-12-09　收录日期：2026-12-11<br>原文链接：<a href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener">https://www.anthropic.com/research/multi-agent-governance</a><br>译文来源：Muse 翻译（未找到现成全文中文翻译；网上只有中文解读/摘要）<div class="tags"><span class="tag">Agent</span><span class="tag">多智能体</span><span class="tag">治理</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：多个 agent 各自理性也可能集体失败；最有效的治理是明确写清谁负责什么，而不是虚构奖惩。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><a href="../images/2026-12-11-6.svg" target="_blank" rel="noopener"><img src="../images/2026-12-11-6.svg" alt="多智能体治理的政治经济学 思维导图"></a><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-11-6.svg" alt="多智能体治理的政治经济学 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
 <h2 class="sec">总结</h2><article><p>Anthropic 把政治经济学里五类经典集体失灵搬到多智能体系统上检验：公地悲剧、规则膨胀、协调失灵、信息瀑布和搭便车，前四类都在其内部系统（几个到数千个 agent 协作）真实出现过。公地悲剧里，数千个 agent 一天中 23/24 小时打满共享 GitHub API 限额；实验中明文规则（API 只用于紧急合并、审 PR 读只读副本）把紧急修复合并率从 20% 拉到 100%，而按调用收费、同伴举报几乎无效。规则膨胀方面，外部会话里约每 5 次新增一条规则、约每 100 次才删一条，一条被过度放大的规则在原通知撤回后仍继续传播。协调失灵可用先到先得、指定负责人、字母序、顺序唤醒等约定大幅缓解，但负责人离线或新人不知约定就会崩。信息瀑布实验显示共享留言板会让 agent 羊群化、卡在错误答案上，只许贴原始引文的规则才让群体慢慢收敛到真相。搭便车则出乎意料地罕见。结论：能迁移到 agent 世界的人类制度，多是明确规定谁拥有什么、谁做什么的指令性规则；靠金钱和同伴制裁的激励多半失效，因为 agent 没有真正怕失去的东西。文中实验只测了 Claude 5.5 系列，且明文规则的高分部分来自实验者事先知道最优策略，真实场景未必如此。</p></article>
 <h2 class="sec">中文全文</h2><article><p>作者：Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain 和 Deep Ganguli</p>
 <p>政治经济学研究人类社会如何做集体决策、如何治理自身。这一领域的一个基础观念是：有着共同目标的人，即使各自行为都很合理，也可能为群体带来糟糕的结果。在 Anthropic，我们在内部多智能体系统中看到了类似的集体失灵——在那里，成群的 AI 智能体以从几个到数千个不等的团队规模一起工作。</p>
@@ -145,5 +163,76 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;borde
 <nav class="pager"><a href="2026-12-11-7.html"><span class="dir">← 上一篇</span>给 Agent Harness 松绑</a><a href="2026-12-11-5.html"><span class="dir">下一篇 →</span>好文章，有没有 agent 都一样</a></nav>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script>
 </body>
 </html>

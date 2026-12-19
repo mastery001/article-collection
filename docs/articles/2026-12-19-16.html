@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如何评估新模型：六家团队的四条最佳实践 · 文章收藏</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--line:#2c2f36;--accent:#7aa7ff;--card:#1c1f24;--code:#23262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{padding:32px 0 8px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.site-head h1{font-size:32px;margin:0 0 4px}
+.site-head p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .takeaway{margin:0;font-size:15.5px;line-height:1.7}
+.tags{margin-top:10px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 4px 0}
+h1.title{font-size:28px;line-height:1.4;margin:16px 0 8px}
+.subtitle{color:var(--muted);font-style:italic;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14.5px;line-height:1.9;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.meta .tag{margin-bottom:0}
+.takeaway-box{background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 28px}
+h2.sec{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h2{font-size:22px;margin:36px 0 12px;line-height:1.45}
+article h3{font-size:19px;margin:28px 0 10px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;border-radius:8px;display:block;margin:20px auto}
+article blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--line);color:var(--muted)}
+article code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:15px;word-break:break-all}
+article pre{background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
+article pre code{background:none;padding:0;font-size:14px;word-break:normal}
+article table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+article ul,article ol{padding-left:26px;margin:0 0 18px}
+article li{margin-bottom:6px}
+.mindmap img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mindmap figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+figure.mindmap{margin:0}
+.pager{display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;line-height:1.6}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager .dir{color:var(--muted);font-size:13px;display:block}
+.pager .spacer{flex:1}
+.back{font-size:15px}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.toolbar input[type=search]{flex:1 1 200px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.toolbar select{padding:10px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.card .cover{width:100%;height:180px;object-fit:cover;border-radius:8px;margin:0 0 12px;display:block}
+#noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
+.video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
+.video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
+@media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 文章收藏</a>
+<h1 class="title">如何评估新模型：六家团队的四条最佳实践</h1>
+<p class="subtitle">How to evaluate new models: four best practices from six teams</p>
+<div class="meta">作者：Sara Mote（Anthropic）<br>原文日期：2026-12-17　收录日期：2026-12-19<br>原文链接：<a href="https://claude.com/resources/articles/how-teams-evaluate-new-models" target="_blank" rel="noopener">https://claude.com/resources/articles/how-teams-evaluate-new-models</a><br>译文来源：Muse 翻译（网上有掘金中文版，但抓取受阻未能核对全文，故自行翻译）<div class="tags"><span class="tag">Agent</span><span class="tag">评测</span><span class="tag">模型选择</span></div></div>
+<div class="takeaway-box"><strong>一句话要点</strong>：别拿公开榜单选模型：用自己的真实工作建评测，每档 effort 都重测，速度、成本、一致性和评测本身一起打分。</div>
+<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-19-16.svg" alt="如何评估新模型：六家团队的四条最佳实践 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec">总结</h2><article><p>Anthropic 汇总六家团队（交易公司、对冲基金、咨询公司和三家软件公司）评测新模型的做法，给出四条实践：一、用真实工作建评测，评分标准按自己人的标准来，Rogo 的 BigFinance Bench 有 928 道任务、15,656 条评分标准；二、新模型一到就重测每一档 effort，Optiver 发现 Opus 5.5 在 medium 档以 75.7% 追平 Opus 5 extra-high 的 75.0%，输出 token 少 53%；三、评分不止通过率，还要看延迟、成本、一致性和错法，Box 发现 Opus 5.5 用三分之一 token 达到同等质量；四、持续检查评测本身，淘汰人人能过的任务。文中数字均为各公司自家内部测试、经 Anthropic 转述，且只测 Claude 系列，看时记得这层。</p></article>
+<h2 class="sec">中文全文</h2><article><p>公开基准是了解模型能力的一个不错的起点。但就像我们在介绍 Claude Opus 5.5 时说的，到了今天这个能力水平，光看基准分数的差距，已经说明不了全部问题。先进模型正在把很多基准「刷满」。比如在 SWE-bench Pro 的一个子集上，Claude Opus 5.5 解出了 89.9% 的任务，Claude Fable 5.2 解出了 93%。而且有时候，这点小差距来自基础设施的噪声，不是性能本身。</p>
+<p>我们那份《AI agent 评测指南》讲的是评分器、试验次数、通过率这些机制。但评测在实际工作中到底长什么样？我们去看了六家团队——一家交易公司、一家对冲基金、一家咨询公司，还有三家软件公司——是怎么拿自己真正要做的活儿来测新模型的。</p>
+<p>这几家团队的做法是：用真实工作来建评测；每一档 effort 设置都跑一遍；在准确率之外，同时给速度、成本和一致性打分；还持续检查评测本身。下面讲他们具体怎么做，以及你能借鉴什么。</p>
+<h2>1. 用真实工作来建评测</h2>
+<p>想知道模型在你的工作上表现如何，就用真实任务来建评测，评分标准就按你自己的人被要求达到的那个标准来。Rogo 和 Walleye Capital 就是这么设计的：由真正做这些工作的领域专家来写任务、参考答案和评分细则。</p>
+<h3>Rogo：用要求分析师的同一把尺子量模型</h3>
+<p>Rogo 为投资银行、私募股权公司和其他金融机构运营一个 AI 平台。</p>
+<p>公开的金融基准通常只测某个子技能，或者把原文直接递给模型、只看最后一个数字。「金融对自己人的要求比这高得多，」Rogo 应用 AI 团队的 Alex Wang 说，「金融里的判断，在核心分析开始之前就已经开始了：先决定该用哪些信息源，是财报、电话会记录还是市场数据；还要把每家公司、每笔交易的具体细节对齐。」</p>
+<p>为了复刻真实的金融工作，Rogo 建了 BigFinance Bench：928 道由金融从业者写的开放式研究任务，覆盖估值、可比公司、并购、盈利质量和筛选。在 Rogo 的评测里，模型可以开卷、用工具，就像真人做金融工作一样。</p>
+<p>整个基准里，Rogo 写了 15,656 条单独的评分标准，由 52 位金融从业者编写，再由 12 位资深评审独立审核。平均每道任务有 17 条带权重的标准，评的是底层研究的质量、金融概念用得对不对、分析严不严谨，而不只是最后那个答案对不对。把每一步都打分，Rogo 就能更清楚地看到模型真实的表现。</p>
+<p>「一个推导干净的错误答案，一分钟就能修好；而一个没有推导过程的正确答案，没法信任，也就没法用，」Wang 说。</p>
+<h3>Walleye Capital：在工作实际发生的地方测</h3>
+<p>对冲基金 Walleye Capital 的评测，用的就是研究员日常处理的那类任务，环境也是他们平时用的那个环境。「公开基准在这儿帮不上什么忙，因为它们跑的不是我们的数据、我们的代码，也不是我们的惯例，」Walleye Capital 中央股票量化研究工程负责人 Frank Corrao 说。</p>
+<p>任务从常规的数据分析，到 alpha 建模，再到组合优化，都有。agent 就在 Walleye 代码的真实 checkout 里干活，能访问真实的市场数据。</p>
+<p>这些评测帮 Walleye 团队看清：工作流的哪些环节可以放心交给模型，哪些环节人还得盯得更紧。它们还帮团队判断，模型周围的指令、工具和 harness 应该怎么改进。</p>
+<h2>2. 新模型一到，每一档 effort 都重测</h2>
+<p>新模型发布后，你得重新看看自己的 effort 设置——它决定模型在回答之前做多少推理、检查和探索。effort 越高，通常 token 消耗越多，所以给你的工作找到合适的默认档位，本质上就是在质量和成本之间找平衡。</p>
+<p>Optiver、Deloitte 和 Factory 都发现：新模型在较低的 effort 档位上，表现能追平甚至超过旧模型在较高档位上的表现。（关于怎么选模型和 effort 设置，我们写过不少。）</p>
+<h3>Optiver：同样的准确率，一半的推理预算</h3>
+<p>全球交易公司 Optiver 的评测之一，是用它给交易实习生的考试来测新模型：88 道题，涵盖市场机制、衍生品定价、风险与对冲。Optiver 让每个模型在每一档 effort 下——从 low 到 extra-high——完整做五遍这套考试，不使用工具。</p>
+<table>
+<thead>
+<tr>
+<th>Effort</th>
+<th>Claude Opus 5.5</th>
+<th>Claude Opus 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>74.3%</td>
+<td>68.4%</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>75.7%</td>
+<td>72.0%</td>
+</tr>
+<tr>
+<td>High</td>
+<td>75.9%</td>
+<td>73.4%</td>
+</tr>
+<tr>
+<td>Extra-high</td>
+<td>76.8%</td>
+<td>75.0%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Optiver 对 Opus 系列模型的内部测试结果，2026 年 9 月。</em></p>
+<p>对比两个 Opus 模型时，Optiver 发现：Opus 5.5 在 medium 档位拿到 75.7%，而 Opus 5 在 extra-high 档位是 75.0%，而且 Opus 5.5 用的输出 token 少了 53%。也就是说，新模型用更低的档位追平了旧模型 extra-high 的分数，推理预算大约只花了一半。</p>
+<p>在 Optiver 的 agentic 编码评测集上——那里的结果波动更大——Opus 5.5 在同样的设置下也用更少的资源做到了同样的事。两个模型都跑 high 档位，Opus 5.5 达到了与 Opus 5 相同的评审质量，agent 轮次少了 31%，输出 token 少了 21%。</p>
+<h3>Deloitte：找到能稳稳达标的最低档位</h3>
+<p>Deloitte 在顾问经常做的两类工作上测试 Opus 5.5：一类是审查代码找 bug，另一类是分析业务问题并给出建议。对每项任务，Deloitte 都先定一个质量标准，再找出能稳定达到这个标准的最低 effort 档位。「我们看平均水平，也看模型错在哪里。漏掉一个 bug，或者算错一次，都可能很要紧，」Deloitte Consulting LLP 首席信息官 Carl Bennett 说。</p>
+<p>在代码审查里，Opus 5.5 在最低 effort 档位就抓住了 72% 的已知 bug，而 Opus 5 在 high 档位是 56%。在业务分析里，Deloitte 问三个问题：</p>
+<ul>
+<li>计算对不对？</li>
+<li>证据说明了什么、模型假设了什么，讲清楚了吗？</li>
+<li>分析能不能支撑给出的建议？</li>
+</ul>
+<p>在 Deloitte 测试的许多任务上，Opus 5.5 用 low 档位就达到了这个标准。每遇到一种新类型的工作，Deloitte 都会把评测重新跑一遍。</p>
+<p>Deloitte 还会把人花在审查和修正上的时间算进去。「如果我们为一个答案少付了钱，却得重跑一遍，或者花更多时间去修它，这活儿总成本反而可能更高，」Bennett 说。</p>
+<h3>Factory：回报是一个新的默认档位</h3>
+<p>Factory 为企业开发 AI 编程 agent，effort 设置会影响客户付多少钱、要等多久。「我们默认用那个在成本和结果之间平衡得最好的推理档位，」Factory 技术团队成员 Zimu Li 说。</p>
+<p>这个默认档位历史上一直是 high。但 Factory 发现，Opus 5.5 在 medium 档位就能在内部评测上追平 Opus 5 的 high 档位，输出 token 还少了 20% 到 25%。于是它成了 Factory 第一个会默认用 medium 档位的 Anthropic 模型。</p>
+<h2>3. 评分不止看通过还是不通过</h2>
+<p>选对 effort 档位，就是在质量和成本之间找对平衡，所以评分必须超出简单的通过率。Box 和 Deloitte 会测这些东西：模型花了多长时间、工作成本多少、结果能不能复现，以及过程中出了什么错。</p>
+<h3>Box：重复运行，才能看出一致性</h3>
+<p>在模型评测里，Box 用专家构建的测试用例来给 AI agent 的交付物打分，不用真实客户内容。</p>
+<p>专家为每项任务写一份带权重的评分细则，里面还埋了陷阱：模型要是自信地说了文档并不支持的东西，就要扣分。同一次运行里，Box 还记录 token 数、成本、完成时间和调用的工具。Box 还测多次运行之间的一致性，因为客户往往会把同一项任务跑在每一份合同、每一张发票上。</p>
+<p>「跑一次，你看到的是模型能做到什么；跑很多次，你看到的是它实际上会做什么，」Box AI 产品副总裁 Yashodha Bhavnani 说，「不一致的代价，不只是那份差的交付物；它还会让你没法信任那些好的。」</p>
+<p>在 Box 的评测里，Opus 5.5 达到与 Opus 5 相同的质量水平，用的 token 只有 Opus 5 的三分之一。</p>
+<h3>Deloitte：漏报和误报要一起算</h3>
+<p>评测代码审查时，Deloitte 会构建带有已知缺陷的用例，这样就能看清模型抓住了哪些 bug、漏掉了哪些，又有多少次把不存在的问题报了出来。</p>
+<p>「如果只测抓住了多少 bug，你奖励的可能是把每个可能的疑点都报上来的模型。如果只测误报，一个几乎什么都不说的模型看起来也会很好，但它漏掉的重要缺陷你就看不见了，」Bennett 说。</p>
+<p>Deloitte 发现，Opus 5.5 抓住了更多已知 bug，同时给审查者留下的噪声也更少。</p>
+<h2>4. 检查评测本身，不只是模型</h2>
+<p>评测和任何工具一样，需要维护。看看模型是怎么处理你最难的那些任务的，你就能判断：这套评测还在测你当初想测的东西吗？是不是该把门槛抬高了？</p>
+<h3>Optiver：一个此前没有模型发现的陷阱</h3>
+<p>Optiver 的市场数据评测，会把来自多个数据馈送的交易消息交给模型，让它判断哪些值得合并。这些消息带纳秒级时间戳，分析时不能丢精度。人和模型都常常把这些时间戳转成标准的浮点数据类型，一转就四舍五入了，下游分析里就会多出一个并不真实的时间模式。</p>
+<p>Opus 5.5 注意到，它第一次算出的结果呈现出异常规整的模式。它回去查了原始时间戳，发现了四舍五入的问题，然后用全精度重跑了一遍。它拿到了可用分数的 96.3%，而 Opus 5 是 93.2%，输出 token 还少了 39%，在 Optiver 测试的八个模型里排第一。</p>
+<p>「我们知道，这是此前任何模型在任何评测里都没发现过的一个具体问题，所以看到一个模型找到它、还处理对了，特别有意思，也特别让人兴奋，」Optiver 高级 AI 工程师 Rohan Mirchandani 说。</p>
+<p>这个陷阱，是模型在它的分析评测里最后几个持续答错的点之一，所以那套基准现在已经接近饱和。Optiver 打算在同一领域再建一套更难的评测。</p>
+<h3>Rogo：把每个模型都能过的任务淘汰掉</h3>
+<p>Rogo 的做法也一样：产品每多一项新能力，就加进能证明这项能力的任务；每个模型现在都能过的任务，就淘汰掉。「把评测当成一个产品，而不是一份一次性的报告，」Wang 说。</p>
+<h2>下次做模型评测的清单</h2>
+<p>纵观这几家团队，同样的最佳实践一再出现：</p>
+<ol>
+<li><strong>从真实工作的输入和标准出发。</strong></li>
+<li><strong>把每一档 effort 都扫一遍，定好默认档位，每个新模型来了都重新看。</strong></li>
+<li><strong>评分不止看任务通过率，还要包括延迟、成本和方差。</strong></li>
+<li><strong>评测接近饱和时，淘汰旧任务，建更难的。</strong></li>
+</ol>
+<p>「评测应该成为任何做 AI 的公司的执念，」Rogo 的 Alex Wang 说。</p>
+<p>想建你的第一套评测，可以看我们的点播课程《AI agent 评测》。</p></article>
+<nav class="pager"><a href="2026-12-19-17.html"><span class="dir">← 上一篇</span>通往 AI 原生 SDLC 的路：从哪儿开始，怎么开始</a><a href="2026-12-17-15.html"><span class="dir">下一篇 →</span>重新思考 Claude Code 最佳实践</a></nav>
+<footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
+</div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script>
+</body>
+</html>

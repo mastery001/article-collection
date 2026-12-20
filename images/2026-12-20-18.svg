@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1556" viewBox="0 0 1600 1556" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1556" fill="#fafaf9"/>
+<path d="M 360 778 C 430 778, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 125, 680 125" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 215, 680 215" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 305, 680 305" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 395, 680 395" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 485, 680 485" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 778 C 430 778, 440 580, 500 580" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 580 C 590 580, 590 645, 680 645" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 735, 680 735" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 825, 680 825" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 915, 680 915" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 778 C 430 778, 440 1010, 500 1010" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 1010 C 590 1010, 590 1075, 680 1075" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1165, 680 1165" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1255, 680 1255" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1010 C 590 1010, 590 1345, 680 1345" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 778 C 430 778, 440 1440, 500 1440" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1440 C 590 1440, 590 1491, 680 1491" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="706" width="320" height="144" rx="16" fill="#1c1917"/>
+<text x="200" y="742" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">防御方现在就该启动的七个安</text>
+<text x="200" y="772" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">全项目</text>
+<text x="200" y="804" font-size="16" fill="#d6d3d1" text-anchor="middle">攻击快到按分钟算，防御靠提前建系统，</text>
+<text x="200" y="828" font-size="16" fill="#d6d3d1" text-anchor="middle">不靠出事时反应快。</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">变的不是点子，是时间</text>
+<text x="700" y="145" font-size="15" fill="#44403c">七个项目都不新，但入侵从偷 token 到拿下云只要约三小时。</text>
+<rect x="680" y="176" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="176" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="207" font-size="17" font-weight="700" fill="#1c1917">先让 agent 看得见、看得懂</text>
+<text x="700" y="235" font-size="15" fill="#44403c">日志全、格式统一、上下文齐，agent 才能替人做第一遍调查。</text>
+<rect x="680" y="266" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="266" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="297" font-size="17" font-weight="700" fill="#1c1917">资产地图要活着</text>
+<text x="700" y="325" font-size="15" fill="#44403c">不知道有什么、归谁、连着什么，出事时就只能现查现猜。</text>
+<rect x="680" y="356" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="356" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="387" font-size="17" font-weight="700" fill="#1c1917">补丁慢多半是等，不是干</text>
+<text x="700" y="415" font-size="15" fill="#44403c">等负责人、审批、窗口的时间，比真正修复还长。</text>
+<rect x="680" y="446" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="446" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="477" font-size="17" font-weight="700" fill="#1c1917">决策提前做</text>
+<text x="700" y="505" font-size="15" fill="#44403c">哪些能自动遏制、哪些要人拍板，事故前定好，别临场开会。</text>
+<rect x="500" y="560" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="587" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="606" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="606" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="637" font-size="17" font-weight="700" fill="#1c1917">横向移动平均 29 分钟</text>
+<text x="700" y="665" font-size="15" fill="#44403c">CrowdStrike 2025 年数据，最快 27 秒（第三方报告）。</text>
+<rect x="680" y="696" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="696" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="727" font-size="17" font-weight="700" fill="#1c1917">已知被利用漏洞只修了 26%</text>
+<text x="700" y="755" font-size="15" fill="#44403c">Verizon 报告，2025 年低于前一年 38%，中位解决 43 天。</text>
+<rect x="680" y="786" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="786" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="817" font-size="17" font-weight="700" fill="#1c1917">60,727 个候选漏洞只补了 1,424 个</text>
+<text x="700" y="845" font-size="15" fill="#44403c">Claude 截至 12 月 5 日数据，瓶颈在验证与打补丁（自家口径）。</text>
+<rect x="680" y="876" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="876" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="907" font-size="17" font-weight="700" fill="#1c1917">近 29% 漏洞 CVE 当天已被利用</text>
+<text x="700" y="935" font-size="15" fill="#44403c">VulnCheck 数据，所以要预备无补丁时的缓解手段。</text>
+<rect x="500" y="990" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="1017" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="1036" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1036" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1067" font-size="17" font-weight="700" fill="#1c1917">可观测性也是攻击面</text>
+<text x="700" y="1095" font-size="15" fill="#44403c">给 agent 的全景视图，落到攻击者手里就是一张导航图。</text>
+<rect x="680" y="1126" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1126" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1157" font-size="17" font-weight="700" fill="#1c1917">清单类工作最适合 agent</text>
+<text x="700" y="1185" font-size="15" fill="#44403c">盘点、对账、保鲜这类没人爱干的活，正是 agent 的长项。</text>
+<rect x="680" y="1216" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1216" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1247" font-size="17" font-weight="700" fill="#1c1917">基线比目标更能要到预算</text>
+<text x="700" y="1275" font-size="15" fill="#44403c">先量出今天有多慢，改进和投入才有可比的证据。</text>
+<rect x="680" y="1306" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1306" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1337" font-size="17" font-weight="700" fill="#1c1917">预批准是信任的工程化</text>
+<text x="700" y="1365" font-size="15" fill="#44403c">把低风险变更的审批前置，本质是把判断写进流程。</text>
+<rect x="500" y="1420" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1447" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1466" width="880" height="50" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1466" width="6" height="50" rx="3" fill="#dc2626"/>
+<text x="700" y="1497" font-size="15" fill="#44403c">任何要靠临场反应赢的局面，都该提前改造成靠系统和预先决策赢：先量基线，再给每件事定负责人和指标。</text>
+</svg>

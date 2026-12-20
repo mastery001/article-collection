@@ -2,7 +2,7 @@
 
 个人阅读库：Agent 工程与战略、自我改变、写作类长文。每篇含思维导图（核心观点 / 论证与证据 / 延伸思考 / 带走什么）、中文总结与中文全文，由 Muse 自动收录与同步。
 
-**[Agent Harness 工具包](harness-toolkit.md)**：构建 agent harness 的最佳实践手册（8 模块 40 条，含做法/为什么/不适用/来源），网站版见 [harness.html](https://mastery001.github.io/article-collection/harness.html)。
+**[Agent Harness 工具包](harness-toolkit.md)**：构建 agent harness 的最佳实践手册（8 模块 40 条实践 + 16 条提示词精选，含做法/为什么/不适用/来源），网站版见 [harness.html](https://mastery001.github.io/article-collection/harness.html)。
 
 共 18 篇，按收录日期倒序：
 

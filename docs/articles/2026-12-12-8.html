@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,9 +108,10 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">Our PRs doubled every 45 days. Here&#x27;s how code review kept up.</p>
 <div class="meta">作者：Mohamed Hegazy（Anthropic）<br>原文日期：2026-12-08　收录日期：2026-12-12<br>原文链接：<a href="https://claude.dev/blog/our-prs-doubled-every-45-days/" target="_blank" rel="noopener">https://claude.dev/blog/our-prs-doubled-every-45-days/</a><br>译文来源：Muse 翻译（网上只有中英对照机译和中文解读，无现成纯中文全文译文）<div class="tags"><span class="tag">Agent</span><span class="tag">代码评审</span><span class="tag">验证</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：只加 AI 评审不够，只要每个变更都要人点头，人就是瓶颈；按风险决定谁来审、用真实结果调校验证，人只看真正需要判断的地方。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-12-8.svg" alt="我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Anthropic 的 Mohamed Hegazy 复盘：Claude Code 和 Claude 应用的 PR 约每 45 天翻一倍，每周合并量 23 周涨了 12 倍以上，人工逐个审很快就崩了——要么互相盖章放行，要么积压几周。他们的解法不是多加一个 AI 评审员，而是重做批准策略：Claude Approvals 按细粒度分类器判断每个变更的风险和该由谁批准；Code Review 不拿主观的评审评论当标准，而是用过去 12 个月的真实事故、回滚、用户问题来调校，到 9 月底能抓到评测里近 80% 的真实事故。低风险变更信号全绿就一人合并、甚至零人工批准，计费、用户数据、安全、登录、凭据这类仍要双人。到 11 月初，96% 的变更至多一人审，约三分之一零人工审；6 到 10 月每千次变更的回滚从 4.9 降到 1.6，合并量却涨了 7 倍多。数字都是 Anthropic 自家仓库的口径，文中也顺带推广了两个 beta 产品（Claude Approvals、PR Steward），看的时候要记得这层。</p></article>
-<h2 class="sec">中文全文</h2><article><h2>今年早些时候，我们遇到了一个问题</h2>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li><li class="lv2"><a href="#sec-4">今年早些时候，我们遇到了一个问题</a></li><li class="lv2"><a href="#sec-5">让 PR 批准策略可以调</a></li><li class="lv2"><a href="#sec-6">用结果来判断什么变更是安全的</a></li><li class="lv2"><a href="#sec-7">让代码评审的绿灯真的有含义</a></li><li class="lv2"><a href="#sec-8">决定什么需要人审</a></li><li class="lv3"><a href="#sec-9">从一人到零人</a></li><li class="lv2"><a href="#sec-10">外循环：盯着质量别掉</a></li><li class="lv2"><a href="#sec-11">让团队写自己的策略</a></li><li class="lv2"><a href="#sec-12">从批准到合并</a></li><li class="lv2"><a href="#sec-13">把开发者体验当成一个实证问题</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-12-8.svg" alt="我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Anthropic 的 Mohamed Hegazy 复盘：Claude Code 和 Claude 应用的 PR 约每 45 天翻一倍，每周合并量 23 周涨了 12 倍以上，人工逐个审很快就崩了——要么互相盖章放行，要么积压几周。他们的解法不是多加一个 AI 评审员，而是重做批准策略：Claude Approvals 按细粒度分类器判断每个变更的风险和该由谁批准；Code Review 不拿主观的评审评论当标准，而是用过去 12 个月的真实事故、回滚、用户问题来调校，到 9 月底能抓到评测里近 80% 的真实事故。低风险变更信号全绿就一人合并、甚至零人工批准，计费、用户数据、安全、登录、凭据这类仍要双人。到 11 月初，96% 的变更至多一人审，约三分之一零人工审；6 到 10 月每千次变更的回滚从 4.9 降到 1.6，合并量却涨了 7 倍多。数字都是 Anthropic 自家仓库的口径，文中也顺带推广了两个 beta 产品（Claude Approvals、PR Steward），看的时候要记得这层。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><h2 id="sec-4">今年早些时候，我们遇到了一个问题</h2>
 <p>我们开 PR 的速度，比清 PR 的速度快多了。变更越堆越多。</p>
 <p>每周合并的变更量，23 周里涨了 12 倍多。（图 A：2026 年 6 月 1 日到 11 月 15 日每周合并的变更量，网页与桌面、移动、CLI 三个仓库合计；7 月 27 日那周数据不全，没算进去。）</p>
 <p>我们看到大家慢慢分成了两种应对方式：</p>
@@ -100,7 +124,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>我的经验是：只加一个 AI 评审员，不够。只要每个变更最后还得有个人点头，人就还是那个上限。</p>
 <p>Claude Code 和 Claude 应用的 PR，大约每 45 天翻一倍。按这个速度，任何靠人把每个变更都看一遍的办法，都跟不上。</p>
 <p>今年 10 月，我们写过 Claude Code 团队怎么做代码评审。这一篇是下一章：我们怎么决定哪些变更需要人看，什么管用，什么不管用。</p>
-<h2>让 PR 批准策略可以调</h2>
+<h2 id="sec-5">让 PR 批准策略可以调</h2>
 <p>我们想做的第一件事，是能自动控制 PR 的批准策略。</p>
 <p>让所有变更都过人眼，撑不住。但当时我们也不觉得可以完全没人看代码。我们担心结果：这对可靠性意味着什么？对产品质量呢？对用户满意度呢？对性能呢？</p>
 <p>之前我们攒了一堆 GitHub 工作流和机器人，各看 PR 的一个方面。但后来发现，它们之间的相互作用，反而让工程师搞不清到底发生了什么，也让中央的开发者体验团队看不出哪些地方需要关注。</p>
@@ -110,7 +134,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>早期一个常见问题是：同一个 PR 要走好几轮评审，人就得反复批准同一个 PR。</p>
 <p>于是我们把它简化了。Claude Approvals 能判断 PR 的意图或形态是不是变了足够多、需要重新批准，而不是每次一 push 就盲目再要一遍批准。</p>
 <p>这让工程师的日子好过多了。你批准一个 PR，留一句想让它怎么改，只要后面的改动没超出你评论的范围、没新增风险或范围，就可以放心让它落地，不用再看第二遍。</p>
-<h2>用结果来判断什么变更是安全的</h2>
+<h2 id="sec-6">用结果来判断什么变更是安全的</h2>
 <p>有了这套东西，下一步是搞清楚：什么变更安全，什么不安全。</p>
 <p>我们一开始看的是代码评审评论。结果发现没用，因为评审评论可以很主观。它们也不一致、不穷尽，很难在上面建评测。</p>
 <p>我们改看结果：那些真的影响到用户的问题。这类数据的好处是，通常只有一个事实来源。我们能判断一个变更到底安不安全。</p>
@@ -123,7 +147,7 @@ article img,.mindmap img{cursor:zoom-in}
 <li><strong>应用专属信号。</strong> 比如 Claude Code CLI 有金丝雀发布。每次金丝雀没能晋升到稳定版，我们就记一个数据点，看看是哪些变更挡住了它。</li>
 </ul>
 <p>有了这个数据集，我们开始建评测，检验我们的流水线到底有没有抓对东西。</p>
-<h2>让代码评审的绿灯真的有含义</h2>
+<h2 id="sec-7">让代码评审的绿灯真的有含义</h2>
 <p>评测集在手，我们希望代码评审能抓到这类问题的大多数。如果它在某个 PR 上亮了绿灯，我们希望有比较高的把握说：这个 PR 大概率没 bug。</p>
 <p>于是我们建了 Code Review，并在这个数据集上优化它。我们也建了其他公开数据集，跑了业界现有的基准。到 9 月底，Code Review 能抓到我们评测里近 80% 的真实事故。</p>
 <p>我们还花了很多功夫在另一件事上：一个 PR 要走几轮评审和修改才能落地。10 月那篇帖子详细写了这部分。</p>
@@ -131,7 +155,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>（图 B：每个已合并 PR 的评审轮数和落地时间。轮数指评审反馈后的 push 次数，落地时间指从打开到合并。2026 年 7 月 6 日到 11 月 8 日，网页与桌面、移动、CLI 仓库合计；7 月 27 日那周是插值补的。）</p>
 <p>评审器的这些改动是产品的一部分。比如，Code Review 默认跳过草稿。它按模式给反馈，而不是每个实例都说一遍。我们还让 Code Review 专注于重要问题，而不是吹毛求疵或老问题。后面的轮次只看新改动，不重开已经关掉的发现。</p>
 <p>轮数少了，工程师就不用守着一个 PR，也不用一直盯着它卡在哪。说到底，他们等 PR 落地的时间变少了。</p>
-<h2>决定什么需要人审</h2>
+<h2 id="sec-8">决定什么需要人审</h2>
 <p>（图 C：已合并的 PR，以及其中至多一人参与的占比。2026 年 6 月 29 日到 11 月 8 日，网页与桌面、移动、CLI 仓库合计；每日 PR 数是近似值。「至多一人」指一个人工作者，加上批准了最终提交的人。7 月 27 日那周是插值；CLI 在 11 月 4 日并入了网页与桌面仓库。数据截止到变更开始迁往另一个代码托管平台之前——Approvals 在那边不运行。）</p>
 <p>等指标让我们确信 Code Review 是个靠谱的积木之后，下一个问题是：哪些变更可以不加人就落地，哪些不行？</p>
 <p>先交代两个背景：我们还会对变更跑一道额外的安全扫描，抓那些 bug 查找器通常抓不到的深层问题。我们也建了一组分类器，识别每个变更的风险和影响范围。</p>
@@ -141,7 +165,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>这样，变更就分成了两组：高风险和低风险。</p>
 <p>低风险的，我们靠信号。信号全绿，变更就以一人入环的方式进去——也就是只被一个人看过。通常这个人就是指挥 Claude 做这个变更的人。信号全绿之后，他看一眼代码，判断可以落地，点合并。</p>
 <p>代码的其他部分，我们保持要求：两个人在环。</p>
-<h3>从一人到零人</h3>
+<h3 id="sec-9">从一人到零人</h3>
 <p>下一步是：怎么让大多数代码的评审降到零人工批准？我们开始逐项追问：我们为什么在这里要求人工批准？这些风险等级是怎么来的？</p>
 <p>有些是成立的。有些风险是影响范围本身带来的：只要涉及计费、处理用户数据、安全、登录、管理凭据，都算。</p>
 <p>有些是合规要求。和很多客户一样，我们也要遵守行业法规，某些路径永远需要人。</p>
@@ -153,7 +177,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>让批准更自动化的另一半，是赢得用户信任。Claude Approvals 允许零人工批准的 PR 之后，我们还是看到有人主动请求代码评审，卡住自己的变更等别人看。我们学到的是：让策略能落地的工具，只是拼图的一部分。</p>
 <p>剩下的是团队对系统的信任，那需要时间。下一节讲的外循环，就是我们建立这种信任的方式。</p>
 <p>到 11 月初，我们网页与桌面、移动、CLI 仓库里 96% 的变更，至多一人审就进去了；约三分之一在政策允许的地方，完全没人评审。</p>
-<h2>外循环：盯着质量别掉</h2>
+<h2 id="sec-10">外循环：盯着质量别掉</h2>
 <p>最重要的问题是这些：我们怎么确保自己没有在拉低质量、可靠性和用户满意度？时间长了又怎么保证？</p>
 <p>于是我们在自己的循环之上，又建了一个循环，如下图。</p>
 <p>（图 D：外循环——合并之后发生的事，决定下一个变更需要什么。）</p>
@@ -163,7 +187,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>从 6 月到 10 月，我们回滚变更的比率降了约三分之二，而落地的变更量涨了 7 倍多。</strong></p>
 <p>过去三个月，Claude 聊天 API 的可用性从 99.76% 升到 99.988%，Claude Code API 从 99.82% 升到 99.985%。这背后是很多团队的功劳，但关键点是：落地更多变更，并没有妨碍这些工作。</p>
 <p>外循环让我们在优化内部流水线的同时，守住了质量和用户体验的底线。它也帮我们在内部用户那里建立了信任。</p>
-<h2>让团队写自己的策略</h2>
+<h2 id="sec-11">让团队写自己的策略</h2>
 <p>一开始，我们用一套策略、一组分类器，覆盖网页与桌面、移动、CLI 仓库。后来发现，跨领域的风险分类行不通，尤其当产品不一样的时候——比如 CLI、桌面应用、API、后端服务。它要么太严，要么太松。</p>
 <p>于是我们改了。现在有一套默认策略，覆盖大多数代码。项目和团队再按自己交付的东西、交付的方式，覆盖其中一些风险分类。因为中央策略还在，策略或分类器的变更，仍然可以在所有项目里走同一套流程。</p>
 <p>能按文件夹、按产品、或为整个组织快速定义策略，这帮了大忙。它让团队能自己摸清自己的系统，自己决定策略。</p>
@@ -177,13 +201,13 @@ article img,.mindmap img{cursor:zoom-in}
 <p>它还让我们能做联邦式管理。Claude Approvals 支持嵌套的策略文件，所以不存在一套所有人都必须遵守的单一策略，但有一套默认的顶层策略。</p>
 <p>我们的安全团队用了一个变体，设置批准策略，让大批漏洞修复能快速进去。</p>
 <p>这一点很重要，因为如果没有快速评审和合并修复的办法，这些修复就会堆积起来，工程团队会被处理它们拖垮。</p>
-<h2>从批准到合并</h2>
+<h2 id="sec-12">从批准到合并</h2>
 <p>PR 被批准不是流程的终点。下一步是从批准走到合并。</p>
 <p>为此我们建了一个工具，叫 PR Steward（beta 版）。它的工作是让 PR 做好落地的准备，不用人守着。</p>
 <p>有合并冲突，它帮你处理。测试挂了，它帮你处理。它的设计是：自己不批准任何东西，也不合并任何东西。</p>
 <p>它还负责围绕主干做协调。如果主干被某个变更弄坏了，它会等主干修好，再更新其他分支，而不是让每个分支都自己去想办法。</p>
 <p>落地也只是故事的一半。每周几万个变更要上生产，这逼着我们也去优化落地和发布流程。那本身就是一个大故事，我们会在后续帖子里分享。</p>
-<h2>把开发者体验当成一个实证问题</h2>
+<h2 id="sec-13">把开发者体验当成一个实证问题</h2>
 <p>大家信任这套系统来落地变更，而当他们需要做真正的代码评审时，他们会参与进来。问的是这类问题：这是对的问题吗？这是对的做法吗？约束和权衡是什么？</p>
 <p>他们不用再去求人评审、为评审吵架、守着修复直到做完、一直等测试变绿才能落地。只要安全、只要合理，这套流程的大部分现在都有人（系统）管了。</p>
 <p>这是 claude.ai 网页端的情况：</p>
@@ -288,6 +312,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

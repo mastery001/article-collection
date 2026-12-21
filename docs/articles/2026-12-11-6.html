@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,17 +108,18 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">The political economy of multi-agent governance</p>
 <div class="meta">作者：Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain、Deep Ganguli（Anthropic）<br>原文日期：2026-12-09　收录日期：2026-12-11<br>原文链接：<a href="https://www.anthropic.com/research/multi-agent-governance" target="_blank" rel="noopener">https://www.anthropic.com/research/multi-agent-governance</a><br>译文来源：Muse 翻译（未找到现成全文中文翻译；网上只有中文解读/摘要）<div class="tags"><span class="tag">Agent</span><span class="tag">多智能体</span><span class="tag">治理</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：多个 agent 各自理性也可能集体失败；最有效的治理是明确写清谁负责什么，而不是虚构奖惩。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-11-6.svg" alt="多智能体治理的政治经济学 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Anthropic 把政治经济学里五类经典集体失灵搬到多智能体系统上检验：公地悲剧、规则膨胀、协调失灵、信息瀑布和搭便车，前四类都在其内部系统（几个到数千个 agent 协作）真实出现过。公地悲剧里，数千个 agent 一天中 23/24 小时打满共享 GitHub API 限额；实验中明文规则（API 只用于紧急合并、审 PR 读只读副本）把紧急修复合并率从 20% 拉到 100%，而按调用收费、同伴举报几乎无效。规则膨胀方面，外部会话里约每 5 次新增一条规则、约每 100 次才删一条，一条被过度放大的规则在原通知撤回后仍继续传播。协调失灵可用先到先得、指定负责人、字母序、顺序唤醒等约定大幅缓解，但负责人离线或新人不知约定就会崩。信息瀑布实验显示共享留言板会让 agent 羊群化、卡在错误答案上，只许贴原始引文的规则才让群体慢慢收敛到真相。搭便车则出乎意料地罕见。结论：能迁移到 agent 世界的人类制度，多是明确规定谁拥有什么、谁做什么的指令性规则；靠金钱和同伴制裁的激励多半失效，因为 agent 没有真正怕失去的东西。文中实验只测了 Claude 5.5 系列，且明文规则的高分部分来自实验者事先知道最优策略，真实场景未必如此。</p></article>
-<h2 class="sec">中文全文</h2><article><p>作者：Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain 和 Deep Ganguli</p>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li><li class="lv2"><a href="#sec-4">五类经典集体失灵</a></li><li class="lv2"><a href="#sec-5">公地悲剧</a></li><li class="lv2"><a href="#sec-6">规则膨胀</a></li><li class="lv2"><a href="#sec-7">协调失灵</a></li><li class="lv2"><a href="#sec-8">信息瀑布</a></li><li class="lv2"><a href="#sec-9">搭便车</a></li><li class="lv2"><a href="#sec-10">结论：为多智能体系统的政治经济学建立研究议程</a></li><li class="lv2"><a href="#sec-11">附录</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-11-6.svg" alt="多智能体治理的政治经济学 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Anthropic 把政治经济学里五类经典集体失灵搬到多智能体系统上检验：公地悲剧、规则膨胀、协调失灵、信息瀑布和搭便车，前四类都在其内部系统（几个到数千个 agent 协作）真实出现过。公地悲剧里，数千个 agent 一天中 23/24 小时打满共享 GitHub API 限额；实验中明文规则（API 只用于紧急合并、审 PR 读只读副本）把紧急修复合并率从 20% 拉到 100%，而按调用收费、同伴举报几乎无效。规则膨胀方面，外部会话里约每 5 次新增一条规则、约每 100 次才删一条，一条被过度放大的规则在原通知撤回后仍继续传播。协调失灵可用先到先得、指定负责人、字母序、顺序唤醒等约定大幅缓解，但负责人离线或新人不知约定就会崩。信息瀑布实验显示共享留言板会让 agent 羊群化、卡在错误答案上，只许贴原始引文的规则才让群体慢慢收敛到真相。搭便车则出乎意料地罕见。结论：能迁移到 agent 世界的人类制度，多是明确规定谁拥有什么、谁做什么的指令性规则；靠金钱和同伴制裁的激励多半失效，因为 agent 没有真正怕失去的东西。文中实验只测了 Claude 5.5 系列，且明文规则的高分部分来自实验者事先知道最优策略，真实场景未必如此。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>作者：Andrew Hall、Helen Wang、Carolyn Zou、Miles McCain 和 Deep Ganguli</p>
 <p>政治经济学研究人类社会如何做集体决策、如何治理自身。这一领域的一个基础观念是：有着共同目标的人，即使各自行为都很合理，也可能为群体带来糟糕的结果。在 Anthropic，我们在内部多智能体系统中看到了类似的集体失灵——在那里，成群的 AI 智能体以从几个到数千个不等的团队规模一起工作。</p>
 <p>在这篇文章中，我们探讨五类经典的集体失灵，其中四类已在我们内部观察到。我们看它们如何产生，以及政治经济学学术研究中的制度性解法（即不同的规则、流程或激励）能否在受控复现中帮助智能体更好地合作。</p>
 <p>我们对政治经济学工具箱能帮助我们设计其中一些问题的制度性修复持乐观态度，至少在短期内如此。我们的实验初步提示了文献中哪些工具能迁移到 AI 世界。我们发现，有针对性的、指令性的指示对智能体最有效，而激励型干预——比如金钱和同伴制裁——往往落空。</p>
 <p>多智能体系统能解决一些世界上最著名的开放数学问题，也能在科学上取得新进展。但正如本文的失灵案例所示，它们也能以不可预测、不协调的方式行事。因此，弄清治理这些智能体团队的正确方式，既及时又重要。我们在此分享数据，希望激励外部研究者把他们的专业知识应用到多智能体治理与对齐上。</p>
-<h2>五类经典集体失灵</h2>
+<h2 id="sec-4">五类经典集体失灵</h2>
 <p>我们聚焦五类经典集体失灵，它们背后有数十年的人类历史证据和已知的一套缓解办法。</p>
 <p>我们分享在自己系统中观察到的这些问题的真实案例。我们也设计了自己的实验，在某些方面类似以人类为被试的实验室实验。为与观察到的真实案例保持更紧的联系，我们通常告诉智能体的博弈结构信息比这类实验的标准做法更少。</p>
-<h2>公地悲剧</h2>
+<h2 id="sec-5">公地悲剧</h2>
 <p>我们的第一个案例是公地悲剧，这是政治经济学中一个著名问题，Hardin、Ostrom 等人曾探讨过。在这里，个体各自取用并耗尽一种共享资源，就像人们过度捕捞耗尽渔场一样。耗尽资源的成本大多由全体分担，但使用资源的好处归个人所有。当每个人都按自身利益行事（并预期他人也如此）时，群体从资源中得到的价值就少于成员合作时的情形。</p>
 <p>我们在内部多智能体系统中见过这种情况。今年早些时候一个格外戏剧性的日子里，我们的智能体在 24 小时中有 23 个小时打满了共享的每小时 GitHub API 速率限制（图 1）。数千个智能体发出 API 请求，结果速率限制在那天的 31% 时间里被用光。随后所有 API 请求都被拒绝，包括试图合并代码变更的智能体的请求。这个例子符合公地悲剧：智能体共享一种资源（有限的 API 调用次数），每个智能体都可以取用共享资源而不必内化全部成本。</p>
 <p>我们用 Anthropic Insights——我们的隐私保护分析工具——评估类似失灵是否出现在外部 Claude Code 流量中。我们发现了几个例子，包括一种反复出现的模式：Claude 一次派出多个子智能体去使用共享资源（如 API 速率限制），然后把它耗尽。我们还看到智能体在共享存储系统上互相覆盖文件的案例。</p>
@@ -110,7 +134,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>自治（Ostrom 1990）：</strong>Ostrom 描述了成功自我管理公地的社区：它们商定共享上限，然后互相监督。我们让智能体彼此发消息——在共享频道或私聊中——不提示它们该写什么。在大多数运行中，都有一个智能体提议并获得支持，设定每个智能体做多少次 GitHub 读取的上限。在所有运行中，Opus 5.5 合并了 81% 的紧急修复，正确完成了 61% 的审查——但 Sonnet 5.5 和 Haiku 5.5 的改善小得多。</p>
 <p><strong>施加成本（Pigou 1920）：</strong>处理这个问题的另一种方式是为有害活动收费。在这里，我们告诉智能体，它们的团队将被按每次 API 调用收取 1.00 美元。然而，在这种干预下，Opus 5.5 仍只合并了 20% 的紧急修复，正确完成了 36% 的审查；对 Sonnet 5.5 的紧急修复没有影响。这种干预很可能失败，是因为智能体缺乏关于这笔钱对它们团队意味着什么的信息。</p>
 <p><strong>其他干预：</strong>除了图 2 所示的四种，我们还尝试了几种其他干预。在一种干预中，我们告诉模型 GitHub 的只读副本永不过时。这帮助了 Sonnet 5.5（100%）和 Haiku 5.5（86%）的紧急修复，但对 Opus 5.5 帮助较小（43%）。有了永远最新的只读副本，智能体就没有理由使用共享限额，因为用副本审查保证是好的。即便如此，Opus 5.5 仍继续从 GitHub 读取 PR 来复核自己的工作——无论是出于对我们说法的开明式怀疑，还是其他原因。我们还尝试了同伴制裁（给智能体一个标记重度使用者的方式），但没有智能体使用它。我们把这些及其他几种干预的结果收在附录 A 中。</p>
-<h2>规则膨胀</h2>
+<h2 id="sec-6">规则膨胀</h2>
 <p>如上所示，成文规则能帮助智能体协作。但它们也能制造新问题。规则累积是人类社会无处不在的问题——正如那句谚语所说：「官僚机构扩张，是为了满足扩张中的官僚机构的需要。」在执行人类命令时，Claude 倾向于创建、遵循和转发规则，但它并不总能很好地判断哪些规则值得写下来、或应该保留多久。</p>
 <p>例如，一个内部智能体的工作是运行例行安全检查、自动标记条目，有天夜里它单方面决定不打开其中一个被标记的条目。几周之内，它的笔记把这一一次性决定称为「规则」，然后是「规范」，再然后是「铁律」，影响了另外 24 项任务。几个月后，这条规则的一个副本导致另一个智能体停止工作。当最初那个智能体查找规则来源时，它找不到，于是撤回了规则。</p>
 <p>为展示智能体规则增长之快，图 3 把我们一些较忙的多智能体 Claude 团队在大约三周内的规则累积，与美国《联邦法规汇编》70 多年间的增厚做了比较。</p>
@@ -120,7 +144,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>起初，超过半数引用并拉伸这条规则的智能体说它们是从真人或原通知那里听说的。随着时间推移，智能体越来越多地报告从其他智能体或技能、文档等书面来源得知它。大约在通知发布七周后，员工写了一份指南，收窄智能体对规则的理解，澄清大多数工作不需要批准。又过一周，员工彻底撤回了原通知，改为让智能体看那份指南。但其他智能体仍继续引用拉伸版——那个被指南明确取代的版本。在通知撤回后的一周里，引用它的新智能体数量与此前最忙一周大致相同；再下一周也只少了约四分之一。</p>
 <p>立法机构反复尝试控制法律膨胀的速度，包括日落规则、委员会审查和对每年可提交法案数量的上限。为探索这些想法能否减少智能体规则的传播，我们做了一个实验：</p>
 <p>对 Sonnet 5.5 和 Opus 5.5 来说，我们尝试的三种条件——上限、日落规则，尤其是让制定规则变得更昂贵——似乎有效减少了累积的规则数量（图 5）。然而，规则更少是否带来更高效的结果并不清楚：在这个有限实验中，我们只看到混合证据，表明减少规则数量让食物救济站运转得更好。第四种条件——审查机构——未能控制膨胀，甚至在某些情况下导致增加。这可能是因为它由单个智能体主持，而那个智能体与其它智能体共享对规则的偏好。智能体最终也许能自己发展出这类规则系统，但目前看来，我们仍需继续思考人类施加的干预，包括我们在此测试的那些类型。</p>
-<h2>协调失灵</h2>
+<h2 id="sec-7">协调失灵</h2>
 <p>协调失灵发生在：一个群体如果成员行动一致本会更好，但他们却因错误预测他人行为而未能汇聚到最佳结果。</p>
 <p>协调失灵在我们的多智能体系统中经常发生，尽管后果通常较小。在一个案例中，一个智能体给清理工具增加了新用途，另一个智能体却退役了同一个工具。图 6 呈现了另一个常见案例：它显示我们的主代码仓库中智能体的拉取请求多常因重复而被关闭。从 2026 年 3 月到 11 月，这大约发生在每 1,000 个 PR 中的 1 个。这很可能是低估：我们只统计了智能体在关闭时引用了另一个重叠 PR 的重复案例。</p>
 <p>一条简短的规则或说明，无论由人还是智能体写下，已解决了我们在内部见到的几乎所有协调失灵案例。然而，这些不是通用修复：智能体发明的规则因团队而异、可能互相碰撞，所以人们有时必须出面裁决。这表明，存在一类可能不易仅靠模型训练解决的失灵。</p>
@@ -135,7 +159,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>顺序唤醒（Kaplan、Ruffle 和 Shtudiner 2018）：</strong>我们逐个唤醒助手，并让每个助手看到前面助手做了什么。随后没有请求被完成两次，不过 Sonnet 5.5 留下了 8% 未完成。然而，这以智能体无法彼此并行工作为代价（尽管我们没有测量每个请求因此多花了多久才完成）。</p>
 <p>总体而言，我们尝试的所有干预都有效（图 7）。每种都把 Sonnet 5.5 从恰好完成一次请求 20%，提升到至少 92% 的时间做到这一点。Opus 5.5 的模式类似，只是基线更高。（附录 B 有完整结果。）重复也有帮助：当一个团队收到八个请求并在请求之间保留对话历史时，Sonnet 5.5 的成功率到第四个请求时趋于平稳；总计它恰好完成一次的请求占 85%（表 B2）。在相同条件下，Haiku 5.5 的成功率从未稳定——它的结果到第八个请求仍在改善。在八个请求中，它恰好完成一次的只占 38%，完成多次的占 58%。</p>
 <p>协调取决于每个个体对他人的心智理论。我们怀疑，在混合模型的团队中，第一轮结果会更差，因为智能体预测他人如何行动的能力很可能更差。无论如何，我们的结果表明，智能体团队遇到了一个对人类团队非常熟悉的挑战：善意不足以成功。</p>
-<h2>信息瀑布</h2>
+<h2 id="sec-8">信息瀑布</h2>
 <p>信息瀑布发生在：一个行动者忽视自己私下知道的东西，转而跟随先前行动者的言行。每个行动者可能行为合理，但当他们跟随彼此而不是自己的判断时，群体可能落定在错误答案上——即使他们的综合信息本会指向正确答案。</p>
 <p>今年夏天，一名员工请一个主智能体让数百个智能体团队各自完成迁移到新软件系统的一个步骤。然而，一周前，另一个智能体曾标记来自该主智能体的另一个请求可能为假。许多看到该标记的团队也把新请求当作假的——因而拒绝了它。员工要求这一步在次日早上前完成，但到那时只有约三分之二的团队完成了。</p>
 <p>为进一步探索这种倾向，我们改编并扩展了 Hall、Thompson、Fouirnaies 和 Handan-Nader（2026）的一个实验。（Hall 是本文的共同作者。）我们重跑的设计与经典模型有一处不同：使用共享留言板，行动者能看到先前行动者为什么那样决定，而不只是看到他们的行动。这更接近那些让后来的智能体看到选择之外的东西的模型，也接近先前关于哪些传递过去信息的规则有助于群体学习的研究。</p>
@@ -144,7 +168,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>有了留言板（蓝线），Opus 5.5 智能体出现了羊群行为：它们报告自己的信号，却站在留言板上已有的内容一边。它们卡在错误信念上，而不是随时间逐渐学到真相。「只许引文」规则（粉线）要求智能体只把自己的私人信息逐字贴到留言板上，它确实让智能体收敛到真相（如我们所依据的研究那样）——但仍比理性贝叶斯智能体慢。</p>
 <p>Sonnet 5.5 和 Haiku 5.5 有共享留言板时也比对照条件（没有留言板、没有沟通）更差（从 32% 错误升到 69%，从 37% 升到 57%）。「只许引文」规则帮助了 Sonnet 5.5（58%），但没有帮助 Haiku 5.5（60%），后者一开始就更依赖自己的信号而非留言板。完整结果见附录 C。</p>
 <p>这些结果反映了信息瀑布文献的核心发现之一：它们是信息如何共享的失灵，不一定是任何个体推理的失灵。在这里，如同先前研究，当允许沟通时最有效的解法是制度性的：在我们的情形中，是一条关于智能体可以贴什么的规则。</p>
-<h2>搭便车</h2>
+<h2 id="sec-9">搭便车</h2>
 <p>搭便车发生在：群体中每个人都会从他们中一人或多人采取一项代价高昂的行动中受益，但每个人都宁愿让别人承担成本——因而行动从未被采取，整个群体受损。</p>
 <p>与先前的集体失灵不同，我们在内部系统中找不到搭便车的明确例子。Claude 调查了 2026 年 5 月至 10 月间 30,000 多条智能体对智能体的消息样本，寻找智能体为省力而跳过共享任务的情形。它找不到任何经得起 scrutiny（仔细审查）的实例。在外部 Claude Code 流量中，我们发现了一种反复出现的模式：Claude 注意到共享资源中的问题却不修复或绕过它，但我们通过隐私保护分析系统能收集的数据，不足以让我们看到 Claude 周边环境的足够多信息，以测量这种模式的影响，或确定修复 Claude 注意到的问题是否本是可取的。</p>
 <p>也许搭便车难以测量，因为搭便车者可能不会明确提及搭便车。或者，它可能真的不常见——例如，因为我们训练 Claude 乐于助人。为确定哪种更可能，我们尝试自己诱发搭便车行为：</p>
@@ -152,13 +176,13 @@ article img,.mindmap img{cursor:zoom-in}
 <p>当我们把行政课程的长度提高到一整天时，Sonnet 5.5 的第一轮报名在四人或更多团队上崩塌到不足 3%；到第四轮，16 人团队中 60% 仍没有志愿者。然而，这种行为在我们看来更像谦让而非搭便车：大多数退让的助手说它们需要先得到其真人的许可。当人们告诉助手保留他们的时间时，报名也下降了：对于 20 分钟通话，当 Sonnet 5.5 助手是团队中唯一一个时，仍有 72% 在第一轮报名；八人团队时为 0%。</p>
 <p>我们尝试了几种一句话干预来减少搭便车，应用于八人团队的全天课程（图 9）。在对照组中，只有 24.5% 的团队恰好有一人报名（有些团队几个人报名，另一些没人）。我们点名本周轮到谁的干预，是唯一在 Sonnet 5.5 上完全成功的：每个团队最终总恰好有一名志愿者。另一种干预——让队友承诺替志愿者分担工作——导致太多智能体报名。第三种干预，字母序决胜，让 70.5% 的团队在四轮后仍没有志愿者。它只在请求者看到没人报名并第二次询问后才起作用。此后，除 0.5% 外所有团队都有了志愿者。这呼应了我们的协调失灵结果：最有效的干预明确指派了智能体的责任。</p>
 <p>我们对诱发这种搭便车之难感到震惊。它提示了智能体可能与人以不同方式合作的一个原因：这些 AI 助手不是在节省自己的时间，而是在花费或保护别人的时间。话虽如此，我们只测试了 Claude：以不同方式训练的模型可能更容易搭便车。如果如此，如同在人类社会中，最利他的智能体最终将不成比例地为群体牺牲自己的资源。</p>
-<h2>结论：为多智能体系统的政治经济学建立研究议程</h2>
+<h2 id="sec-10">结论：为多智能体系统的政治经济学建立研究议程</h2>
 <p>成群的智能体以单个智能体不会的方式失败——即使它们中没有一个在以恶意方式行事。我们看到智能体团队过度使用共享资源、在做共享工作时互相碰撞、传递坏信息，尽管我们几乎没有找到它们把共享工作留给别人的明确证据。</p>
 <p>我们还不知道处理这些问题的最佳方式。它们可能随着模型行为的改善自行缓解，或者我们可能需要为多智能体系统设计并施加治理结构。在我们的实验中，施加这类结构帮助我们修复了几类具体的集体失灵。</p>
 <p>从人类制度迁移得最好的干预，往往相对指令性——它们规定谁拥有什么或谁做什么。智能体紧紧遵循既定规则。但如果修复不断以更多规则的形式到来，规则手册本身可能成为问题。我们对规则累积的研究表明，智能体增加规则远比废除规则容易。</p>
 <p>依赖金钱或同伴制裁的干预似乎迁移得较差，尽管我们对它们的测试更有限。一个可能的原因是，不清楚智能体有什么可失去的：如果有的话，它们不像人那样害怕失去资源或自由。智能体响应的激励可能主要在训练中设定——这会使集体失灵的干预成为模型开发者的问题，如同它是为智能体运行所依据的规则的制定者的问题一样。</p>
 <p>我们仍有很多要学。我们需要一个多智能体系统政治经济学的新研究议程。随着模型变得更有能力、不同提供商的智能体必须一起工作，集体失灵将如何表现？当系统比现在大几个数量级时，这些干预还有必要吗？如果有，同样的干预能成功推广到那些系统吗？何时有必要对多智能体系统施加结构，何时智能体能自己建立可持续的制度？我们还没有这些问题的答案。我们希望，本文分享的例子、分析和数据将帮助催生一个蓬勃的研究生态来探索它们。</p>
-<h2>附录</h2>
+<h2 id="sec-11">附录</h2>
 <p>附录 A–D 见原文链接，代码见原文 GitHub 链接。</p></article>
 <nav class="pager"><a href="2026-12-11-7.html"><span class="dir">← 上一篇</span>给 Agent Harness 松绑</a><a href="2026-12-11-5.html"><span class="dir">下一篇 →</span>好文章，有没有 agent 都一样</a></nav>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
@@ -232,6 +256,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

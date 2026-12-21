@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,9 +108,10 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">How to fix your entire life in 1 day</p>
 <div class="meta">作者：Dan Koe<br>原文日期：2026-01-12　收录日期：2026-12-07<br>原文链接：<a href="https://x.com/thedankoe/status/2010751592346030461" target="_blank" rel="noopener">https://x.com/thedankoe/status/2010751592346030461</a><br>译文来源：雪球纯中文全译（备选：掘金中英对照 https://juejin.cn/post/7608759940800593970 ，抓不到雪球时用掘金并提取中文部分）<div class="tags"><span class="tag">自我改变</span><span class="tag">身份</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：改变失败不是因为不自律，而是只改行为没改身份；先挖出反愿景和愿景，再用一天的协议把方向校准。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-07-4.svg" alt="如何在一天内修复你的整个人生 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Dan Koe 的爆款长文（约 5,100 词，2.9 亿浏览）。核心论点：新年计划愚蠢，因为大多数人改变人生的方式从一开始就错了——只改行为，不改身份。七个观点包括：你不在想去的地方，是因为你还不是那个会身处那里的人；也是因为你并不真的想去那里（你现在的生活正是你潜意识目标的产物）；真正的改变来自挖出正在运行你人生的隐藏目标，再建立新目标。文章后半给出一套「一天协议」共 30 个问题：早上心理挖掘（14 问，梳理你容忍什么、你对自己说什么、若不改变五年后普通周二的样子即「反愿景」、若一切改变三年后的样子即「愿景」）；白天设 6 个闹钟（11:00、13:30、15:15、17:00、19:30、21:00）各答一问打断自动驾驶，另有 3 个闲暇时的问题；晚上把洞见综合成方向。最后把生活组织成一场游戏，六个组成部分：反愿景（绝不想再经历的生活）、愿景（理想生活）、一年目标、一月项目、每日杠杆、约束条件。</p></article>
-<h2 class="sec">中文全文</h2><article><p>本文为 Dan Koe（@thedankoe）原作《How To Fix Your Entire Life In 1 Day》的中文翻译版本。</p>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-07-4.svg" alt="如何在一天内修复你的整个人生 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Dan Koe 的爆款长文（约 5,100 词，2.9 亿浏览）。核心论点：新年计划愚蠢，因为大多数人改变人生的方式从一开始就错了——只改行为，不改身份。七个观点包括：你不在想去的地方，是因为你还不是那个会身处那里的人；也是因为你并不真的想去那里（你现在的生活正是你潜意识目标的产物）；真正的改变来自挖出正在运行你人生的隐藏目标，再建立新目标。文章后半给出一套「一天协议」共 30 个问题：早上心理挖掘（14 问，梳理你容忍什么、你对自己说什么、若不改变五年后普通周二的样子即「反愿景」、若一切改变三年后的样子即「愿景」）；白天设 6 个闹钟（11:00、13:30、15:15、17:00、19:30、21:00）各答一问打断自动驾驶，另有 3 个闲暇时的问题；晚上把洞见综合成方向。最后把生活组织成一场游戏，六个组成部分：反愿景（绝不想再经历的生活）、愿景（理想生活）、一年目标、一月项目、每日杠杆、约束条件。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>本文为 Dan Koe（@thedankoe）原作《How To Fix Your Entire Life In 1 Day》的中文翻译版本。</p>
 <p>翻译纯属个人学习分享，非商业用途。如有侵权请联系删除。</p>
 <p>原作者版权所有 © Dan Koe</p>
 <p>如果你跟我一样，也会觉得新年决心很蠢。</p>
@@ -380,6 +404,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

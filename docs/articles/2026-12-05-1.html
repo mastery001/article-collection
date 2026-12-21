@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,23 +108,24 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">Your Ambition Is Your Agent&#x27;s Bottleneck</p>
 <div class="meta">作者：Addy Osmani（Anthropic Claude Code 团队）<br>原文日期：2026-12-02　收录日期：2026-12-05<br>原文链接：<a href="https://x.com/addyosmani/status/2128026328871952420" target="_blank" rel="noopener">https://x.com/addyosmani/status/2128026328871952420</a><br>译文来源：汇智网全文翻译（备选：https://haowenji.com/articles/x-2128044464220540928）<div class="tags"><span class="tag">Agent</span><span class="tag">工作方法</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：你给 agent 的任务有多大，决定你能探到它能力上限的哪里；目标放大后，瓶颈从「做出来」变成验证、决策和砍掉。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-05-1.svg" alt="你的野心，就是你 agent 的瓶颈 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Osmani 认为，agent 看起来只擅长小事，是因为人们只给它派小事。用今天的模型，把目标放大 10 倍甚至 100 倍，可能比想象中更容易实现——要跨过两道估计：你对模型能力的估计，和模型对自己能力的估计。跨过之后，真正卡住你的不再是「它干不了」，而是三件事：验证做出来的东西对不对、判断值不值得上线、不值得时果断砍掉。他用 20 世纪初工厂电气化的类比（换了电动机却保留蒸汽机时代的厂房布局，生产率没涨）说明：只提速不改计划，等于在旧厂房里换电机。具体工具包括：2x/5x/10x/100x 野心阶梯（每一级换一个瓶颈：写→审→协调→验证→判断/品味，「每一个零都是一个新的瓶颈」）；把工期估算除以 30 的练习，并把挡路的东西分成真实约束、惯性约束、验证约束三堆；目标应是「10 倍经过验证的产出」而非 10 倍产出，否则只是放大版的垃圾（slop）；维护一份 IMPOSSIBLE.md 失败清单，记录 agent 做不到的任务，换新模型时重试；用三个指标衡量野心是否 justified：回滚率、从证据到决策的时间、失败实验按时被砍掉的比例。需要注意：文中 10x/100x 没有实测案例，「除以 30」和「slop 便宜 1000 倍」没有出处；但「瓶颈转向验证」有数据支持（Google DORA 2025 显示写代码省下的时间转移到了审查与验证）。</p></article>
-<h2 class="sec">中文全文</h2><article><p>你想做的事，放大 10 倍甚至 100 倍的那个版本，用今天的模型可能比你想象的更容易做到。拦住你的人可能是你自己。因为你不仅要越过你自己的估计，还要越过模型对它自己能力的估计。而一旦越过去了，你很少会被「它干不了」挡住——你被挡住的地方，是需要验证它、对它做决定，或者在它不该继续的时候砍掉它。所以这篇基本上就是在讲这几件事。</p>
-<h2>引擎与马达</h2>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li><li class="lv2"><a href="#sec-4">引擎与马达</a></li><li class="lv2"><a href="#sec-5">你通常才是那个限制因素</a></li><li class="lv2"><a href="#sec-6">垃圾也会规模化</a></li><li class="lv2"><a href="#sec-7">阶梯：2 倍、5 倍、10 倍、100 倍</a></li><li class="lv2"><a href="#sec-8">为什么不是明天？</a></li><li class="lv2"><a href="#sec-9">产品野心 1：清空那份已经达成共识的 backlog</a></li><li class="lv2"><a href="#sec-10">产品野心 2：实验二十次，别争论一次</a></li><li class="lv2"><a href="#sec-11">产品野心 3：去建你不知道的东西</a></li><li class="lv2"><a href="#sec-12">产品野心 4：下一个产品，下一个生意</a></li><li class="lv2"><a href="#sec-13">10 倍和 100 倍真正卡住你的东西</a></li><li class="lv2"><a href="#sec-14">每一个零都得挣</a></li><li class="lv2"><a href="#sec-15">留一份 impossible 清单</a></li><li class="lv2"><a href="#sec-16">把机器挪走</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-05-1.svg" alt="你的野心，就是你 agent 的瓶颈 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Osmani 认为，agent 看起来只擅长小事，是因为人们只给它派小事。用今天的模型，把目标放大 10 倍甚至 100 倍，可能比想象中更容易实现——要跨过两道估计：你对模型能力的估计，和模型对自己能力的估计。跨过之后，真正卡住你的不再是「它干不了」，而是三件事：验证做出来的东西对不对、判断值不值得上线、不值得时果断砍掉。他用 20 世纪初工厂电气化的类比（换了电动机却保留蒸汽机时代的厂房布局，生产率没涨）说明：只提速不改计划，等于在旧厂房里换电机。具体工具包括：2x/5x/10x/100x 野心阶梯（每一级换一个瓶颈：写→审→协调→验证→判断/品味，「每一个零都是一个新的瓶颈」）；把工期估算除以 30 的练习，并把挡路的东西分成真实约束、惯性约束、验证约束三堆；目标应是「10 倍经过验证的产出」而非 10 倍产出，否则只是放大版的垃圾（slop）；维护一份 IMPOSSIBLE.md 失败清单，记录 agent 做不到的任务，换新模型时重试；用三个指标衡量野心是否 justified：回滚率、从证据到决策的时间、失败实验按时被砍掉的比例。需要注意：文中 10x/100x 没有实测案例，「除以 30」和「slop 便宜 1000 倍」没有出处；但「瓶颈转向验证」有数据支持（Google DORA 2025 显示写代码省下的时间转移到了审查与验证）。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>你想做的事，放大 10 倍甚至 100 倍的那个版本，用今天的模型可能比你想象的更容易做到。拦住你的人可能是你自己。因为你不仅要越过你自己的估计，还要越过模型对它自己能力的估计。而一旦越过去了，你很少会被「它干不了」挡住——你被挡住的地方，是需要验证它、对它做决定，或者在它不该继续的时候砍掉它。所以这篇基本上就是在讲这几件事。</p>
+<h2 id="sec-4">引擎与马达</h2>
 <p>大约从 1900 年开始，美国工厂开始把蒸汽机换成电动机。但很多厂房保留着旧布局：贯穿整栋楼、跨好几个楼层的天轴和皮带，好让每台机器都靠近一根轴。生产率没怎么变。</p>
 <p>直到 1920 年代，工厂才普遍按马达来建：一台机器配一台马达，单层厂房，布局按流程设计。经济史学家 Paul David 在他 1990 年的论文《发电机与计算机》里用这个例子解释：为什么计算机当年也没能出现在生产率统计里。</p>
 <p><strong>把新马达装进旧引擎的那栋楼里，你得到的是同样旧的结果。</strong></p>
 <p>普遍的看法是这关乎流程。David 的解释有一部分是经济上的：当一座还能用的厂子，换掉它常常不划算。厂主不傻。但我认为这里对我们有一条关于勇气的教训：今天试一个新设计的成本，比重建一座工厂低得多。换掉引擎仍然像是那个显而易见的选择，而彻底的新设计仍然显得不讲道理。我每周都能看到团队对 agent 做同样的事：「我们能拿到 3 倍速，这个 90 天变 30 天。」他们保留同一份计划、同样那三个功能，只是更快。他们给 agent 的差事，和他们会给一个实习生的差事一样小，然后用它在这个小差事上的表现来评判它。</p>
 <p>Astro Teller 掌管 X——Alphabet 的登月工厂——他这些年一直在说：10 倍的改进往往比 10% 更容易。10% 的改进还在同一个框架里，10 倍是另一个框架。曾经这只是给少数登月团队的建议，现在对任何做产品的团队都是常态。所以这篇说得直白：<strong>用 agent 的时候，要比「感觉合理」更野一点。</strong> 今天你常常能拿到目标的 10 倍或 100 倍版本，只是你和模型都认为这事不成。我们会一起看看为什么，以及你必须建出什么，才能保证最后不是一堆放大版的垃圾。</p>
 <p>放在今天，10 倍的产出很容易；我想说的是，10 倍<strong>经过验证</strong>的产出才是现在的目标。所谓验证，是指在三件事上做得好：核实这份工作是对的、判断它值不值得发出去，以及在不值的时候砍掉它。（同事 Felix Rieseberg 的文章《如何更有野心：写给用模型的人类的一份教程》谈了同一件事。）</p>
-<h2>你通常才是那个限制因素</h2>
+<h2 id="sec-5">你通常才是那个限制因素</h2>
 <p>有一种模式我见过几十次。某人让 agent 做一件小的、无害的、边界清楚的事。agent 干得不错，于是他心情很好，又让它做另一件小的、无害的事。六个月之后，他描述这个 agent 是「做小事还行」。</p>
 <p>你的 agent 之所以「只在小事上还行」，是因为你只让它做过小事。</p>
 <p>我们往往通过给出不够野的任务，亲手把 agent 的腿绑起来。<strong>你交给 agent 的差事，是你能发现它能力的天花板。</strong>如果我们永远只要小的东西，我们就发现不了它建更野的功能或产品的能力。如果我们不去试着发现那个能力，它看起来就像不存在。</p>
 <p>假装你的 agent 是一个超级智能。你信不信无所谓，只要把任务按那个超级智能版本来跑。如果你假设它们有超级智能（不管你信不信），它们往往能在完成度上让你吃惊。</p>
 <p>模型自己的估计是另一件要留意的事。模型是从人身上学会「工作」是什么的，所以有时候它们只是在背诵我们对「一件事要多久」的记忆。同一种继承也让模型在范围上显得保守。有时候这是聪明的做法，但很多时候，这只是写下它们所学文本的那些谨慎人类的反射。你应该把模型推得比它们自己说的能走到的更远。所以要越过的估计有两个，你的和模型的。给 agent 更大的目标、护栏，以及一份清楚的「完成」定义。别去规定步骤。让一次真正的核查来帮着判断。</p>
-<h2>垃圾也会规模化</h2>
+<h2 id="sec-6">垃圾也会规模化</h2>
 <p>这件事对称得让人难受：任何降低「把事情做对」成本的因素，同时也降低了「把事情做错」的成本——而且降得更多，因为根本没人验证任何东西。有大量证据表明，垃圾在今天比两年前便宜 1000 倍。</p>
 <p>野心设定你要去的目标，验证帮 agent 知道它离目标有多远。</p>
 <p>其实这个我们见过。印刷机发明之后过了几十年，书才变便宜；但让自信的胡言乱语也变便宜，花了同样长的时间。然后又要再花两三个世纪，才建起验证好书的基础设施（编辑、可信的出版社，最终是同行评议的科学出版物）——<strong>瓶颈从生产挪到了验证。</strong></p>
@@ -134,7 +158,7 @@ article img,.mindmap img{cursor:zoom-in}
 </table>
 <p>我听到的很多「AI 就是在产垃圾」的抱怨，来自那些没有对「好」写规格的组织——于是没有任何东西可以拿来核对结果，模型只能猜。</p>
 <p>如果一个 agent 给你写了五十个看起来合理的功能，其中有多少是你这周五能发到生产、并且说「这是我的产品，我为它负责」的？不是五十个。<strong>那个数字才是你真实的速率。</strong></p>
-<h2>阶梯：2 倍、5 倍、10 倍、100 倍</h2>
+<h2 id="sec-7">阶梯：2 倍、5 倍、10 倍、100 倍</h2>
 <p>有人问我怎么才算更有野心，我会让对方选一个倍数。不是把它当一句关于生产力的话，而是当一个问题：如果做这件事便宜 2 倍、5 倍、10 倍或 100 倍，我会怎么做？倍数好用之处在于，它们会在不同的点上崩掉。</p>
 <p>你没法靠把 2 倍的做法加倍努力来拿到 5 倍。你必须改变某样东西。<strong>那样东西是什么，就是瓶颈到底在哪里的信号。</strong></p>
 <table>
@@ -186,7 +210,7 @@ article img,.mindmap img{cursor:zoom-in}
 <li><strong>从你能检查的最难版本开始。</strong> 你可以跳级，但不能跳过检查。一个团队直接跳到二十个实验、却没有协调它们的办法，会被协调问题吃掉。一个团队试 10 倍、却没有自动化验证，会被评审问题吃掉。</li>
 <li>上面两行是产品世界的。2 倍和 5 倍只是更快的一双手。到了 10 倍，计划变了。到了 100 倍，公司变了。<strong>这是产品问题，不是工程问题。</strong></li>
 </ul>
-<h2>为什么不是明天？</h2>
+<h2 id="sec-8">为什么不是明天？</h2>
 <p>人们谈有野心的事时，通常翻译成一个「体面」的折扣。「有了 AI，这个我们 30 天能做完，不是 90 天。」所有人点头。听起来挺野，但它通常只是对「人肉打字」方法的 3 倍效率提升，而且没人问一句：为什么不能三天做完。</p>
 <p><strong>估算是对过去的回忆。</strong> 你听过的每一句「这事要多久」，都是基于过去做同样的事花掉几个 sprint 的一串故事，而那些故事又基于一个人打字要多久。但如果实现成本降了，你的估算不会自动更新，它们只会被打折。</p>
 <p>这里有一个可以用在任何单条估算上的练习。把估算除以 30：三个月变成三天，三周变成明天。不是要你承诺这个估算，而是问自己「要在这个日期前做完，需要什么？」把所有答案写下来，然后你会注意到它们分成三类：</p>
@@ -220,7 +244,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>帝国大厦建了大约十三个月。事实上钢结构框架一周能起好几层。那不是因为什么超人的工程壮举，而是因为<strong>整个项目是按速度设计的</strong>。材料经过精心安排，在需要的时候送达现场。构件预先切好，为快速装配而设计。工序协调到位，让工人不用互相等。速度是计划的一个属性，不是人的属性。</p>
 <p>几条注意事项。第一，别把这个当承诺，它是一个实验。在雷达之下试着跑「明天」那个版本。至少它会让你看到，那三周的活到底在哪里——这比你对大多数估算能抱的期望要好。第二，记住速度之所以要紧，是因为它意味着什么：如果你能一天发出去而不是一个月，你就有一个月的真实用户，而不是一个月的猜测。</p>
 <p>速度不是目的。它让你更早拿到证据，于是你能更早决定留下什么、砍掉什么。</p>
-<h2>产品野心 1：清空那份已经达成共识的 backlog</h2>
+<h2 id="sec-9">产品野心 1：清空那份已经达成共识的 backlog</h2>
 <p>所有产品团队都有 backlog。backlog 是一份排好序的清单，里面每一条都已经被写明、被估算、被同意过。<strong>你的 backlog 是一份「你已经决定值得做、然后没做」的清单。</strong>它曾是一个容量问题，而容量变了。</p>
 <p>与其问「我们接下来能做哪三个？」，有野心的问题是「要在一个月内发掉 backlog 上排名前五十的条目，需要什么？」一旦你认真想，就会看到一堆东西挡在下个月的前五十名前面。五十次代码评审。含糊的规格（「改进新手上手」）。互相冲突的需求。吸收不了五十个变更的客户。这些没有一条是「把代码写出来」。</p>
 <p>试着按优先级整理你的 backlog，同时按风险和验证难度排。</p>
@@ -246,7 +270,7 @@ article img,.mindmap img{cursor:zoom-in}
 </tbody>
 </table>
 <p>backlog 里很大一部分是左上角。团队常常好几年不动它，因为在 sprint 计划会上提它显得太小。很多公司试着用一年一次的「修复周」来补，但有了 agent 和好的验证，你可以把它变成每晚的习惯。重点不是为发而发那五十条，而是让好的验证去扛那四十五条常规的，把你的判断力留给真正需要它的五条。</p>
-<h2>产品野心 2：实验二十次，别争论一次</h2>
+<h2 id="sec-10">产品野心 2：实验二十次，别争论一次</h2>
 <p>我们都经历过：一次决定新上手体验的会议，会上有三个方案。设计师做了两张线框图，有位高管坚信第三个。三周里开了四次会，最后决定发其中一个。下一个 sprint 全花在建那一个上，我们永远不会知道另外两个是不是更好。</p>
 <p>在「做一个变体要花一个 sprint」的年代，这个模型是合理的。在「一个下午就够」的年代，它就不太合理了。<strong>当建设时间短于开会时间，就别开会。</strong></p>
 <p>说出来有点丢人：在 Amazon 和 Microsoft 负责过个性化的 Ronny Kohavi 说，Amazon 测过的变更里，超过一半没有推动他们想推动的指标。而那些变更已经通过了优先级筛选。Booking.com 把这种谦卑嵌进了产品文化：按他们工程师的说法，他们在任何时刻都跑着一千多个测试。</p>
@@ -259,7 +283,7 @@ article img,.mindmap img{cursor:zoom-in}
 <li>最后那一个，用你手上的流量和当前版本做 A/B。</li>
 </ul>
 <p>大多数想法在最上面就被砍掉了，在试用和五人测试那一级。<strong>你不再是写规格的人。你在设计这条测试漏斗，定阈值和成功标准。原型就是你的规格。学习日志就是你的 PRD。</strong></p>
-<h2>产品野心 3：去建你不知道的东西</h2>
+<h2 id="sec-11">产品野心 3：去建你不知道的东西</h2>
 <p>产品组织常常有一份「将来也许做」的清单。我们该有公开 API 吗？我们该做个移动 App 吗？三个竞品做了 Slack 集成，我们是不是也该做？</p>
 <p>它在规划文档里躺几个月甚至几年。在过去，发现的成本几乎等于承诺的成本。所以我们靠争论和类比做决定：「竞品 X 有这个，所以我们也要有。」是类比，不是数据。他们是在为他们的用户全押。但现在，发现的成本几乎是零。就建一个像样的猜法，标记它，拿给提出需求的用户看，一周之后你就知道了。</p>
 <p><strong>建设便宜，意味着知道也便宜。</strong> 现在说真正的反方与反反方：建设便宜不等于维护便宜。你建的每一个功能，同时也在增加支持工单量、文档、边界情况、安全暴露面，以及一件你的用户会忽略的东西。一个产品成本高这件事很罕见，但一个产品维护成本高很常见。这意味着任何「凡是便宜的都建」的组织，很快就会剩下一堆功能、一堆困惑和一堆没人看得懂的产品。</p>
@@ -271,13 +295,13 @@ article img,.mindmap img{cursor:zoom-in}
 <li>把爆炸半径压到最小：标记它，放进一个分组，标成「实验性」，讲清楚。</li>
 <li>为「杀死」庆祝：Teller 在 X 的实验室以「奖励人们早早杀掉自己的想法」闻名，而不是多数公司那种暗暗皱眉的常态。如果杀死一个想法会伤到职业生涯，那就没人会真的做实验。</li>
 </ul>
-<h2>产品野心 4：下一个产品，下一个生意</h2>
+<h2 id="sec-12">产品野心 4：下一个产品，下一个生意</h2>
 <p>1985 年，Intel 陷在深坑里。他们的核心业务——起家的存储芯片市场——正在变成大宗商品，一条不赚钱的死亡螺旋。于是 Andy Grove 问了 Gordon Moore 那个如今已成管理传奇的问题：如果我们被开除，董事会请了一位新 CEO，他会做什么？Moore 立刻回答：他会退出存储业务。Grove 接着说：那我们为什么不干脆站起来，走出这个房间，再走回来，然后就这么做？</p>
 <p>Intel 就是这样变成一家微处理器公司的。那就是 100 倍的问题：<strong>你这个市场里的一个新团队会建什么？</strong>不是又一个功能——如果你今天从零开始，会是一个什么新产品？</p>
 <p>去看那些其实「偷偷是产品」的内部工具（Slack 起初是一家失败游戏工作室的聊天工具，Basecamp 起初是一家网页设计公司的项目管理工具），去看你的客户在你周围搞的那些绕行方案：周一的 CSV 导出、那个 Zapier 自动化、那个手动在你的产品和另一个产品之间搬数据的实习生。<strong>每一个绕行方案，都是一个有人非常需要、却只被潦草做了一半的产品。</strong></p>
 <p>再看看那个会把你赶出城的创业公司。想象你今天是一家创业公司：你会怎么推销这家能把你自己干倒闭的公司？想象那家公司团队很小，核心位置就嵌着 AI agent。再想象它的早期原型长什么样。不是一份战略幻灯片，而是一段代码，由一两个工程师花几周做出来的原型。把它拿去对着你的产品跑一遍，看看你学到什么。如果你学到的是「有人能做出更好的产品」，那是你今年学到的最重要的一件事。知道这个，比看着别人发布强得多。<strong>在别人之前，先把那个会取代你的公司建出来。</strong></p>
 <p>显然你在这里可以骗自己。那些贵的部分依然难做：分发、信任、销售、支持，以及一千个关于「不建什么」的判断。建设从来不是唯一难的部分。现在它只是一个更小的部分。而现在，你不需要融资、也不需要开一个新事业部，就能探明一个新想法值不值得投入那些贵的部分。</p>
-<h2>10 倍和 100 倍真正卡住你的东西</h2>
+<h2 id="sec-13">10 倍和 100 倍真正卡住你的东西</h2>
 <p>随着建设变便宜，约束挪到了验证这份工作、判断什么值得发出去、以及砍掉不值得的东西上。agent 在三件事上都能帮忙，但判断仍然属于人。这就是我们开头那层厂房地面：把马达装上了，地面没动，然后你就在这里撞墙。</p>
 <table>
 <thead>
@@ -318,7 +342,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>精益制造对第二行有个很好的说法：「库存」。做完了、但还没发出去的东西。让它就那么待着、去不了任何地方、直到过期，不是好事。很多走这条路的团队，即将发现自己其实在运营一个仓库。</p>
 <p>我最常想的是最后一行。当建设很贵的时候，稀缺替我们做了很多决定。我们不建所有东西，是合理的。现在我们不必再依赖稀缺。我们需要新的方式去强制纪律，而它们全都扎根在人身上——有判断力、也有胆子用它的人。</p>
 <p><strong>你选择不建的东西，才是产品。</strong></p>
-<h2>每一个零都得挣</h2>
+<h2 id="sec-14">每一个零都得挣</h2>
 <p>给每个约束盯一个信号：验证看回滚率（revert rate），决策看从证据到决定的时间，杀死看「错过阈值、但你确实按时杀掉」的实验占比。</p>
 <p>回滚率是你的垃圾计量表，先盯它。</p>
 <p>如果你在加一个零，而回滚率在上升，退回上一级，把跳过的检查补上。<strong>加零的速度，只能和你的检查跟得上的速度一样快。</strong></p>
@@ -353,11 +377,11 @@ article img,.mindmap img{cursor:zoom-in}
 </tr>
 </tbody>
 </table>
-<h2>留一份 impossible 清单</h2>
+<h2 id="sec-15">留一份 impossible 清单</h2>
 <p>在仓库里放一个 IMPOSSIBLE.md：记录你的 agent 试过并失败的东西，带上任务、提示词、上下文，以及哪一道检查没过。当有人问你「可是 AI 真的能跨过那道坎吗？」，你能给的最好的回答就是这份清单，以及它怎么演变。模型每几个月就在变。如果有人很笃定地说「这个 agent 做不了 X」，很可能三个月后他就错了。下次重跑清单时，换一个更好的输入和更好的检查——因为很多「不可能」，其实只是「没写清楚」。</p>
 <p>你的 impossible 清单，同时检验两种估计——你的和模型的——对着实际发生的事。随着模型和你的检查变好，重跑它，让你的野心跟着结果一起抬高。</p>
 <p>我会用来推进一份计划的提示词：</p>
-<h2>把机器挪走</h2>
+<h2 id="sec-16">把机器挪走</h2>
 <p>尽快挑一个项目，最好是你一直拖着、因为它看起来太大的那个。把估算除以一个像 30 这样的数，然后问：要在这个日期前完成，什么必须成立。把所有挡路的东西写下来。</p>
 <p>今天就开始做那些事。其中一部分之所以在那里，是因为过去建设很慢——试着不做那些步骤。剩下的会是你还没有的检查。先把那些建出来。然后给 agent 目标，加上护栏、一份清楚的「完成」定义，以及一个能检查它工作的办法。看它能走多远。</p>
 <p>如果成了，试更大的。如果没成，找出为什么。</p>
@@ -437,6 +461,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

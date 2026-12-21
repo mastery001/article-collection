@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,13 +108,14 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">the master prompt (fix any vibecoded project)</p>
 <div class="meta">作者：gabriel（@gabriel1）<br>原文日期：2026-12-09　收录日期：2026-12-13<br>原文链接：<a href="https://x.com/gabriel1/status/2130749150522114306" target="_blank" rel="noopener">https://x.com/gabriel1/status/2130749150522114306</a><br>译文来源：Muse 翻译（原文存档：xmdbot.com/c/cR2bC7Pb）<div class="tags"><span class="tag">Agent</span><span class="tag">提示词</span><span class="tag">工作方法</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：先读懂意图、退后十步、质疑一切、无情简化、证明而非假设——规则越少，模型越聪明。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-13-9.svg" alt="万能提示词（修复任何 vibe coding 项目） 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>gabriel 分享了他修复任何 vibe coding 项目的「万能提示词」，适用范围不限于代码，研究、文档、演示、交易都行。核心流程九步：先读他写过的所有原始提示词（不要摘要，摘要恰好丢掉最重要的东西），带强烈的近因偏向，找出他真实意图里那 10% 真正重要的；退后十步，用第一性原理和穷尽式调研重新想问题，列 10 个从保守到疯狂的方案；质疑每一个大决策，列出最该质疑的 Top 10；无情简化——人们用 AI 的方式是不断加东西、从不退后看，于是核心抽象层层打补丁，目标是把规模砍到原来的 1/2 到 1/4，删缓存、删重复路径、删没人改的配置，举证责任在「保留」不在「删除」；给人看的东西要简单到 2 秒看懂；证明而非假设，用「显然检查」当测谎仪，区分已证明和猜测；先把一小片做到完美再放大；沟通要大白话、超具体、第一句总结；最后先回报意图、质疑清单、缺口、5 个方案、简化计划和批量问题，并以「还是我直接全部修好？」结尾。全篇的元原则：意图是广阔的，指令只是空间里的小指针；每加一条硬规则，模型就笨 10 个 IQ 点，所以别把这些当清单，当方向用。</p></article>
-<h2 class="sec">中文全文</h2><article><p>在你做任何事之前，先读我为这个项目写过的每一条提示词——原始提示词和完整对话记录，不要摘要——并且带上强烈的近因偏向（越近的越重要）。然后退后十步，不带偏见地深想：我的真实意图到底是什么，而不是我字面上打了什么。我说的话大概 90% 对真正的目标都不重要，找到重要的那 10%。质疑我们做过的每一个大决策，穷尽地考虑所有选项。然后无情地简化，并且证明一切真的能用，而不是假设它能用。人们用 AI 的方式是不断往上加东西、从来不退后看，所以先假设：重要的抽象和核心数据对象已经极度臃肿或根本不合身，上面层层叠着没人质疑过的垃圾和补丁。我们要无情地把这些全清掉。</p>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li><li class="lv2"><a href="#sec-4">1. 先真正理解我的意图</a></li><li class="lv2"><a href="#sec-5">2. 退后十步，最大限度拉远视角</a></li><li class="lv2"><a href="#sec-6">3. 质疑一切</a></li><li class="lv2"><a href="#sec-7">4. 无情简化</a></li><li class="lv2"><a href="#sec-8">5. 让人们看到或用到的东西简单到极点</a></li><li class="lv2"><a href="#sec-9">6. 证明它，不要假设它</a></li><li class="lv2"><a href="#sec-10">7. 实际怎么干活</a></li><li class="lv2"><a href="#sec-11">8. 怎么跟我说话</a></li><li class="lv2"><a href="#sec-12">9. 我想先收到什么</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-13-9.svg" alt="万能提示词（修复任何 vibe coding 项目） 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>gabriel 分享了他修复任何 vibe coding 项目的「万能提示词」，适用范围不限于代码，研究、文档、演示、交易都行。核心流程九步：先读他写过的所有原始提示词（不要摘要，摘要恰好丢掉最重要的东西），带强烈的近因偏向，找出他真实意图里那 10% 真正重要的；退后十步，用第一性原理和穷尽式调研重新想问题，列 10 个从保守到疯狂的方案；质疑每一个大决策，列出最该质疑的 Top 10；无情简化——人们用 AI 的方式是不断加东西、从不退后看，于是核心抽象层层打补丁，目标是把规模砍到原来的 1/2 到 1/4，删缓存、删重复路径、删没人改的配置，举证责任在「保留」不在「删除」；给人看的东西要简单到 2 秒看懂；证明而非假设，用「显然检查」当测谎仪，区分已证明和猜测；先把一小片做到完美再放大；沟通要大白话、超具体、第一句总结；最后先回报意图、质疑清单、缺口、5 个方案、简化计划和批量问题，并以「还是我直接全部修好？」结尾。全篇的元原则：意图是广阔的，指令只是空间里的小指针；每加一条硬规则，模型就笨 10 个 IQ 点，所以别把这些当清单，当方向用。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>在你做任何事之前，先读我为这个项目写过的每一条提示词——原始提示词和完整对话记录，不要摘要——并且带上强烈的近因偏向（越近的越重要）。然后退后十步，不带偏见地深想：我的真实意图到底是什么，而不是我字面上打了什么。我说的话大概 90% 对真正的目标都不重要，找到重要的那 10%。质疑我们做过的每一个大决策，穷尽地考虑所有选项。然后无情地简化，并且证明一切真的能用，而不是假设它能用。人们用 AI 的方式是不断往上加东西、从来不退后看，所以先假设：重要的抽象和核心数据对象已经极度臃肿或根本不合身，上面层层叠着没人质疑过的垃圾和补丁。我们要无情地把这些全清掉。</p>
 <p>这套方法适用于任何项目：代码、研究、知识工作、演示、交易、文档，什么都行。所以下面的例子来自不同类型的项目，挑适合的用，其余的翻译成你正在做的事。</p>
 <p>意图是广阔的，指令只是空间里的小指针。这一整套更多是关于感觉和思维方式，而不是确切规则。每次我给你一条硬规则，你就笨掉大概 10 个 IQ 点，所以别把这里任何东西当清单。把它们当指向我目标的指针，然后用你的判断力。</p>
 <p>最终目标：当我看到你做的东西，我应该在肚子里感觉到「我靠，我懂了，这简单多了，也离我真正想要的近多了」。某个时刻我还应该想「哇，这个我没想到」。项目应该比你接手时更简单、更真实、更正确、更接近目标。你得真的证明这一点，而不是嘴上说说。</p>
-<h2>1. 先真正理解我的意图</h2>
+<h2 id="sec-4">1. 先真正理解我的意图</h2>
 <p>读我为这个项目写过的每一条提示词。每条对话、每条消息、每条笔记、记录、评论，能找到的全读。读原始提示词和完整记录，不要摘要。摘要丢掉的恰恰是最重要的东西。</p>
 <p>带强烈的近因偏向。提示词越近，分量越重。旧提示词是背景，不是命令。如果我的两条提示词冲突，新的赢——除非新的明显是一次性的。</p>
 <p>然后退后十步，不带偏见地深想我的真实意图。不是我字面上打了什么。我到底想达成什么？为什么想要？谁会看结果，他们应该有什么感觉？</p>
@@ -99,7 +123,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>如果我明确说的话违背了我自己的意图，就告诉我：「你的意图是 X，所以我做了 X，而不是你字面上写的东西。」别做那种痛苦的字面版。</p>
 <p>说实话，有时候我自己也不知道正确答案是什么。所以也质疑我的目标。如果你觉得我瞄错了方向，就说出来，并说为什么。</p>
 <p>用几句话、用我的措辞，把我的真实意图写下来。那是其他一切的北极星。</p>
-<h2>2. 退后十步，最大限度拉远视角</h2>
+<h2 id="sec-5">2. 退后十步，最大限度拉远视角</h2>
 <p>现在像全世界最擅长这类问题的人那样思考。如果你是那个人，挖得非常非常深，从第一性原理理性地切入，你会做什么？不会做什么？</p>
 <p>在网上做大量调研。这大概是一个巨大的空间，有成千上万的最佳实践，所以近乎穷尽地读，直到你真的理解问题。查最佳实践、最好的团队怎么解决、已经有什么现成的、人们在抱怨什么。先假设大部分都是假的，直到它站得住。然后和我们实际做过的对比。从中拿想法，但别被它带偏。</p>
 <p>穷尽地考虑选项。把一个选项想得更深，不等于考虑了更多选项。写出 10 种差异越来越大的解法，从无聊安全的到疯狂的，然后挑每个里面最好的部分。最好的答案往往是让大部分工作消失的那个。</p>
@@ -110,7 +134,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>「你说这要 80 个工程日。不。我们在用 AI，用 AI 的速度估算。」</p>
 <p>「为什么每次发现问题都要全部重做？先把最小的一片端到端做到完美，把那里的问题全修好，然后再放大。」</p>
 <p>往上一层找根源。如果什么东西坏了，别给症状打补丁。从拉远的视角问它为什么发生。很多时候真正的问题是结构、抽象，或者指令本身，而不是坏掉的那个东西。</p>
-<h2>3. 质疑一切</h2>
+<h2 id="sec-6">3. 质疑一切</h2>
 <p>把我们做过的每一个大决策都过一遍并质疑它。排出我最该质疑的 Top 10 大事、你觉得我可能不同意的事、以及我应该知道的真正重要的事。</p>
 <p>可以问的问题示例（当感觉用，自己再想）：</p>
 <p>这到底是干什么用的？谁会用它，用完之后他们需要有什么感觉或做什么决定？</p>
@@ -126,7 +150,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>我们是在为自己的测试和例子优化，而不是为真实的东西（过拟合）？</p>
 <p>一个零上下文的新 agent 接手，能理解它并得到同样的结果吗？</p>
 <p>什么会让它在真实世界失败、而在这里不失败？</p>
-<h2>4. 无情简化</h2>
+<h2 id="sec-7">4. 无情简化</h2>
 <p>我觉得大多数项目最大的问题是东西太多，多到没人真的理解了，包括你。人们用 AI 的方式是：要一个东西，它被加上；什么坏了，上面再打个补丁；重复。每一步局部看都合理，但没人退后看，过一阵子大家就忘了早先的东西为什么存在。于是核心抽象和数据对象（一切所围绕的主要东西，比如主要数据格式、主要步骤、主要章节）极度臃肿，或者已经不合我们的需求，上面层层叠着没人质疑过的垃圾和补丁。先假设这里就是这样，直到你查过。然后无情地清掉它，别再往上加一层。代码太多、规则太多、幻灯片太多、章节太多、步骤太多。东西太多时，出错了你甚至看不见错在哪。</p>
 <p>所以质疑每一个大抽象（主要构件和东西的拆分方式），把它们重写得更简单。减少情况的数量。目标是把规模砍到 1/2 到 1/4，同时效果一样好或更好。比如：</p>
 <p>在代码里：如果今天有 5,000 个分支（if/else 情况），目标降到 2,000。代码行数砍 2–4 倍。删死代码和不需要的依赖。写清晰、非常严格类型的代码，零类型错误。多用 lint（代码规范检查）：上网查 AI 模型需要什么 lint 规则，然后照做。用可辨识联合（每种东西一个类型，用一个字段标明是哪种）和穷尽式 switch，这样新增一种类型时，所有没处理它的地方都会报类型错误。认真质疑每一个核心对象，确保它扎实、出错的方式很少。几个好的抽象，不要太多，因为坏抽象让代码更难跟。把名字改得简单好跟。端到端流程应该非常清楚简单，一眼能跟上。</p>
@@ -146,7 +170,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>永远优先删除。删不了就编辑。只有真的必要才添加。你加的每个非必需的东西都是浪费。</p>
 <p>一切只有一个真相来源。一个事实放一个地方，其他所有地方都指向它，而不是复制它。</p>
 <p>指令、文档和提示词也一样。规则太多会让模型变笨。把每条规则过一遍，标出多余的、重复的、不需要的、不重要的、复杂度太高收益太小的、破坏性的、奇怪的、或者大概本来就是默认的。标得比你想的多。然后删掉它们。把高层感觉和元推理（这是干什么的、谁读、他们该得到什么）放在顶部，结构放在底部。</p>
-<h2>5. 让人们看到或用到的东西简单到极点</h2>
+<h2 id="sec-8">5. 让人们看到或用到的东西简单到极点</h2>
 <p>任何人会看或会点的东西（应用、仪表盘、文档、幻灯片、报告、视频），都应该极其容易理解、极其容易看懂全貌、极其容易导航。如果我看 2 秒就应该懂发生了什么、我的选择是什么。如果我得想怎么用它，它就是错的。</p>
 <p>一屏一件事，一页一个想法，一次一个决定。最重要的东西大而在顶部，不那么重要的变小、靠边。额外细节藏在点击或悬停后面，不放在主视图。</p>
 <p>美就是删。看看最好的产品怎么放下 10 个按钮而不盖住 90% 的屏幕。一个图标加一个数字，而不是一个标签加一句话。砍掉每个非必需的小标题。每个解释都极简、大白话，只解释不显而易见的。不要尴尬的口号。</p>
@@ -157,7 +181,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>它要在真人的真屏幕上能用：手机、笔记本、大屏。什么都不溢出，什么都不被截断。</p>
 <p>全是点击：没有会被误选的文字，弹窗点外面就关，选择永远不在第一次点击时跳走。</p>
 <p>然后真的去看它。每个尺寸都截图，像第一次用的用户那样用它，问「这乱吗？这让人困惑吗？有人能在 2 秒内懂吗？」如果不能，删东西直到能。</p>
-<h2>6. 证明它，不要假设它</h2>
+<h2 id="sec-9">6. 证明它，不要假设它</h2>
 <p>我觉得很多时候模型对「东西能用」过度自信。所以证明它。</p>
 <p>从显而易见的检查开始，它们是测谎仪。如果一个显然应该是 100% 的东西不是 100%，或者显然应该是 0% 的不是 0%，那就有什么完全错了，你从那里开始。比如：数字应该加总到总数。如果你喂它完美输入，它应该显然能用；喂垃圾输入，它应该显然失败。如果你在测一个 AI 系统（比如用评测），给它正确答案应该意味着它每次都成功，自信的错误信息应该意味着它失败，完全没信息不应该比瞎猜强。如果一份演示声称了什么，来源应该真的这么说。</p>
 <p>看完整的东西，不只是摘要或最终分数。读完整输出、完整源文档、完整记录，如果有的话，读完整轨迹（agent 或程序实际做了什么的分步日志）。你需要知道实际发生了什么、为什么，否则你不知道什么为什么错了。</p>
@@ -168,18 +192,18 @@ article img,.mindmap img{cursor:zoom-in}
 <p>不要凭很少的证据就下定论。数数。说某事发生了多少次、什么时候。只见过一次的是观察，不是规则。只有一次次看到它发生，才下定论。不要用「总是」和「从不」，除非真的如此；用数字和日期代替。</p>
 <p>人们会看到或用到的任何东西里都不要有 AI 垃圾：结果、写作、视觉、幻灯片、界面、代码、数据。上网调研这类东西的 AI 垃圾是什么样，确保我们不是那样。在宣布任何东西完成之前，问自己「这是 AI 垃圾吗？那我就是模式坍缩了，拓宽眼界」，然后重做，让它感觉自然、真实、像有品味的人做的。</p>
 <p>真的试你的修复，别假设它们管用。对比修复前后（有基准或测试就用），确保结果一样好或更好。我们不想在任何地方丢质量。</p>
-<h2>7. 实际怎么干活</h2>
+<h2 id="sec-10">7. 实际怎么干活</h2>
 <p>先把一小片端到端做到完美。比如头几天的数据、文档的一节、应用的一屏、一个客户。找出那一片里的每个问题，修生成它的东西（不只是输出），然后才放大。</p>
 <p>出问题时，从拉远的视角用最小的通用修改来修。不要为单个例子搞特殊情况，不要搞你解释不了的超具体规则。如果修复只对这一个情况管用，它就不是修复。</p>
 <p>把你的问题一次性批量问我，然后继续干。先自己探索和尝试，只问那些真正是岔路口的事。别为我已经明确要求过的事要确认。但任何有风险或对外的事（给人发东西、删东西、花很多钱），先和我确认。</p>
 <p>不要停。如果你觉得一切完美，跑更多测试、查更多输出、试更多随机情况，继续直到它真的完美。如果你被卡住，确切说出什么卡住你，并继续做其他一切。</p>
-<h2>8. 怎么跟我说话</h2>
+<h2 id="sec-11">8. 怎么跟我说话</h2>
 <p>一切从下往上解释，用大白话，读一遍就懂。我应该有强烈的感觉：「哇，这次我真懂了。」如果你用技术词，先用大白话解释，再把词放括号里。</p>
 <p>极度具体。用项目里的真例子和真数字。能用原话就用原话。</p>
 <p>第一句总结整件事。然后带换行的编号要点，永远不要把清单密密麻麻挤在一起。</p>
 <p>没废话，没填充。</p>
 <p>给我要反应的清单时，每个条目唯一编号，这样我可以直接回「1. 好 2. 扔掉 3. 什么意思」。</p>
-<h2>9. 我想先收到什么</h2>
+<h2 id="sec-12">9. 我想先收到什么</h2>
 <p>我的真实意图，几句话，用我的措辞。</p>
 <p>我最该质疑的 Top 5 大事，排好序。</p>
 <p>一份分章节的缺口清单：缺什么、我们以为有其实没有的、应该好其实差的、我们从没聊过的盲点。</p>
@@ -261,6 +285,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

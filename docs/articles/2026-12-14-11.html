@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,9 +108,10 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">I&#x27;m 30. If you feel lost in your 20s, read this.</p>
 <div class="meta">作者：Dan Koe<br>原文日期：2026-12-13　收录日期：2026-12-14<br>原文链接：<a href="https://letters.thedankoe.com/p/im-30-if-you-feel-lost-in-your-20s" target="_blank" rel="noopener">https://letters.thedankoe.com/p/im-30-if-you-feel-lost-in-your-20s</a><br>译文来源：Muse 翻译（未找到现成全文中文翻译；网上只有日文解读）<div class="tags"><span class="tag">自我改变</span><span class="tag">身份</span><span class="tag">构建</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：别再问「学什么技能才安全」，先选一个东西去做出来——探索和承诺同时发生，迷茫才会变成方向。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-14-11.svg" alt="我 30 岁了。如果你 20 多岁觉得迷茫，读这篇 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Dan Koe 说，稳定的职业、保底的工作、学了就赚钱的技能，本来就不存在，我们只是被卖了一个「一切都会确定下来」的谎。最大的陷阱是以为有一天能「上岸」然后躺平：熵增意味着不持续投入能量，一切都会散，停滞就是死亡，AI 只是把这件事放大了。他借心理学家 James Marcia 的框架说，迷茫来自探索与承诺的错位：没探索没承诺是弥散，只承诺没探索是早闭（接过别人给的路），只探索不承诺是延缓（不停上课、刷视频的教程地狱），探索后再承诺才是达成。而「做一个自己的东西」能同时完成探索和承诺。学习顺序也该反过来：先选要做的东西，再学做它需要的技能，而不是先学完所有功能再想做什么。心流部分他引 Csikszentmihalyi：没事做时注意力会飘向焦虑，解药是有一个自选目标、难度与技能匹配的构建项目。最后他把人分成旁观者、齿轮、隐士、构建者四类，提出生意=谁认识你（内容）+你为他们做什么（产品）+他们为什么选你（品牌），并给出 30 分钟九问练习。文中「只能靠创业」「$10m 一人公司」等是他个人经验与立场，无实测支撑，且夹带自家 workshop 和 PDF 的推广，看的时候记得这层。</p></article>
-<h2 class="sec">中文全文</h2><article><p>在不久的将来……</p>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-14-11.svg" alt="我 30 岁了。如果你 20 多岁觉得迷茫，读这篇 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Dan Koe 说，稳定的职业、保底的工作、学了就赚钱的技能，本来就不存在，我们只是被卖了一个「一切都会确定下来」的谎。最大的陷阱是以为有一天能「上岸」然后躺平：熵增意味着不持续投入能量，一切都会散，停滞就是死亡，AI 只是把这件事放大了。他借心理学家 James Marcia 的框架说，迷茫来自探索与承诺的错位：没探索没承诺是弥散，只承诺没探索是早闭（接过别人给的路），只探索不承诺是延缓（不停上课、刷视频的教程地狱），探索后再承诺才是达成。而「做一个自己的东西」能同时完成探索和承诺。学习顺序也该反过来：先选要做的东西，再学做它需要的技能，而不是先学完所有功能再想做什么。心流部分他引 Csikszentmihalyi：没事做时注意力会飘向焦虑，解药是有一个自选目标、难度与技能匹配的构建项目。最后他把人分成旁观者、齿轮、隐士、构建者四类，提出生意=谁认识你（内容）+你为他们做什么（产品）+他们为什么选你（品牌），并给出 30 分钟九问练习。文中「只能靠创业」「$10m 一人公司」等是他个人经验与立场，无实测支撑，且夹带自家 workshop 和 PDF 的推广，看的时候记得这层。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>在不久的将来……</p>
 <p>不会有稳定的职业。</p>
 <p>不会有保底的工作。</p>
 <p>不会有某个你学了就能赚钱的「技能」。</p>
@@ -315,6 +339,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

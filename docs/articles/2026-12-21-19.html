@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,9 +108,10 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">The asymmetry of fire and new physics of cyber</p>
 <div class="meta">作者：Satya Nadella（微软 CEO）<br>原文日期：2026-12-20　收录日期：2026-12-21<br>原文链接：<a href="https://snscratchpad.com/posts/the-asymmetry-of-fire/" target="_blank" rel="noopener">https://snscratchpad.com/posts/the-asymmetry-of-fire/</a><br>译文来源：Muse 翻译（网上已有中文转载/解读，本文为自行翻译以保持口语化）<div class="tags"><span class="tag">AI 战略</span><span class="tag">安全</span><span class="tag">Agent</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：AI 把攻击的门槛和速度都改了，防御不能再靠事后补：要给防御方抢先手、把防御成本降下来，并把系统本身建成可验证、能自愈的样子。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-21-19.svg" alt="火的不对称，与网络安全的新物理 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Satya Nadella 从 Jamie Dimon 那句「向纵火犯买灭火器」说起，提出网络安全已经换了一套物理规律：AI 模型到处找漏洞，破坏的速度快过修复；给 AI agent 发一条简单消息，就可能放出一个过去需要国家级力量才有的持续攻击者。企业过去有一周时间测关键补丁，现在可能只剩几分钟，因为攻击者只需找到一个漏洞，防御方却要修好每一个漏洞和它的所有变体。他主张从结构上扭转攻防平衡，做三件事：给防御方抢先手（可信的早期访问、限制滥用、政府威慑与执法）；降低「防御税」，用能混搭各家前沿模型、按算力成本而非高毛利 token 定价的防御系统；建立新的运行基线——网络隔离、更快找漏洞和打补丁、密码敏捷、用 AI 压缩响应时间。文中多为观点与倡议，没有给出微软自身的价格、项目或时间表，这一点要留意。</p></article>
-<h2 class="sec">中文全文</h2><article><p>Jamie Dimon 最近把花钱向头部 AI 实验室买网络防御，比喻成「向纵火犯买灭火器」。</p>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-21-19.svg" alt="火的不对称，与网络安全的新物理 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Satya Nadella 从 Jamie Dimon 那句「向纵火犯买灭火器」说起，提出网络安全已经换了一套物理规律：AI 模型到处找漏洞，破坏的速度快过修复；给 AI agent 发一条简单消息，就可能放出一个过去需要国家级力量才有的持续攻击者。企业过去有一周时间测关键补丁，现在可能只剩几分钟，因为攻击者只需找到一个漏洞，防御方却要修好每一个漏洞和它的所有变体。他主张从结构上扭转攻防平衡，做三件事：给防御方抢先手（可信的早期访问、限制滥用、政府威慑与执法）；降低「防御税」，用能混搭各家前沿模型、按算力成本而非高毛利 token 定价的防御系统；建立新的运行基线——网络隔离、更快找漏洞和打补丁、密码敏捷、用 AI 压缩响应时间。文中多为观点与倡议，没有给出微软自身的价格、项目或时间表，这一点要留意。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>Jamie Dimon 最近把花钱向头部 AI 实验室买网络防御，比喻成「向纵火犯买灭火器」。</p>
 <p>我一直在想这句话，也理解他的恼火。说实话，这正戳中我最大的一个担忧：AI 越往前走，我们到底是在建设更多，还是在破坏更多？</p>
 <p>现实是，网络安全已经换了一套物理规律。AI 模型正在到处找漏洞，东西被攻破的速度，快过了被修好的速度。发动网络攻击的门槛已经塌下来了。现在，一个人只要给一个 AI agent 发一条简单的消息，就能放出一个持续不断的攻击者，能力是过去只有国家级力量才有的。这给整个系统带来了巨大的脆弱性。</p>
 <p>与此同时，一家企业过去有一周时间去测试一个关键补丁，现在可能只剩几分钟就得把它推上生产环境，因为攻击者可能已经在野外利用这个漏洞了。攻击者可能只需要找到一个漏洞；防御方却得把每一个漏洞都找到、修好，连同它的所有变体。</p>
@@ -177,6 +201,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

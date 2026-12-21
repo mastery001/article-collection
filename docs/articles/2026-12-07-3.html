@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,9 +108,10 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">The Two Frontiers of Intelligence</p>
 <div class="meta">作者：Satya Nadella（微软 CEO）<br>原文日期：2026-12-06　收录日期：2026-12-07<br>原文链接：<a href="https://x.com/satyanadella/status/2129601701812592963" target="_blank" rel="noopener">https://x.com/satyanadella/status/2129601701812592963</a><br>译文来源：凤凰网科技全文翻译（备选：https://m.jrj.com.cn/madapter/stock/2026/12/07132659394955.shtml）<div class="tags"><span class="tag">AI 战略</span><span class="tag">成本</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：赢家不是用最多智能的企业，而是从智能中榨出最多可验证成果的企业；按任务价值匹配智能投入，而不是每件事都上最强模型。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-07-3.svg" alt="智能的两大前沿 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Nadella 提出 AI 行业要同时推进两条前沿：一是构建智能（模型能力上限），二是用智能创造（人们能用 AI 实现什么、付出多少成本）。第二条他称为「经济效用前沿」或「成本—成果前沿」，竞争才刚刚开始，却是让 AI 红利广泛释放的关键。「智能是经济增长的投入要素，而不是衡量经济增长的指标」；只提升模型能力而忽略应用，如同修一条没有目的地的铁路。对于许多目标明确的企业任务，模型能力再提升的边际收益已经很小，日常办公现有模型绰绰有余——「你不需要一个能求解纳维-斯托克斯方程或证明黎曼猜想的模型来自动化常规工作流」，用能力极强但未充分对齐的模型甚至增加安全风险。他举例 GitHub Copilot Fusion 靠多模型协同以低得多的成本登顶编程 agent 榜单、联合利华用优化过的开放权重模型以远低于前沿模型的成本取得相当结果，说明能力提升来自系统而非单个模型。建议企业按任务难度动态调度模型：复杂任务交前沿模型，常规任务交小模型；每个 AI 系统都应产生可具体验证的现实成果，没有成果路径的智能使用是成本而非资产。他透露自己如今基本不手动选模型，只选推理投入程度，未来连这一步也可能被自动化。</p></article>
-<h2 class="sec">中文全文</h2><article><p>凤凰网科技讯 北京时间12月7日，微软CEO萨提亚·纳德拉（Satya Nadella）在社交平台X上发表题为《智能的两大前沿》（The Two Frontiers of Intelligence）的长文，阐述了他对AI技术发展、商业应用及企业竞争的最新思考。</p>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-07-3.svg" alt="智能的两大前沿 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Nadella 提出 AI 行业要同时推进两条前沿：一是构建智能（模型能力上限），二是用智能创造（人们能用 AI 实现什么、付出多少成本）。第二条他称为「经济效用前沿」或「成本—成果前沿」，竞争才刚刚开始，却是让 AI 红利广泛释放的关键。「智能是经济增长的投入要素，而不是衡量经济增长的指标」；只提升模型能力而忽略应用，如同修一条没有目的地的铁路。对于许多目标明确的企业任务，模型能力再提升的边际收益已经很小，日常办公现有模型绰绰有余——「你不需要一个能求解纳维-斯托克斯方程或证明黎曼猜想的模型来自动化常规工作流」，用能力极强但未充分对齐的模型甚至增加安全风险。他举例 GitHub Copilot Fusion 靠多模型协同以低得多的成本登顶编程 agent 榜单、联合利华用优化过的开放权重模型以远低于前沿模型的成本取得相当结果，说明能力提升来自系统而非单个模型。建议企业按任务难度动态调度模型：复杂任务交前沿模型，常规任务交小模型；每个 AI 系统都应产生可具体验证的现实成果，没有成果路径的智能使用是成本而非资产。他透露自己如今基本不手动选模型，只选推理投入程度，未来连这一步也可能被自动化。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>凤凰网科技讯 北京时间12月7日，微软CEO萨提亚·纳德拉（Satya Nadella）在社交平台X上发表题为《智能的两大前沿》（The Two Frontiers of Intelligence）的长文，阐述了他对AI技术发展、商业应用及企业竞争的最新思考。</p>
 <p>纳德拉认为，AI行业需要同时推进两大前沿：一是构建智能，二是利用智能进行创造。前者关注AI能力的上限，后者关注人们能够利用AI实现什么，以及需要付出多少成本。后一场竞争才刚刚开始，也是让AI技术红利得到广泛释放的关键。</p>
 <p>“智能是经济增长的投入要素，而不是衡量经济增长的指标。”纳德拉表示，如果只提升模型能力，而忽略实际应用，就如同修建一条没有目的地的铁路。</p>
 <p>纳德拉指出，对于许多目标明确的企业任务，进一步提升模型能力所带来的边际收益已经很小。对于大量日常办公工作，现有模型的能力已经绰绰有余。</p>
@@ -244,6 +268,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

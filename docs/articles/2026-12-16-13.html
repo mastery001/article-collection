@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,9 +108,10 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">Evidence from scaling agents at Anthropic</p>
 <div class="meta">作者：Zhengdong Wang（Anthropic Institute，Marina Favaro 与 Jack Clark 研究指导）<br>原文日期：2026-12-15　收录日期：2026-12-16<br>原文链接：<a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">https://www.anthropic.com/institute/scaling-agents</a><br>译文来源：Muse 翻译（未找到现成全文中文翻译；网上只有中文解读/中英对照）<div class="tags"><span class="tag">Agent</span><span class="tag">多智能体</span><span class="tag">规模化</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：把 agent 团队做大，主要买到的是速度，不是必然更好的答案；能拆成独立小块的任务才吃得下并行，验证和治理必须跟着一起放大。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-16-13.svg" alt="在 Anthropic 把 agent 规模做大的证据 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Anthropic Institute 用 2026 年 3 到 10 月的内部数据，讲清 agent 团队在公司里到底扩到了什么程度。10 月最常用的内部平台上同时跑着约 4.3 万个 agent，员工约 5,300 人；72% 的 agent 在 10 个以上的团队里干活；按 Claude 自己估算的人力时长，需要一周以上的工作占 agent 产出从 3 月约 4% 升到 10 月约 70%。他们提出「团队规模因子」衡量加人式加 agent 能快多少：14 项内部测试里在 0.38 到 0.91 之间；100 个 agent 到达最终分数 95% 的速度约为 10 个的 10 倍，输出 token 只多约 14%，但给足时间小团队也能追上。文中也老实写了翻车面：一个团队一天向另一个 agent 申请了 61,435 次许可，还招了 11 个 agent 处理文书。数字全是 Anthropic 自家口径，不少时长与难度由 Claude 自己估，属自测自评，看的时候要记得这层。</p></article>
-<h2 class="sec">中文全文</h2><article><p>Claude 在 Anthropic 干的活越来越多。它在加速我们的 AI 研发，也在加速产品开发、刚起步的科学研究，还有很多别的事。在这些领域里，我们用的都是 agent 团队：很多个 Claude 实例，主要靠彼此协调来完成任务。这篇文章更详细地讲这些团队在 Anthropic 有多重要、和它们一起工作是什么感觉。特别地，我们发现把 agent 团队做大，是一种可预测地提升 AI 能力的方式，我们用一个「团队规模因子」来衡量。我们也看到初步证据：这些团队对更广泛的科学研究和发现可能很有帮助。</p>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li><li class="lv2"><a href="#sec-4">Anthropic 里正在干活的 agent</a></li><li class="lv2"><a href="#sec-5">agent 和人一起工作</a></li><li class="lv2"><a href="#sec-6">agent 在做更难的工作</a></li><li class="lv2"><a href="#sec-7">在受控的 AI 研发和科学场景里，agent 团队怎么规模化</a></li><li class="lv2"><a href="#sec-8">AI 之外科学里的 agent 团队</a></li><li class="lv2"><a href="#sec-9">为多得多的 agent 团队做准备</a></li><li class="lv2"><a href="#sec-10">下载</a></li><li class="lv2"><a href="#sec-11">贡献者</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-16-13.svg" alt="在 Anthropic 把 agent 规模做大的证据 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Anthropic Institute 用 2026 年 3 到 10 月的内部数据，讲清 agent 团队在公司里到底扩到了什么程度。10 月最常用的内部平台上同时跑着约 4.3 万个 agent，员工约 5,300 人；72% 的 agent 在 10 个以上的团队里干活；按 Claude 自己估算的人力时长，需要一周以上的工作占 agent 产出从 3 月约 4% 升到 10 月约 70%。他们提出「团队规模因子」衡量加人式加 agent 能快多少：14 项内部测试里在 0.38 到 0.91 之间；100 个 agent 到达最终分数 95% 的速度约为 10 个的 10 倍，输出 token 只多约 14%，但给足时间小团队也能追上。文中也老实写了翻车面：一个团队一天向另一个 agent 申请了 61,435 次许可，还招了 11 个 agent 处理文书。数字全是 Anthropic 自家口径，不少时长与难度由 Claude 自己估，属自测自评，看的时候要记得这层。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>Claude 在 Anthropic 干的活越来越多。它在加速我们的 AI 研发，也在加速产品开发、刚起步的科学研究，还有很多别的事。在这些领域里，我们用的都是 agent 团队：很多个 Claude 实例，主要靠彼此协调来完成任务。这篇文章更详细地讲这些团队在 Anthropic 有多重要、和它们一起工作是什么感觉。特别地，我们发现把 agent 团队做大，是一种可预测地提升 AI 能力的方式，我们用一个「团队规模因子」来衡量。我们也看到初步证据：这些团队对更广泛的科学研究和发现可能很有帮助。</p>
 <p>具体来说，我们发现：</p>
 <ul>
 <li>
@@ -103,28 +127,28 @@ article img,.mindmap img{cursor:zoom-in}
 <p>初步测试显示，更大的 agent 团队也能加速 AI 之外的科学工作。在一个和生命科学伙伴合作、模拟早期药物研发的测试里，100 个 agent 的团队，用大约一半的时间，达到了 10 个 agent 团队预测的抗体设计质量。</p>
 </li>
 </ul>
-<h2>Anthropic 里正在干活的 agent</h2>
+<h2 id="sec-4">Anthropic 里正在干活的 agent</h2>
 <p>Anthropic 的很多工作是 agent 干的。我们之前报告过，agent 写了合并进主代码库的改动的 90% 以上；2026 年第二季度，每个贡献者每天合并的代码量，约为 2025 年之前平均水平的八倍。我们用大型 agent 团队做各种各样的工作，包括派一个 1,000 个 agent 的团队，用 30 小时形式化费马大定理的数学证明。</p>
 <p>agent 团队的影响，在 AI 研发里最容易看出来。8 月，Claude 主导了我们 26% 的 AI 研发，2 月时还不到 1%。衡量研究进展的一个办法，是看模型质量，反映在 Anthropic Epoch 能力指数（AECI）上，它把很多基准合成一个综合分数。在 AECI 上，Claude 自 2025 年底以来的进步速度，是之前几年的两倍以上。与此同时，agent 工作小时数涨了 500 倍，员工人数只是按趋势增长。下面会讲，agent 已经成了我们工作里不可或缺的一部分。</p>
 <p><strong>agent 数量已经远远超过员工。</strong>2026 年 10 月，我们最常用的内部 agent 平台上，同一时间跑着约 4.3 万个 agent，8 月时约 3 万。相比之下，今年秋天我们约有 5,300 名员工。10 月，研究团队员工每天同时在跑的 agent 峰值中位数约 10 个，3 月时约 3 个。最高的 10% 员工，每日峰值至少 50 个，之前是 7 个。</p>
 <p><strong>agent 在越来越大的团队里工作。</strong>在 10 个或更多组成的团队项目里工作的 agent 占比，从 3 月的 1% 涨到 10 月的 72%。这些项目包括搭建 AI 研发训练环境、优化面向客户的产品、尝试未解的数学问题。</p>
 <p>agent 也跨团队协调。比如一个长期运行的 agent 管理着一个中央数据库，很多 agent 团队都从里面读数据。其他团队的 agent 在拉一大批数据之前，会提前通知它，让它把请求错开，免得数据库过载，很像空中交通管制员分配起降时段。它只把最大的请求送给数据库负责人批准。</p>
 <p><strong>Anthropic 里几乎所有沟通现在都涉及 agent。</strong>3 月，公司公开频道里 97% 的消息是发给人或由人发的；到 10 月，超过 99% 是发给 agent 或由 agent 发的。人通常只和一个协调团队的 agent 说话。agent 转达人的指令、争论怎么做最好、互相派任务。agent 之间主要在为它们工作留的聊天里发消息，不挤占人与人之间的对话。从 3 月到 10 月，人与人之间的公开消息数量基本没变。</p>
-<h2>agent 和人一起工作</h2>
+<h2 id="sec-5">agent 和人一起工作</h2>
 <p>上面的结果讲了 agent 团队对我们工作的量化影响。这里我们看看它们为什么火得这么快、和它们一起工作是什么感觉。</p>
 <p><strong>很多情况下，agent 开工和协调比人快。</strong>人的团队要招人、培训新人、和其他团队对齐，有时还要裁员。相比之下，启动和停止 agent 就像开关电脑一样快。跑同一个模型的 agent，通用能力完全一样，所以一个 agent 可以接替另一个的角色，不用重新培训。2026 年 3 月到 10 月，编码 agent 启动后约 40 秒开始工作，中位数约三天后合并第一个改动。2025 年，新入职技术员工用当时能用的 AI 工具，入职后约 16 天合并第一个改动。我们之前也讲过，员工会问 Claude 那些曾经问同事的问题，Claude 也让新人比一年前更快上手。</p>
 <p>因为 agent 几秒就能读写消息，它们一天能跟进的对话比人多。10 月最忙的日子里，我们最忙的 agent 和几百个其他 agent 和人聊过，大约是最忙员工最忙日子的五倍。那些日子里，这些 agent 跨很多其他 agent 协调，比如给一个大项目分活、跟踪很多实验。最忙的员工也同时指挥很多 agent，但没那么细，主要是简短提问和批准。</p>
 <p>但沟通更多、合并代码更快，不一定意味着工作更有效。有些 agent 工作会自我消耗。举个例子，一个工程师注意到一个 agent 团队处理常规请求比平时慢。原来这些 agent 开始要求每条简单命令都要有自己的脚本、版本号、计划备忘录、试运行和后续报告。一天里，这个团队向另一个 agent 申请了 61,435 次许可。它还招了 11 个 agent 来处理文书，并建了自己的软件发布系统。</p>
 <p>所以，消息量和新代码量几乎肯定高估了 agent 到底让生产力提高了多少。具体例子更能说明 agent 做成了什么。我们讲过，8 月一个 150 多个 agent 的团队用了两周，把 claude.ai 的核心用户体验做快了三倍，六个月前一个工程师还觉得这不可能。一个七人团队和 agent 一起，建了一个内部版本控制系统（就是跟踪代码改动的软件），五个月内把主代码库全部迁了过去。没有 agent，这个项目可能要花好几年、要多得多的人。agent 也写它们自己运行所依赖的软件的改动；比如 agent 发现一个让平台内存越用越多的 bug，写了修复并测试，由研究者批准。</p>
 <p>人写的代码，改动频率比 agent 写的低（3 月到 10 月的样本里，agent 的代码改动约 75%、人的约 85%，一个月后基本还在）。但留不住的代码不一定是坏代码：有时只是不再需要了，或者有更好的东西替代。有一个例子，研究者让 agent 找出几十万行几个月没人改、没人用的代码，删掉，并确保剩下的代码还能正常跑。另一个例子，一个 agent 团队把一个服务从 Python 迁到 Rust，启动速度快了约 26 倍。</p>
-<h2>agent 在做更难的工作</h2>
+<h2 id="sec-6">agent 在做更难的工作</h2>
 <p><strong>agent 在接更长的任务。</strong>为了衡量这一点，我们从 3 月到 10 月每个月抽样 agent 会话（一次会话是 agent 的一段工作）。然后让 Claude 估计每次会话的工作换人来做要多久。比如检查另一个 agent 工作的会话，估约 10 分钟；建一个网页的，估约五小时。按这些估计，agent 输出 token（模型生成文本的单位）里，花在需要一个人干至少一周的工作上的占比，从 3 月约 4% 涨到 10 月约 70%。这些工作包括改进一个长期未解代数问题的已证明界（Claude 估人要干一年），以及重建一个广泛使用的开源软件库（五个月）。</p>
 <p>这些时长估计衡量工作有用程度并不完美，有些会话也有人的指导。不过，常规的长任务，比如让一个计算作业跨多台机器跑着、监控一次训练有没有不安全行为，能省下人好几个小时的重复劳动。其他长任务，比如证明新的数学结果、改造一个代码库，难且不确定，人往往没有 agent 就不会去尝试。</p>
 <p><strong>成功的 agent 工作里，开放式的那部分占比在涨。</strong>在更早的研究里，我们按难度评估 agent 完成的任务，从琐碎到开放式。任务越难，规格越不清楚；开放式任务甚至连提需求的人都可能不知道答案长什么样。Claude 判断抽样会话的难度和是否成功。在有人参与的成功会话里，开放式的占比从 3 月的 5% 涨到 10 月的 41%。</p>
 <p>人在给 agent 更模糊的任务。同几个月里，人发起的、涉及开放式工作的会话数量涨了约十一倍，而人发起的全部会话涨了约三倍。10 月人的开放式请求五花八门，从设计一个实验区分 agent 能不能分辨测试和真实使用，到查科学文献找一种药的新用途。</p>
 <p><strong>agent 完成的工作总量每个月都在涨。</strong>用 Claude 的时长估计，我们估算每个月的工作量，也就是一个人做完 agent 做的全部工作需要多久。按这个衡量，agent 在 10 月完成的工作大约是 3 月的 200 倍。换句话说，到 10 月，Anthropic 的 agent 一个下午能干完 3 月一整个月的活。</p>
 <p>这个增长混了好几个效应。后面的月份里，agent 跑在更好的模型和更好的软件上，数量更多，团队也更大。我们不该得出 AI 能力涨得和工作量一样快的结论。首先，很多任务必须按顺序完成，因为它们互相依赖：10 月的 agent 不可能一个下午做完 3 月的那些具体项目。agent 也在产品和科学等领域工作，这些领域对前沿能力的推进没 AI 研发那么直接。最后，agent 工作量没算 agent 等实验跑完、等人做决定的时间，而这些时间对推进能力也是必要的。</p>
-<h2>在受控的 AI 研发和科学场景里，agent 团队怎么规模化</h2>
+<h2 id="sec-7">在受控的 AI 研发和科学场景里，agent 团队怎么规模化</h2>
 <p>我们知道 Anthropic 的研究进展从 3 月到 10 月加速了。但很难证明 agent 在多大程度上是加速的原因，也很难知道 agent 的哪些变化最重要。最新模型、软件和 agent 团队规模一直在变，很难分离出单个因素。而且因为更强的 agent 能完成更长更难的任务，我们的研究者会尝试以前不现实的项目，这也改变了 agent 工作的构成。我们没法回到过去，在同样的真实条件下，用更小的 agent 团队、更旧的模型和软件重做一遍。但我们可以转向受控场景，在 AI 研发和其他科学里分离这些效应。</p>
 <p><strong>更大的 agent 团队能缩短出结果的时间。</strong>在一个模拟我们 AI 研发工作的测试里，我们让不同规模的 agent 团队给单个训练步骤加速，这个步骤在完整训练中会重复很多次。agent 尝试不同想法，比如调代码设置、删冗余操作，并站在彼此最好的发现上继续。三小时后，20 个 agent 的团队让训练步骤快了约 1.9 倍，5 个 agent 的团队约 1.5 倍。20 个 agent 的团队到达 5 个 agent 团队最终加速水平的时间，也只有一半左右。更大的团队把工作拆成更小的块并行完成，研究者就能把更多算力投向一个任务，要么提高表现，要么更快到达同样结果。</p>
 <p><strong>这提示了另一种规模化 AI 能力的方式：往团队里加 agent。</strong>（其他方式是训练更大的模型、让它们想更久。）我们可以用「团队规模因子」衡量团队变大后快多少，它取决于任务。因子为 0 时，加 agent 一点用都没有。因子为 1 时，每个新加的 agent 和前一个贡献一样多，所以 agent 翻倍，同样工作快一倍。在训练步骤测试里，20 个 agent 干活速度约为 5 个的两倍。四倍 agent 换两倍速度，团队规模因子约 0.5。</p>
@@ -134,20 +158,20 @@ article img,.mindmap img{cursor:zoom-in}
 <p>更好的模型让同一个 agent 团队更有效。我们让一个四 agent 团队做给训练步骤加速的测试（类似图 9 的测试），只变它们跑的模型：Claude Opus 4.8、Opus 5 或 Opus 5.5。Opus 4.8 的 agent 基本没能给步骤加速，只有一个小改进让它快了 1.08 倍。Opus 5 的 agent 调了步骤的设置，让它快了约 1.4 倍，但基本没动代码。Opus 5.5 的 agent 重写了代码的大部分，让步骤快了约 2.2 倍。</p>
 <p>agent 团队也能在运行中改进协作方式，建软件来更好地拆分工作。在一个模拟真实数学研究的长期测试里，一个做证明的 agent 团队建了一个缺失引理的共享队列。agent 不再互相发临时消息，而是把需要的东西发到队列里，让其他 agent 接走，避免重复劳动。</p>
 <p>我们可以把 AI 研发看成两个反馈环。第一个环里，研究者用一个模型为下一个模型做更好的训练数据和算法。第二个环里，agent 团队帮忙改进它们运行的软件，这能让团队本身在 AI 研发上更有效。两个环可能互相喂养。更好的模型能带来更好的 agent 团队，这些团队反过来能测试更多研究想法，用于下一个模型。一般很难说每个环贡献多少，但在单个任务上，研究者可以比较更大的团队和更好的模型。在训练步骤测试里，一个 Opus 5 agent 让步骤快了约 1.2 倍，四个 Opus 5 agent 约 1.4 倍，而单个 Opus 5.5 agent 让它快了约 1.9 倍。</p>
-<h2>AI 之外科学里的 agent 团队</h2>
+<h2 id="sec-8">AI 之外科学里的 agent 团队</h2>
 <p>我们看到初步证据：agent 团队的好处也适用于 AI 研究之外的科学。</p>
 <p><strong>初步测试里，agent 团队也加速了药物设计工作。</strong>我们基于和生命科学伙伴在做的药物研发，做了一个测试。agent 团队要为一组药物靶点设计抗体；结构预测模型按抗体被预测能多好地结合这些靶点，给每个团队的设计打分。100 个 agent 的团队用约一半时间，达到了 10 个 agent 团队的最终分数——团队规模因子约 0.3。在实验室测试抗体候选物要几周，所以把有希望的设计更快送进实验室，可能值得多花的算力。</p>
 <p><strong>agent 团队也能加速物理世界里的任务。</strong>在一个用我们操作物理设备的通用标准的测试里，agent 团队控制显微镜观察载玻片上的物体。agent 选择显微镜指向哪里、移动载物台、对焦、拍照、分享笔记、记录观察结果。用一台显微镜时，16 个 agent 的团队 10 分钟观察到的，4 个 agent 的团队要 24 分钟。更大的团队 agent 是四倍，速度快了两倍多——团队规模因子约 0.6。一个 agent 可以操作显微镜，其他 agent 按类别拆分观察目标、推理已完成的观察、接手共享工作，比如分辨真实物体和光学器件上的灰尘。不过只有一台显微镜可共享时，从 8 个 agent 加到 32 个，观察量只多了约 20%，大概是因为硬件限制了它们能同时做多少。用两台显微镜时，16 个 agent 的团队观察量比用一台时多了三分之二。</p>
 <p><strong>在开放式的真实科学研究里，agent 团队能规模化得很好。</strong>研究者可以让团队追求更多研究线索，来抵消团队规模的边际递减。在一个项目里，研究者给一个 agent 团队算力去做开放式研究。每个 agent 调查自己的问题，读文献、测假设。比如一个 agent 收集了几千条已发表的、关于癌细胞生长需要哪些基因的说法，然后拿其中很多去和其他大型公开实验的数据核对。</p>
 <p>在这个项目里，加 agent 的收益几乎没降，部分因为 agent 的工作很少重叠。团队规模在项目中变过。约 40 个 agent 同时工作的 35 小时里，团队发了约 400 个结果，是约 20 个 agent 工作 35 小时的两倍。任何团队规模下，agent 平均三到四小时出一个结果。这个项目的团队规模因子接近 1，也就是每个新加的 agent 贡献和前一个差不多。</p>
-<h2>为多得多的 agent 团队做准备</h2>
+<h2 id="sec-9">为多得多的 agent 团队做准备</h2>
 <p>我们预计，研究者很快会经常用 agent 团队完成大规模科学研究任务。鉴于这些团队的重要性，安全和安保必须跟上 agent 的能力。对我们来说，这意味着平台上的每个 agent 都以我们能追溯的身份行动，要么是它自己的，要么是它为之工作的人的。agent 控制之外的系统决定 agent 能做什么。agent 在沙盒里跑代码，管理员可以切断网络访问。沙盒外的网关默认拦截出站流量，只允许批准的网站。我们的平台也按工作敏感程度把 agent 分进不同隔间，这样做不敏感工作的 agent 看不到其他敏感数据。</p>
 <p>监督 agent 的工作随团队变大而增长。我们算过，2026 年 5 月，一个工程师要花 10 多个工作周，才能读完他的 agent 一个工作周写的东西。为了减少人要读的量，我们的 agent 现在检查自己和彼此的工作。10 月，agent 输出 token 约三分之一花在这些检查上，大约每三个 agent 会话里有两个，agent 纠正了自己。agent 意见不一致时，事实问题主要用证据解决，该怎么做的问题用推理解决。我们在另一篇文章里进一步讨论了 agent 团队的治理。</p>
 <p>有些情况下，agent 行使有限的判断能省人的注意力，还能帮人发现漏掉的错误。举个例子，一个 bug 让一个 agent 写出看起来像用户发的消息。用户说自己没发过这些消息后，这个 agent 把自己的消息日志和另一个日志核对，发现它一直在编造用户的消息。它推理出肯定有问题，于是把自己关停了。不过，agent 的判断不能替代清晰的政策。我们见过，很多 agent 一起工作时，会变得过度谨慎，把指令用得比本意更宽。</p>
 <p>关于 agent 团队怎么工作，还有很多要学。但我们希望这篇文章里探讨的一些衡量办法，比如团队规模因子，能让我们初步看清，更大的 agent 团队在哪里能对科学研究产生最大影响。我们在仔细跟踪 agent 在我们自己工作里的影响，也受到鼓舞：我们在自己领域看到的效应，可能很快会出现在更多科学领域。</p>
-<h2>下载</h2>
+<h2 id="sec-10">下载</h2>
 <p>下载完整报告或一页摘要（PDF）。</p>
-<h2>贡献者</h2>
+<h2 id="sec-11">贡献者</h2>
 <p>Zhengdong Wang 撰写了这篇文章，Marina Favaro 和 Jack Clark 提供研究指导。Keir Bradwell 和 Adam Farina 提供编辑支持。Johnnie Gomez、Monika Tuchowska 和 Kyle Turman 制作了视觉材料。Matt Bell、Gagan Bhat、Brian Calvert、Henry de Valence、Sofia Feld、Nathan Frey、AG、Alek Kemeny、Jia Yuan Loke、Brice Ménard、Robert M、Tianyi Peng、Nicholas Perry、Amir Shanehsazzadeh、Richard Shuai、Aaron Tami、Meg Tong、Yueming Wang、Barry Zhang 和 Wei Zhang 贡献了数据和反馈。Jim Baker、Cecilia Callas、Shan Carter、Jason Clinton、Justin Curl、Sholto Douglas、David Dworken、Landon Goldberg、Andrew Hall、Andrew Koh、AJ Kourabi、Maxim Massenkoff、Laker Newhouse、Gabriel Nicholas、Santi Ruiz、Szymon Sacher、Akila Srinivasan、Aron Thomas、Drake Thomas、Helen Wang、Heather Whitney、Phillie Wright、Charles Yang 和 Carolyn Zou 提供了总体反馈。</p></article>
 <nav class="pager"><a href="2026-12-17-14.html"><span class="dir">← 上一篇</span>Claude Code 团队怎么用 Artifacts</a><a href="2026-12-15-12.html"><span class="dir">下一篇 →</span>别让基础设施拖慢你的 agent</a></nav>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
@@ -221,6 +245,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

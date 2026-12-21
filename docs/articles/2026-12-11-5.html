@@ -76,6 +76,29 @@ article img,.mindmap img{cursor:zoom-in}
 #lb-bar .lb-btn{position:static}
 #lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
 @media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
 </style>
 </head>
 <body>
@@ -85,9 +108,10 @@ article img,.mindmap img{cursor:zoom-in}
 <p class="subtitle">Good writing, with or without an agent</p>
 <div class="meta">作者：Addy Osmani（Anthropic Claude Code 团队）<br>原文日期：2026-12-08　收录日期：2026-12-11<br>原文链接：<a href="https://x.com/addyosmani/status/2130198795678015606" target="_blank" rel="noopener">https://x.com/addyosmani/status/2130198795678015606</a><br>译文来源：Muse 翻译（无现成译文，Muse 直接翻译）<div class="tags"><span class="tag">写作</span><span class="tag">Agent</span></div></div>
 <div class="takeaway-box"><strong>一句话要点</strong>：好文章要有用、清楚、是你自己的；agent 能润色一切技巧，唯独给不出只有你能写的观点和经历。</div>
-<h2 class="sec">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-11-5.svg" alt="好文章，有没有 agent 都一样 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
-<h2 class="sec">总结</h2><article><p>Osmani 谈用 agent 写作的边界。好文章是只有作者能写出来的东西：你的视角、经历、热情；没有这些，agent 再润色也救不了。他试过让 agent 找角度、列大纲、当对抗性编辑和技术审稿人，也试过全生成，评价是「还行」——但如果你贡献的只有提示词，内容就和任何人问同一个问题得到的一样。写作的机械部分最容易外包（改语气、改深度、简化技术英语一分钟搞定），难的是模型拿不到的：个人经历、你测出来的数字、你搞砸过的事、你愿意公开捍卫的信念。好文章三要素：有用（为一个你能想象出来的人写；想清读者已有什么上下文、需要什么上下文，文章活在空隙里；全文收成一句可被反驳的主张；用复制粘贴测试删废话——能贴进别人同题文章的段落就是废话）、清楚（具体胜过笼统，可以错但不能不可验证；少用「研究表明」；用短词、拆长句；不用花哨比喻；警惕两个不完整句子拼出的假推理）、是你自己的（表明立场、别两头下注；像说话一样写、朗读检查）。做法上：第一句邀请第二句；每段为下段提供理由；想法完整就停；重写是重组不是磨平；想清楚要说什么后自己写往往更快；语音口述保留声音；Pangram 这类 AI 检测当指南不当目标。</p></article>
-<h2 class="sec">中文全文</h2><article><p>好文章，是只有你能写出来的东西：你的视角、你的经历、你对某件事的热情。没有这些，agent 再怎么润色也救不了。</p>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li><li class="lv2"><a href="#sec-4">有用（Useful）</a></li><li class="lv2"><a href="#sec-5">清楚（Clear）</a></li><li class="lv2"><a href="#sec-6">是你自己的（Yours）</a></li><li class="lv2"><a href="#sec-7">做出来（Making it）</a></li><li class="lv2"><a href="#sec-8">落到纸上（Getting it on the page）</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-11-5.svg" alt="好文章，有没有 agent 都一样 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Osmani 谈用 agent 写作的边界。好文章是只有作者能写出来的东西：你的视角、经历、热情；没有这些，agent 再润色也救不了。他试过让 agent 找角度、列大纲、当对抗性编辑和技术审稿人，也试过全生成，评价是「还行」——但如果你贡献的只有提示词，内容就和任何人问同一个问题得到的一样。写作的机械部分最容易外包（改语气、改深度、简化技术英语一分钟搞定），难的是模型拿不到的：个人经历、你测出来的数字、你搞砸过的事、你愿意公开捍卫的信念。好文章三要素：有用（为一个你能想象出来的人写；想清读者已有什么上下文、需要什么上下文，文章活在空隙里；全文收成一句可被反驳的主张；用复制粘贴测试删废话——能贴进别人同题文章的段落就是废话）、清楚（具体胜过笼统，可以错但不能不可验证；少用「研究表明」；用短词、拆长句；不用花哨比喻；警惕两个不完整句子拼出的假推理）、是你自己的（表明立场、别两头下注；像说话一样写、朗读检查）。做法上：第一句邀请第二句；每段为下段提供理由；想法完整就停；重写是重组不是磨平；想清楚要说什么后自己写往往更快；语音口述保留声音；Pangram 这类 AI 检测当指南不当目标。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>好文章，是只有你能写出来的东西：你的视角、你的经历、你对某件事的热情。没有这些，agent 再怎么润色也救不了。</p>
 <p>写作本质上是人的事。</p>
 <p>我们可以用工具和 AI agent 帮忙，但重要的部分永远是你的。我刚开始用 agent 辅助写作时，很依赖它们帮我找角度、列大纲。后来我把它们当「对抗性编辑」用，让它们指出草稿哪里能改好，也当技术审稿人用。再后来模型变强了，我试过让它们全生成。效果还行。但除非你真有独一无二的东西要说，否则 agent 帮不上忙：</p>
 <p>假设你有一个空闲的下午，你可以让 Claude 写一篇「什么造就好文章」的随笔，你会得到一篇干净、语法正确的回复。另一个人问同样的问题，得到的回复也差不多。如果你贡献的只有那句提示词，你的内容和任何人都没有区别。一篇有感染力的文章，是只有你能写出来的。</p>
@@ -96,7 +120,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>我可以让模型「把草稿改得不那么正式」「为更资深的专家重写一版」或者「用 ASD-STE100（简化技术英语）写」，一分钟就能拿到像样的版本。难的是模型做不到的那些事：记录你的个人经历、你测出来的数字、你搞砸过的事、你愿意在公开场合捍卫的信念。没有这些，你的句子写得再好，也没有意义。</p>
 <p>我仍然一直在用 AI 当协作者。它帮我想清楚我的视角是什么，帮我收集和综合研究，帮我把一个宽泛的话题收窄成一个能论证的主张，也帮我开个头，不用对着空白页发呆。但归根结底，你仍然需要一个人来塑造最后那块陶土。</p>
 <p>AI 没法告诉你：你写给谁、你怎么想、别人为什么该读你的文章。最终我认为，好文章要有用、清楚、是你自己的，而这三样里，只有最后一样是模型够不着的。</p>
-<h2>有用（Useful）</h2>
+<h2 id="sec-4">有用（Useful）</h2>
 <p>为一个你能想象出来的人写。一篇文章由你写给特定的读者：特定的一群人，处在他们人生的某个阶段，扮演着某种角色。</p>
 <p>可能是那个写了三年软件、现在开始怀疑自己还跟不跟得上 AI 的工程师。也可能是过去的你——那个觉得自己永远写不好、没人会认真听你说话的你。</p>
 <p>这不是假设：你此刻正在写，所以你正在做决定。怎么解释最清楚？用哪些词？从哪里开头？这个玩笑成立吗？当你写给所有人看时，这些决定都会变软。结果是，你帮到了钟形曲线一端需要讲清楚的人，却让另一端早就懂了、只缺一点更微妙东西的人感到挫败。</p>
@@ -110,7 +134,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p>这个主张应该是只有你能提出来的。我有一套检查段落的标准。问自己：「我能不能把这段复制粘贴到别人写同一主题的文章里？」如果答案是能，不管写得多好，它都是废话（fluff）。把它删到只剩独特、原创、值得读的部分：你的测量数据、你的轶事、你的反驳、你改变主意的过程。</p>
 <p>如果你的整篇草稿都是废话，那你有的是内容问题，不是写作问题。每一句话都得挣到自己的位置。</p>
 <p>大多数时候，废话不是因为内容太少，而是作者觉得文章得比核心洞见更长，或者在模仿某种套路（比如不像开头的开头、不像结尾的结尾）。删掉废话；写一篇短而好的，胜过长而无聊的。</p>
-<h2>清楚（Clear）</h2>
+<h2 id="sec-5">清楚（Clear）</h2>
 <p>要具体。你可以是错的，但你不能是不可验证的。</p>
 <p>宁取具体，不要笼统；宁取明确，不要含糊；宁取实在，不要抽象。——Strunk &amp; White，《风格的要素》（The Elements of Style）</p>
 <p>也不要靠「研究表明」「专家一致认为」。这么写，是让读者去信任一个他们根本看不见的来源。你要么具体、给出处，要么告诉读者这就是你个人的看法。同理，写到具体情境里的人时也要具体。比如「发布推迟了」是一件事；「我低估了迁移要花的时间，所以推迟了发布」是一个有理由、有担当的人。</p>
@@ -124,21 +148,21 @@ article img,.mindmap img{cursor:zoom-in}
 <p>小心两个不完整的句子挨在一起。比如：「基准测试已经饱和了。模型在生产环境里仍然失败。」</p>
 <p>快速扫过去，它读起来像在论证。但它到底在论证什么？什么导致什么？完全看不出来。试着在中间塞一个词：「因为」「尽管」「所以」。如果不编造关系就塞不进去，那说明关系根本不存在。在这个例子里，「尽管」成立。把它加进去，你就得到一个别人可以去验证的东西：基准测试已经不再能反映真正上线的表现了。</p>
 <p>你在其他 AI 生成的文本里也会看到同样的假推理，你大概已经熟悉了：「不是 X，而是 Y」的句式、三项列表、泛泛的断言。这些看起来像论证，其实没有论证。它们是读者最先能察觉到的迹象之一——这篇文章是 agent 写的，而人甚至没花时间编辑一下。</p>
-<h2>是你自己的（Yours）</h2>
+<h2 id="sec-6">是你自己的（Yours）</h2>
 <p>人们想读观点，尤其是见多识广的观点。表明立场。</p>
 <p>你到底怎么看这些话题？如果你两头下注，读者看得出来，然后就会躲开你。所以告诉他们你的位置。你可以指出自己的偏见、疑虑和没解决的问题。然后去找最好的反方观点，或者干脆认输。</p>
 <p>像说话一样写。把你写的大声读出来。如果你不会在午饭时对同事这么说，就别这么写。</p>
 <p>所以用缩略形式没问题，用「但」开头没问题，用第一人称也没问题：写作是两个人的交易。藏起其中一个人，等于扔掉一半的可能。</p>
 <p>永远不要在写作里说你当面交谈时不会舒服说出口的话。——威廉·津瑟，《写作法宝》</p>
 <p>也别表演。不要装出虚假的博学、虚假的谦逊、粗糙感或刻意感。</p>
-<h2>做出来（Making it）</h2>
+<h2 id="sec-7">做出来（Making it）</h2>
 <p>用第一句话邀请第二句。有效的开头往往是：一个惊人的事实、一个场景、一个数字、一个挑衅性的主张，或者一个引人思考的问题。定义话题或解释你的意图，都没用。</p>
 <p>从那里开始，每一段都必须为下一段提供理由。它应该是上一段问题的答案，或者为下一段做铺垫。想检查的话，遮住你的文字，看看能不能预测下一步。如果你的结构全靠标题撑着，那你写的是一份清单，不是一篇文章。</p>
 <p>想法完整了就停。坏结尾往往是因为作者回去总结一份「要避免、要小心、要意识到」的清单。或者因为作者在找一句聪明、可引用的收尾句。好的结尾通常是作者回到一个具体的点，指出还有什么依然重要，然后停下。它可能感觉突兀、不完整，但这比含糊、俗套的乐观要好。</p>
 <p>重写是重组，不是磨平。重写是把第三段挪到第一段，删掉你初稿里最得意的部分，找出埋在文字里的那句真话。磨平——把一句粗糙但真实的句子改成无聊的句子，把草稿里有趣的部分抛光掉——那不是重写。但也别只会删。只被删减过的文字是对的，但冷。删完之后，把生命、妙语、画面感加回去——那些你可能删掉的东西。</p>
 <p>重写是写好的本质：胜负就在这里决定。——威廉·津瑟，《写作法宝》</p>
 <p>发布前把你的文字大声读出来。我的耳朵能抓住眼睛漏掉的东西：一段拖沓的文字、一句喘不过气的从句、连续三句同样的句式。如果你读的时候卡住了，那句话就是错的。</p>
-<h2>落到纸上（Getting it on the page）</h2>
+<h2 id="sec-8">落到纸上（Getting it on the page）</h2>
 <p>把你想的变成成品草稿不止一种方法，让 agent 来写只是其中之一。一旦你知道自己想说什么，往往自己写更好。你花的时间会比让模型写草稿、再把 AI 痕迹一点点抠出来要少。</p>
 <p>我也很喜欢语音口述。大声说出一篇文章，是保留你自己的声音和风格的好方法。我在好几篇文章里都用了这个办法。之后我再清理，有时让 agent 帮忙清理。</p>
 <p>如果你确实让 agent 写了完整的草稿，或者从头到尾全写了，我觉得你大概会想花点时间用用 Pangram（AI 文本检测工具）。</p>
@@ -221,6 +245,43 @@ article img,.mindmap img{cursor:zoom-in}
   function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
   pic.addEventListener('pointerup',endPointer);
   pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
 })();
 </script>
 </body>

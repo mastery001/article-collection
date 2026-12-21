@@ -4,10 +4,11 @@
 
 **[Agent Harness 工具包](harness-toolkit.md)**：构建 agent harness 的最佳实践手册（8 模块 40 条实践 + 16 条提示词精选，含做法/为什么/不适用/来源），网站版见 [harness.html](https://mastery001.github.io/article-collection/harness.html)。
 
-共 18 篇，按收录日期倒序：
+共 19 篇，按收录日期倒序：
 
 | 收录日期 | 文章 | 作者 | 一句话要点 |
 | --- | --- | --- | --- |
+| 2026-12-21 | [火的不对称，与网络安全的新物理](articles/2026-12-21-19.md) | Satya Nadella（微软 CEO） | AI 改了攻防的速度和成本，防御要抢先手、降成本、把系统建成可验证能自愈 |
 | 2026-12-20 | [防御方现在就该启动的七个安全项目](articles/2026-12-20-18.md) | Michael Moore（Anthropic） | 攻击快到按分钟算，防御靠提前把日志、资产地图、补丁通道和事故决策做成系统 |
 | 2026-12-19 | [通往 AI 原生 SDLC 的路：从哪儿开始，怎么开始](articles/2026-12-19-17.md) | Louis Claxton 等（Anthropic） | 别一次全改：量出等得最久的阶段，用一个团队修好它，再修下一个瓶颈 |
 | 2026-12-19 | [如何评估新模型：六家团队的四条最佳实践](articles/2026-12-19-16.md) | Sara Mote（Anthropic） | 用自己的真实工作建评测，每档 effort 都重测，成本和一致性一起打分 |

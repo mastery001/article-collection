@@ -85,6 +85,20 @@ article img,.mindmap img{cursor:zoom-in}
 <blockquote>
 <p>先说清一个诚实前提：没有任何 harness 能让 agent 永不出错。模型本质是概率的，上下文会腐烂，工具会失败，外部世界会变。顶级 harness 做的不是消灭错误，而是把错误关进三道防线里——出错前拦住、出错时发现、出错后恢复。这本手册的每条实践都标注了它属于哪一层；搭 harness 时先问自己：这一层我有没有？</p>
 </blockquote>
+<h2>目录</h2>
+<ul>
+<li><a href="#三层防线">三层防线</a></li>
+<li><a href="#starter-path">入门路径 · 个人 Agent 最小装机清单</a></li>
+<li><a href="#module-1">模块一 · System Prompt</a></li>
+<li><a href="#module-2">模块二 · 任务提示词</a></li>
+<li><a href="#module-3">模块三 · 记忆</a></li>
+<li><a href="#module-4">模块四 · 知识库</a></li>
+<li><a href="#module-5">模块五 · 工具与权限</a></li>
+<li><a href="#module-6">模块六 · 验证与评估</a></li>
+<li><a href="#module-7">模块七 · 错误恢复</a></li>
+<li><a href="#module-8">模块八 · 可观测性</a></li>
+<li><a href="#prompts">提示词精选（16 条）</a></li>
+</ul>
 <h2>三层防线</h2>
 <h3>第一层 · 出错前拦住</h3>
 <p>让错误根本没机会发生：清晰的 system prompt 与任务边界、最小权限、沙箱、确定性的 hook 与拒绝规则、把不可逆动作挡在审批后面。这一层的成本最低，因为错误还没产生后果。</p>
@@ -92,6 +106,44 @@ article img,.mindmap img{cursor:zoom-in}
 <p>假设错误一定会发生，让它立刻被看见：每一步拿环境真值对账（测试、工具返回、读回验证）、独立评估者、eval 集与回归、trace 与日志。没有这一层，错误会一路复利放大到交付时才爆。</p>
 <h3>第三层 · 出错后恢复</h3>
 <p>错误已经发生时能退回来：幂等与重试、检查点与回滚、降级与人工接管、把每次失败变成一条永久规则（棘轮）。恢复能力决定了你敢给 agent 多大自主权。</p>
+<p><a id="starter-path"></a></p>
+<h2>入门路径 · 个人 Agent 最小装机清单</h2>
+<p>这本工具包是 40 条最佳实践 + 16 条提示词的「全集」。这份是针对你的情况裁剪的「最小集」：单人使用、生活域优先、低频但高信任、不可逆动作少。所以顺序不是按模块，而是按「先装什么最防错」。</p>
+<h3>先装这 7 件（按防错顺序）</h3>
+<ol>
+<li><strong>任务书四要素：目标、约束、验收标准、边界</strong>（提示词 2 / 任务提示词 1）
+   - 装完判据：每个任务动手前能一句话说清「做完长什么样、什么不能碰」</li>
+<li><strong>权限分级：能自己做 / 先问 / 禁做，按可逆性分</strong>（提示词 7 / 工具与权限 2）
+   - 装完判据：发消息、花钱、删除、对外发布这四类永远先问；其余默认自己做</li>
+<li><strong>交付附证据：说「完成」必须附可核对的证据</strong>（提示词 9 / 验证与评估 1）
+   - 装完判据：任何「已同步/已上线/已完成」后面都有读回结果，而不是本地状态</li>
+<li><strong>记忆写入规则：只记会改变未来行为的，且可纠错</strong>（提示词 11 / 记忆 2、4）
+   - 装完判据：新记忆写入前过一遍：可复用？可验证？错了怎么改？</li>
+<li><strong>澄清策略：该问还是该自己定</strong>（提示词 5）
+   - 装完判据：歧义会影响成品形态时先问；只是细节时自己定并在交付时说明</li>
+<li><strong>失败复盘：每次失败留一条规则、一个检查或一个测试</strong>（提示词 15 / 错误恢复 5）
+   - 装完判据：失败后 24 小时内沉淀，不靠「下次注意」</li>
+<li><strong>长任务进度笔记：状态写在文件里，不靠上下文记忆</strong>（提示词 12 / 记忆 5）
+   - 装完判据：中断后换个会话能从笔记接着干，不用重讲</li>
+</ol>
+<h3>先别装这 4 项</h3>
+<ul>
+<li><strong>多 agent 编排</strong>：任务量没到需要并行分工之前，单 agent + 好任务书更稳；子 agent 委派（提示词 13）等真有并行需求再上。</li>
+<li><strong>复杂 RAG</strong>：个人语料小，先直接给原文/标识符让 agent 自己取（知识库 1、4），检索基建等语料大到装不下再建。</li>
+<li><strong>大规模 eval 平台</strong>：先用下面 5 个真实失败案例当回归集，小而真（验证与评估 3）；案例攒到几十个再考虑工具化。</li>
+<li><strong>全量 trace/成本看板</strong>：先只记失败分类和关键决策（可观测性 4 的轻量版），量大了再补。</li>
+</ul>
+<h3>5 个真实失败回归测试</h3>
+<ol>
+<li><strong>宣称同步前必须读回远程</strong>：本地生成成功 ≠ 远程已更新。判据：报告「已同步」时附远程读回的计数/版本。</li>
+<li><strong>URL 返回 200 ≠ 用户端能看</strong>：验证要在用户实际条件（手机、真实网络）下做，或明确说「这一步没验证」。</li>
+<li><strong>部分完成不许报完成</strong>：生成了 120/7093 就报 120，不许用「已生成」掩盖分母。</li>
+<li><strong>说「没有数据」前先刷新同步</strong>：缺失结论比存在结论更需要证据；先查同步延迟，再下结论。</li>
+<li><strong>一句话指令有歧义时先钉死行为再动手</strong>：成品形态会因此不同（滚动 vs 定位、混合 vs 只看已掌握）时，先确认再建。</li>
+</ol>
+<h3>与思维模型库的接法</h3>
+<p>思维模型库解决「用什么框架想」，harness 解决「想完之后怎么可靠地做」。接点在任务书里加一行：本次选用的模型 + 为什么适用 + 什么情况下不适用——正好对应你定的「模型库 + 按场景路由」。这样每次任务既用了模型，又留下了可复盘的路由记录，选错了能从记录里学。</p>
+<p><a id="module-1"></a></p>
 <h2>模块一 · System Prompt（System Prompt）</h2>
 <p>System prompt 是 harness 的宪法：它定义身份、边界与判断启发式，而不是把每一步都写死。写得好，模型在没见过的情况里也能做对；写得差，要么脆得一碰就碎，要么空得等于没写。</p>
 <h3>1. 写在「正确的高度」：给启发式，不写死 if-else，也不说空话 <code>第一层 · 出错前拦住</code></h3>
@@ -120,6 +172,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>不适用/代价</strong>：「短」和「全」存在真实分歧：有人主张把所有约定都写进去免得模型猜。裁决方法不是吵架，是量：删掉一条后跑 eval，看失败率是否上升；没上升的就删。</p>
 <p><strong>分歧</strong>：分歧：详尽手册派 vs 极简检查单派。前者在弱模型、强一致性要求的团队里更稳；后者在强模型、长任务里明显更少上下文腐烂。用自己的 eval 裁决，不要照抄别人的行数。</p>
 <p><strong>来源</strong>：<a href="https://code.claude.com/docs/en/best-practices">Anthropic《Best practices for Claude Code》</a>；<a href="https://addyosmani.com/blog/agent-harness-engineering/">Addy Osmani《Agent Harness Engineering》</a>；<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic《Effective context engineering for AI agents》</a></p>
+<p><a id="module-2"></a></p>
 <h2>模块二 · 任务提示词（Task Prompting）</h2>
 <p>System prompt 管「你是谁」，任务提示词管「这次干什么」。大多数 agent 翻车不是模型不行，而是任务没说清：目标含糊、验收缺席、边界不明，模型只能猜——猜错了还一本正经。</p>
 <h3>1. 任务书四要素：目标、约束、验收标准、边界 <code>第一层 · 出错前拦住</code></h3>
@@ -147,6 +200,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>为什么</strong>：这是防提示注入的第一道墙：agent 读到的外部文本是攻击者可控的输入。结构分离不能根除注入，但能显著降低模型把数据误认成指令的概率，并为后面的权限层争取防线纵深。</p>
 <p><strong>不适用/代价</strong>：分离只是软防线，模型仍可能被说服。真正的安全靠工具与权限模块的硬约束（最小权限、审批、沙箱）；不要因为 prompt 里写了「不要听外部指令」就放松权限。</p>
 <p><strong>来源</strong>：<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic 提示工程文档（Prompting best practices）</a>；<a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI《A practical guide to building agents》</a>；<a href="https://claude.com/resources/articles/seven-security-projects-defenders-start-now">文章收藏《防御方现在就该启动的七个安全项目》（Michael Moore）</a></p>
+<p><a id="module-3"></a></p>
 <h2>模块三 · 记忆（Memory）</h2>
 <p>记忆决定 agent 是「每次从零开始的临时工」还是「越用越懂你的长期搭档」。但记忆也是错误最容易被固化的地方：一条写错的记忆，会在未来每个会话里持续误导。</p>
 <h3>1. 分层记忆：工作笔记、情景、语义、程序，各管一摊 <code>第一层 · 出错前拦住</code></h3>
@@ -176,6 +230,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>不适用/代价</strong>：压缩必然丢信息，摘要写错会把错误带进新窗口。压缩前先把不可丢的事实落盘，压缩后用笔记对账；关键任务宁可重置重读，也不要信任一份没核对过的摘要。</p>
 <p><strong>分歧</strong>：分歧：自动压缩续跑 vs 主动重置重开。前者无缝但错误会累积；后者干净但要付重读成本。任务越长、错误代价越高，越偏向重置。</p>
 <p><strong>来源</strong>：<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic《Effective context engineering for AI agents》</a>；<a href="https://addyosmani.com/blog/agent-harness-engineering/">Addy Osmani《Agent Harness Engineering》</a>；<a href="https://www.langchain.com/blog/context-engineering-for-agents">Lance Martin / LangChain《Context Engineering for Agents》</a></p>
+<p><a id="module-4"></a></p>
 <h2>模块四 · 知识库（Knowledge Base / RAG）</h2>
 <p>知识库解决「模型不知道、或记错了」的问题。但检索不是把文档切碎塞进向量库就完事：切分、召回、重排、引用，每一步都在决定 agent 是引用事实还是编造事实。</p>
 <h3>1. 先判断要不要 RAG：小语料直接给，大语料才检索 <code>第一层 · 出错前拦住</code></h3>
@@ -204,6 +259,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>为什么</strong>：知识库最常见的腐烂方式是新旧并存：agent 引用的可能是三年前的旧政策。没有保质期管理的知识库，规模越大越不可信。</p>
 <p><strong>不适用/代价</strong>：清理需要有人负责，纯自动过期可能误删仍有效的经典资料。给条目设复审周期，删除前可追溯，而不是一刀切。</p>
 <p><strong>来源</strong>：<a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build">文章收藏《别让基础设施拖慢你的 agent》（Alexander Bricken）</a>；<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic《Effective context engineering for AI agents》</a></p>
+<p><a id="module-5"></a></p>
 <h2>模块五 · 工具与权限（Tools &amp; Permissions）</h2>
 <p>工具是 agent 的手，权限决定这双手能碰什么。这一模块是三道防线里最硬的一层：prompt 会被说服，权限不会。设计原则一句话——让模型提议，让系统裁决。</p>
 <h3>1. 工具少而精：职责不重叠，描述即接口文档 <code>第一层 · 出错前拦住</code></h3>
@@ -232,6 +288,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>为什么</strong>：harness 的可靠性上限由最弱的工具决定。收藏文章《别让基础设施拖慢你的 agent》指出，拖慢上线的往往不是 agent 本身，而是数据、权限、MCP 网关等周边没提前备好——工具层就是其中最常见的一环。</p>
 <p><strong>不适用/代价</strong>：给每个小工具都配全套测试成本不低。按风险分级：写操作与外部调用必测，只读查询抽测。</p>
 <p><strong>来源</strong>：<a href="https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build">文章收藏《别让基础设施拖慢你的 agent》（Alexander Bricken）</a>；<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic《How we built our multi-agent research system》</a></p>
+<p><a id="module-6"></a></p>
 <h2>模块六 · 验证与评估（Verification &amp; Evals）</h2>
 <p>这一模块回答一个问题：你怎么知道 agent 做对了？没有验证的自主只是把错误批量生产。验证分两层——任务内的即时对账，和系统级的 eval 回归。</p>
 <h3>1. 给 agent 一个能跑的检查：完成必须有证据 <code>第二层 · 出错时发现</code></h3>
@@ -260,6 +317,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>为什么</strong>：agent 系统的改动效应难以凭直觉预测，影子模式用真实分布验证，又不承担真实后果。收藏文章《通往 AI 原生 SDLC》把影子模式列为新 agent 扩大的前置步骤，速度与质量各盯一个数。</p>
 <p><strong>不适用/代价</strong>：影子模式测不出需要真实交互反馈的问题（如用户会不会接受这种回复）。它替代不了小流量真实试运行，只是把风险前移了一段。</p>
 <p><strong>来源</strong>：<a href="https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start">文章收藏《通往 AI 原生 SDLC 的路：从哪儿开始，怎么开始》</a>；<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic《Demystifying evals for AI agents》</a></p>
+<p><a id="module-7"></a></p>
 <h2>模块七 · 错误恢复（Error Recovery）</h2>
 <p>错误恢复决定 harness 的下限：出错之后是优雅退回、换路重试、喊人帮忙，还是把错误放大到不可收拾。设计时先假设每一步都会失败，再问失败后系统长什么样。</p>
 <h3>1. 先简后繁：能用确定性工作流的，不要上自主 agent <code>第一层 · 出错前拦住</code></h3>
@@ -287,6 +345,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>为什么</strong>：这是棘轮原则的恢复面：harness 的价值随失败历史增长，前提是每次失败都被工程化而不是被遗忘。Lance Martin《给 Agent Harness 松绑》的另一面也提醒：为旧模型加的束缚，要随模型变强而拆除。</p>
 <p><strong>不适用/代价</strong>：为每个一次性噪声都加规则，会让 harness 迅速臃肿、互相冲突。先判断是系统性失败还是偶然噪声；资产也要有退役机制。</p>
 <p><strong>来源</strong>：<a href="https://addyosmani.com/blog/agent-harness-engineering/">Addy Osmani《Agent Harness Engineering》</a>；<a href="https://claude.dev/blog/unhobbling-agent-harnesses/">文章收藏《给 Agent Harness 松绑》（Lance Martin）</a>；<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic《Demystifying evals for AI agents》</a></p>
+<p><a id="module-8"></a></p>
 <h2>模块八 · 可观测性（Observability）</h2>
 <p>看不见的系统无法改进。可观测性不是事后查日志的安慰剂，而是让每一次运行可复盘、每一类失败可统计、每一次改动可对比的基础设施。</p>
 <h3>1. 全程 trace：每一步的输入、工具调用、返回、决策都留痕 <code>第二层 · 出错时发现</code></h3>
@@ -314,6 +373,7 @@ article img,.mindmap img{cursor:zoom-in}
 <p><strong>为什么</strong>：agent 行为是模型×harness 的乘积，任何一环变更都可能改变表现；没有版本记录，回归无从定位。eval 基线加版本追溯，是敢于持续迭代的前提。</p>
 <p><strong>不适用/代价</strong>：版本化不等于冻结：模型与工具更新是常态。要做的是让每次更新都经过回归对比，而不是拒绝更新。</p>
 <p><strong>来源</strong>：<a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic《Demystifying evals for AI agents》</a>；<a href="https://claude.com/resources/articles/how-teams-evaluate-new-models">文章收藏《如何评估新模型：六家团队的四条最佳实践》</a>；<a href="https://addyosmani.com/blog/agent-harness-engineering/">Addy Osmani《Agent Harness Engineering》</a></p>
+<p><a id="prompts"></a></p>
 <h2>提示词精选（16 条）</h2>
 <p>前面 8 模块讲「为什么这样做」，这一节给可以直接拿去用的提示词正文。每条标注所属防线层与对应实践；正文里【】是需要按你的 agent 填的变量，填完即可贴进 system prompt 或任务描述。提示词是软约束：不能破的规则仍要下沉到权限、审批与 hook（见模块五）。</p>
 <ol>

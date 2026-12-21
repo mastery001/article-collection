@@ -4,6 +4,20 @@
 
 > 先说清一个诚实前提：没有任何 harness 能让 agent 永不出错。模型本质是概率的，上下文会腐烂，工具会失败，外部世界会变。顶级 harness 做的不是消灭错误，而是把错误关进三道防线里——出错前拦住、出错时发现、出错后恢复。这本手册的每条实践都标注了它属于哪一层；搭 harness 时先问自己：这一层我有没有？
 
+## 目录
+
+- [三层防线](#三层防线)
+- [入门路径 · 个人 Agent 最小装机清单](#starter-path)
+- [模块一 · System Prompt](#module-1)
+- [模块二 · 任务提示词](#module-2)
+- [模块三 · 记忆](#module-3)
+- [模块四 · 知识库](#module-4)
+- [模块五 · 工具与权限](#module-5)
+- [模块六 · 验证与评估](#module-6)
+- [模块七 · 错误恢复](#module-7)
+- [模块八 · 可观测性](#module-8)
+- [提示词精选（16 条）](#prompts)
+
 ## 三层防线
 
 ### 第一层 · 出错前拦住
@@ -17,6 +31,50 @@
 ### 第三层 · 出错后恢复
 
 错误已经发生时能退回来：幂等与重试、检查点与回滚、降级与人工接管、把每次失败变成一条永久规则（棘轮）。恢复能力决定了你敢给 agent 多大自主权。
+
+<a id="starter-path"></a>
+
+## 入门路径 · 个人 Agent 最小装机清单
+
+这本工具包是 40 条最佳实践 + 16 条提示词的「全集」。这份是针对你的情况裁剪的「最小集」：单人使用、生活域优先、低频但高信任、不可逆动作少。所以顺序不是按模块，而是按「先装什么最防错」。
+
+### 先装这 7 件（按防错顺序）
+
+1. **任务书四要素：目标、约束、验收标准、边界**（提示词 2 / 任务提示词 1）
+   - 装完判据：每个任务动手前能一句话说清「做完长什么样、什么不能碰」
+2. **权限分级：能自己做 / 先问 / 禁做，按可逆性分**（提示词 7 / 工具与权限 2）
+   - 装完判据：发消息、花钱、删除、对外发布这四类永远先问；其余默认自己做
+3. **交付附证据：说「完成」必须附可核对的证据**（提示词 9 / 验证与评估 1）
+   - 装完判据：任何「已同步/已上线/已完成」后面都有读回结果，而不是本地状态
+4. **记忆写入规则：只记会改变未来行为的，且可纠错**（提示词 11 / 记忆 2、4）
+   - 装完判据：新记忆写入前过一遍：可复用？可验证？错了怎么改？
+5. **澄清策略：该问还是该自己定**（提示词 5）
+   - 装完判据：歧义会影响成品形态时先问；只是细节时自己定并在交付时说明
+6. **失败复盘：每次失败留一条规则、一个检查或一个测试**（提示词 15 / 错误恢复 5）
+   - 装完判据：失败后 24 小时内沉淀，不靠「下次注意」
+7. **长任务进度笔记：状态写在文件里，不靠上下文记忆**（提示词 12 / 记忆 5）
+   - 装完判据：中断后换个会话能从笔记接着干，不用重讲
+
+### 先别装这 4 项
+
+- **多 agent 编排**：任务量没到需要并行分工之前，单 agent + 好任务书更稳；子 agent 委派（提示词 13）等真有并行需求再上。
+- **复杂 RAG**：个人语料小，先直接给原文/标识符让 agent 自己取（知识库 1、4），检索基建等语料大到装不下再建。
+- **大规模 eval 平台**：先用下面 5 个真实失败案例当回归集，小而真（验证与评估 3）；案例攒到几十个再考虑工具化。
+- **全量 trace/成本看板**：先只记失败分类和关键决策（可观测性 4 的轻量版），量大了再补。
+
+### 5 个真实失败回归测试
+
+1. **宣称同步前必须读回远程**：本地生成成功 ≠ 远程已更新。判据：报告「已同步」时附远程读回的计数/版本。
+2. **URL 返回 200 ≠ 用户端能看**：验证要在用户实际条件（手机、真实网络）下做，或明确说「这一步没验证」。
+3. **部分完成不许报完成**：生成了 120/7093 就报 120，不许用「已生成」掩盖分母。
+4. **说「没有数据」前先刷新同步**：缺失结论比存在结论更需要证据；先查同步延迟，再下结论。
+5. **一句话指令有歧义时先钉死行为再动手**：成品形态会因此不同（滚动 vs 定位、混合 vs 只看已掌握）时，先确认再建。
+
+### 与思维模型库的接法
+
+思维模型库解决「用什么框架想」，harness 解决「想完之后怎么可靠地做」。接点在任务书里加一行：本次选用的模型 + 为什么适用 + 什么情况下不适用——正好对应你定的「模型库 + 按场景路由」。这样每次任务既用了模型，又留下了可复盘的路由记录，选错了能从记录里学。
+
+<a id="module-1"></a>
 
 ## 模块一 · System Prompt（System Prompt）
 
@@ -74,6 +132,8 @@ System prompt 是 harness 的宪法：它定义身份、边界与判断启发式
 
 **来源**：[Anthropic《Best practices for Claude Code》](https://code.claude.com/docs/en/best-practices)；[Addy Osmani《Agent Harness Engineering》](https://addyosmani.com/blog/agent-harness-engineering/)；[Anthropic《Effective context engineering for AI agents》](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
+<a id="module-2"></a>
+
 ## 模块二 · 任务提示词（Task Prompting）
 
 System prompt 管「你是谁」，任务提示词管「这次干什么」。大多数 agent 翻车不是模型不行，而是任务没说清：目标含糊、验收缺席、边界不明，模型只能猜——猜错了还一本正经。
@@ -127,6 +187,8 @@ System prompt 管「你是谁」，任务提示词管「这次干什么」。大
 **不适用/代价**：分离只是软防线，模型仍可能被说服。真正的安全靠工具与权限模块的硬约束（最小权限、审批、沙箱）；不要因为 prompt 里写了「不要听外部指令」就放松权限。
 
 **来源**：[Anthropic 提示工程文档（Prompting best practices）](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)；[OpenAI《A practical guide to building agents》](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf)；[文章收藏《防御方现在就该启动的七个安全项目》（Michael Moore）](https://claude.com/resources/articles/seven-security-projects-defenders-start-now)
+
+<a id="module-3"></a>
 
 ## 模块三 · 记忆（Memory）
 
@@ -186,6 +248,8 @@ System prompt 管「你是谁」，任务提示词管「这次干什么」。大
 
 **来源**：[Anthropic《Effective context engineering for AI agents》](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)；[Addy Osmani《Agent Harness Engineering》](https://addyosmani.com/blog/agent-harness-engineering/)；[Lance Martin / LangChain《Context Engineering for Agents》](https://www.langchain.com/blog/context-engineering-for-agents)
 
+<a id="module-4"></a>
+
 ## 模块四 · 知识库（Knowledge Base / RAG）
 
 知识库解决「模型不知道、或记错了」的问题。但检索不是把文档切碎塞进向量库就完事：切分、召回、重排、引用，每一步都在决定 agent 是引用事实还是编造事实。
@@ -241,6 +305,8 @@ System prompt 管「你是谁」，任务提示词管「这次干什么」。大
 **不适用/代价**：清理需要有人负责，纯自动过期可能误删仍有效的经典资料。给条目设复审周期，删除前可追溯，而不是一刀切。
 
 **来源**：[文章收藏《别让基础设施拖慢你的 agent》（Alexander Bricken）](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)；[Anthropic《Effective context engineering for AI agents》](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
+
+<a id="module-5"></a>
 
 ## 模块五 · 工具与权限（Tools & Permissions）
 
@@ -298,6 +364,8 @@ System prompt 管「你是谁」，任务提示词管「这次干什么」。大
 
 **来源**：[文章收藏《别让基础设施拖慢你的 agent》（Alexander Bricken）](https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build)；[Anthropic《How we built our multi-agent research system》](https://www.anthropic.com/engineering/multi-agent-research-system)
 
+<a id="module-6"></a>
+
 ## 模块六 · 验证与评估（Verification & Evals）
 
 这一模块回答一个问题：你怎么知道 agent 做对了？没有验证的自主只是把错误批量生产。验证分两层——任务内的即时对账，和系统级的 eval 回归。
@@ -354,6 +422,8 @@ System prompt 管「你是谁」，任务提示词管「这次干什么」。大
 
 **来源**：[文章收藏《通往 AI 原生 SDLC 的路：从哪儿开始，怎么开始》](https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start)；[Anthropic《Demystifying evals for AI agents》](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 
+<a id="module-7"></a>
+
 ## 模块七 · 错误恢复（Error Recovery）
 
 错误恢复决定 harness 的下限：出错之后是优雅退回、换路重试、喊人帮忙，还是把错误放大到不可收拾。设计时先假设每一步都会失败，再问失败后系统长什么样。
@@ -408,6 +478,8 @@ System prompt 管「你是谁」，任务提示词管「这次干什么」。大
 
 **来源**：[Addy Osmani《Agent Harness Engineering》](https://addyosmani.com/blog/agent-harness-engineering/)；[文章收藏《给 Agent Harness 松绑》（Lance Martin）](https://claude.dev/blog/unhobbling-agent-harnesses/)；[Anthropic《Demystifying evals for AI agents》](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 
+<a id="module-8"></a>
+
 ## 模块八 · 可观测性（Observability）
 
 看不见的系统无法改进。可观测性不是事后查日志的安慰剂，而是让每一次运行可复盘、每一类失败可统计、每一次改动可对比的基础设施。
@@ -461,6 +533,8 @@ System prompt 管「你是谁」，任务提示词管「这次干什么」。大
 **不适用/代价**：版本化不等于冻结：模型与工具更新是常态。要做的是让每次更新都经过回归对比，而不是拒绝更新。
 
 **来源**：[Anthropic《Demystifying evals for AI agents》](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)；[文章收藏《如何评估新模型：六家团队的四条最佳实践》](https://claude.com/resources/articles/how-teams-evaluate-new-models)；[Addy Osmani《Agent Harness Engineering》](https://addyosmani.com/blog/agent-harness-engineering/)
+
+<a id="prompts"></a>
 
 ## 提示词精选（16 条）
 

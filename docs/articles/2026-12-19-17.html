@@ -49,6 +49,8 @@ figure.mindmap{margin:0}
 .pager .dir{color:var(--muted);font-size:13px;display:block}
 .pager .spacer{flex:1}
 .back{font-size:15px}
+.back-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.back-fab:hover{border-color:var(--accent);text-decoration:none}
 footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
 .toolbar input[type=search]{flex:1 1 200px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
@@ -361,6 +363,7 @@ article h2,article h3,h2.sec{scroll-margin-top:24px}
 <h3 id="sec-26">一次变更跨好几个服务和团队，怎么办？</h3>
 <p>规格指定一位负责人。每个团队写一份子规格，链接到主规格，并说清自己负责什么。构建开始之前，把子规格对一对，看看有没有遗漏和重叠。《手册》里建议：只有意图跨了很多仓库时，才用专门的 intent 仓库。</p></article>
 <nav class="pager"><a href="2026-12-20-18.html"><span class="dir">← 上一篇</span>防御方现在就该启动的七个安全项目</a><a href="2026-12-19-16.html"><span class="dir">下一篇 →</span>如何评估新模型：六家团队的四条最佳实践</a></nav>
+<a class="back-fab" href="../index.html">← 返回列表</a>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
 <script>

@@ -49,6 +49,8 @@ figure.mindmap{margin:0}
 .pager .dir{color:var(--muted);font-size:13px;display:block}
 .pager .spacer{flex:1}
 .back{font-size:15px}
+.back-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.back-fab:hover{border-color:var(--accent);text-decoration:none}
 footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
 .toolbar input[type=search]{flex:1 1 200px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
@@ -390,6 +392,7 @@ article h2,article h3,h2.sec{scroll-margin-top:24px}
 <p>你的计划大概是在建设还很贵的时候做的。在让 agent 干得更快之前，先问一句：今天你还会做同一份计划吗？如果不会，从那里开始。</p>
 <p>我知道我是从一个在 AI 实验室工作的人的角度写这些的，而大多数人还得考虑 token 预算。我不是建议你把这些都烧掉。在现有计划里挑一个最有野心的任务——那个能让你最多地了解你的 agent 能做什么的任务——从那里开始。</p></article>
 <nav class="pager"><a href="2026-12-06-2.html"><span class="dir">← 上一篇</span>如何构建常驻 Agent</a><span class="spacer"></span></nav>
+<a class="back-fab" href="../index.html">← 返回列表</a>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
 <script>

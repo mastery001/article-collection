@@ -49,6 +49,8 @@ figure.mindmap{margin:0}
 .pager .dir{color:var(--muted);font-size:13px;display:block}
 .pager .spacer{flex:1}
 .back{font-size:15px}
+.back-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.back-fab:hover{border-color:var(--accent);text-decoration:none}
 footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
 .toolbar input[type=search]{flex:1 1 200px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
@@ -698,7 +700,7 @@ article h2,article h3,h2.sec{scroll-margin-top:24px}
 <p><strong>适用场景</strong>：上下文接近上限、跨会话续作、多 agent 接力。</p>
 <p><strong>注意事项</strong>：摘要是有损的：关键数字、原文引用、验收标准要原文保留，不要转述。交接后新 agent 应先读回关键状态核对，而不是全信摘要。</p>
 <p><strong>对应实践</strong>：模块 3「长任务用结构化笔记对抗上下文腐烂，必要时整窗重置」</p>
-<p><strong>来源</strong>：<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic《Effective context engineering for AI agents》</a>；<a href="https://www.langchain.com/blog/context-engineering-for-agents">Lance Martin / LangChain《Context Engineering for Agents》</a></p></article>
+<p><strong>来源</strong>：<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic《Effective context engineering for AI agents》</a>；<a href="https://www.langchain.com/blog/context-engineering-for-agents">Lance Martin / LangChain《Context Engineering for Agents》</a></p></article><a class="back-fab" href="index.html">← 返回列表</a>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
 <script>

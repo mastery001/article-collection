@@ -49,6 +49,8 @@ figure.mindmap{margin:0}
 .pager .dir{color:var(--muted);font-size:13px;display:block}
 .pager .spacer{flex:1}
 .back{font-size:15px}
+.back-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.back-fab:hover{border-color:var(--accent);text-decoration:none}
 footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
 .toolbar input[type=search]{flex:1 1 200px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
@@ -238,6 +240,7 @@ $ claude
 <p>在无人值守运行中，给 Claude 一个工具来报告其任务或环境的问题，例如缺失的文件、不起作用的凭据，或无错误地失败的工具。这些报告可以揭示你否则可能错过的 harness 问题。/claude-api harness-audit 建议把这个工具加入无人值守 harness。如果项目保留这些报告，审计会把它们用作证据。</p>
 <p>随着时间推移，这一指导和 harness 结构的「金发姑娘」区间会随 Claude 变得更有能力而变化。这些命令会更新，以捕捉我们最新、最好的指导，所以你可以继续使用这些命令，把你的提示词和 harness 校准到 Claude 的能力。</p></article>
 <nav class="pager"><a href="2026-12-12-8.html"><span class="dir">← 上一篇</span>我们的 PR 每 45 天翻一倍，代码评审是怎么跟上的</a><a href="2026-12-11-6.html"><span class="dir">下一篇 →</span>多智能体治理的政治经济学</a></nav>
+<a class="back-fab" href="../index.html">← 返回列表</a>
 <footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
 </div>
 <script>

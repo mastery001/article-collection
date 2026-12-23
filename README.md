@@ -4,10 +4,12 @@
 
 **[Agent Harness 工具包](harness-toolkit.md)**：构建 agent harness 的最佳实践手册（入门路径·个人 Agent 最小装机清单 + 8 模块 40 条实践 + 16 条提示词精选，含做法/为什么/不适用/来源），网站版见 [harness.html](https://mastery001.github.io/article-collection/harness.html)。
 
-共 20 篇，按收录日期倒序：
+共 22 篇，按收录日期倒序：
 
 | 收录日期 | 文章 | 作者 | 一句话要点 |
 | --- | --- | --- | --- |
+| 2026-12-23 | [OSS Scanner：早期结果与更新](articles/2026-12-23-22.md) | Milad Nasr 等（Anthropic） | 找漏洞已能规模化，修漏洞还卡在人身上：报告要准、补丁能合并、维护者要信 |
+| 2026-12-23 | [AI 如何改变 AI 研究](articles/2026-12-23-21.md) | Jun Shern Chan、Francesco Mosconi（Anthropic） | 人从干活变成 agent 的管理者，目标越明确自动化越快，定目标和拍板还在人手里 |
 | 2026-12-22 | [把 Opus 5.6 用到极致](articles/2026-12-22-20.md) | Addy Osmani（Anthropic） | 给目标和打分办法、把图纸截图直接给它，并提前说清要检查到什么程度 |
 | 2026-12-21 | [火的不对称，与网络安全的新物理](articles/2026-12-21-19.md) | Satya Nadella（微软 CEO） | AI 改了攻防的速度和成本，防御要抢先手、降成本、把系统建成可验证能自愈 |
 | 2026-12-20 | [防御方现在就该启动的七个安全项目](articles/2026-12-20-18.md) | Michael Moore（Anthropic） | 攻击快到按分钟算，防御靠提前把日志、资产地图、补丁通道和事故决策做成系统 |

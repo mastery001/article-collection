@@ -4,10 +4,12 @@
 
 **[Agent Harness 工具包](harness-toolkit.md)**：构建 agent harness 的最佳实践手册（入门路径·个人 Agent 最小装机清单 + 8 模块 40 条实践 + 16 条提示词精选，含做法/为什么/不适用/来源），网站版见 [harness.html](https://mastery001.github.io/article-collection/harness.html)。
 
-共 22 篇，按收录日期倒序：
+共 24 篇，按收录日期倒序：
 
 | 收录日期 | 文章 | 作者 | 一句话要点 |
 | --- | --- | --- | --- |
+| 2026-12-24 | [为全部数学建一座「黄金库」的工具](articles/2026-12-24-24.md) | David Jordan（与 Anthropic 合作） | 证明机器查得住、定义查不住：编目/写作/审稿/审计互相制衡，信任靠审计记录 |
+| 2026-12-24 | [试点给 AI 自我改进设一道限速](articles/2026-12-24-23.md) | Anthropic | 新模型先等 14 天只做安全：按目的划界、agent 查合规，能力用量约 12% 压到 0.3% |
 | 2026-12-23 | [OSS Scanner：早期结果与更新](articles/2026-12-23-22.md) | Milad Nasr 等（Anthropic） | 找漏洞已能规模化，修漏洞还卡在人身上：报告要准、补丁能合并、维护者要信 |
 | 2026-12-23 | [AI 如何改变 AI 研究](articles/2026-12-23-21.md) | Jun Shern Chan、Francesco Mosconi（Anthropic） | 人从干活变成 agent 的管理者，目标越明确自动化越快，定目标和拍板还在人手里 |
 | 2026-12-22 | [把 Opus 5.6 用到极致](articles/2026-12-22-20.md) | Addy Osmani（Anthropic） | 给目标和打分办法、把图纸截图直接给它，并提前说清要检查到什么程度 |

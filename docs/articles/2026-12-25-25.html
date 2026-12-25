@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code 自托管环境：把云端会话搬回自己的网络 · 文章收藏</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--line:#2c2f36;--accent:#7aa7ff;--card:#1c1f24;--code:#23262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{padding:32px 0 8px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.site-head h1{font-size:32px;margin:0 0 4px}
+.site-head p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .takeaway{margin:0;font-size:15.5px;line-height:1.7}
+.tags{margin-top:10px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 4px 0}
+h1.title{font-size:28px;line-height:1.4;margin:16px 0 8px}
+.subtitle{color:var(--muted);font-style:italic;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14.5px;line-height:1.9;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.meta .tag{margin-bottom:0}
+.takeaway-box{background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 28px}
+h2.sec{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h2{font-size:22px;margin:36px 0 12px;line-height:1.45}
+article h3{font-size:19px;margin:28px 0 10px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;border-radius:8px;display:block;margin:20px auto}
+article blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--line);color:var(--muted)}
+article code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:15px;word-break:break-all}
+article pre{background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
+article pre code{background:none;padding:0;font-size:14px;word-break:normal}
+article table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+article ul,article ol{padding-left:26px;margin:0 0 18px}
+article li{margin-bottom:6px}
+.mindmap img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mindmap figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+figure.mindmap{margin:0}
+.pager{display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;line-height:1.6}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager .dir{color:var(--muted);font-size:13px;display:block}
+.pager .spacer{flex:1}
+.back{font-size:15px}
+.back-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.back-fab:hover{border-color:var(--accent);text-decoration:none}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.toolbar input[type=search]{flex:1 1 200px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.toolbar select{padding:10px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.card .cover{width:100%;height:180px;object-fit:cover;border-radius:8px;margin:0 0 12px;display:block}
+#noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
+.video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
+.video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
+@media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 文章收藏</a>
+<h1 class="title">Claude Code 自托管环境：把云端会话搬回自己的网络</h1>
+<p class="subtitle">Self-hosted environments</p>
+<div class="meta">作者：Anthropic<br>原文日期：2026-12-23　收录日期：2026-12-25<br>原文链接：<a href="https://code.claude.com/docs/en/self-hosted-environments" target="_blank" rel="noopener">https://code.claude.com/docs/en/self-hosted-environments</a><br>译文来源：Muse 翻译<div class="tags"><span class="tag">Claude Code</span><span class="tag">Agent</span><span class="tag">基础设施</span></div></div>
+<div class="takeaway-box"><strong>一句话要点</strong>：控制面留在 Anthropic、执行面搬回自己网络：全程只有出站连接，换来内网访问、自定义工具链和合规控制，代价是自己运维 runner 机群。</div>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li><li class="lv2"><a href="#sec-4">自托管环境如何工作</a></li><li class="lv2"><a href="#sec-5">可用范围与限制</a></li><li class="lv2"><a href="#sec-6">为什么自托管</a></li><li class="lv2"><a href="#sec-7">环境、runner 与会话</a></li><li class="lv3"><a href="#sec-8">核心概念</a></li><li class="lv3"><a href="#sec-9">会话生命周期</a></li><li class="lv3"><a href="#sec-10">Runner 生命周期</a></li><li class="lv3"><a href="#sec-11">网络路径</a></li><li class="lv2"><a href="#sec-12">什么留在你的基础设施上</a></li><li class="lv2"><a href="#sec-13">开始使用</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-25-25.svg" alt="Claude Code 自托管环境：把云端会话搬回自己的网络 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Claude Code 自托管环境目前在 Team 和 Enterprise 套餐公开测试、默认关闭。它把云端会话的执行从 Anthropic 机房搬进组织自己的网络，开发者体验基本不变。三件套是 Environment（一组 runner 的命名目的地）、Runner（内网里执行会话的进程，类似自托管 CI runner）和 Session，另有推荐的自托管 Agent Proxy 在内网给请求注入保存的凭证。全部连接都是出站 HTTPS，Anthropic 不连入你的网络；runner 一次只服务一个 owner 并锁定隔离，靠队列轮询当心跳、租约约 60 秒过期后重排。自托管只适合有内网访问、自定义工具链或合规需求的团队，多数团队用 Anthropic 托管更省事；且会话内容仍发给 Anthropic，Zero Data Retention 与 HIPAA 组织不可用。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>自托管环境目前在 Team 和 Enterprise 套餐公开测试，默认关闭。启用路径和排除项见下文「可用范围与限制」。</p>
+<p>自托管环境，就是让 Claude Code 的云端会话在你组织自己运营的基础设施上执行。所谓云端会话，就是不在开发者自己机器上跑的会话。开发者可以从 claude.ai、移动和桌面 App、终端的 <code>claude --cloud</code>，以及云端定时任务发起。默认情况下，云端会话在 Anthropic 的基础设施上执行；用了自托管环境，同样的会话改在你的网络里执行。开发者体验基本一样，差别只在「可用范围与限制」和部署页的已知问题里。</p>
+<ul>
+<li>如果团队只在开发者自己的机器上跑 Claude Code，这里没什么要配的</li>
+<li>想在自己常开的机器上跑 Claude Code、用其他设备驱动，用 Remote Control，Pro、Max、Ultra 套餐也有</li>
+<li>准备动手就直奔快速开始；想先看安全姿态，先读「部署到生产」</li>
+</ul>
+<p>想弄清自托管怎么工作、什么时候该选它，读下面两节。</p>
+<h2 id="sec-4">自托管环境如何工作</h2>
+<p>自托管有三个必需部件，外加一个推荐的自托管 Agent Proxy：</p>
+<ul>
+<li><strong>Environment（环境）</strong>：云端会话可以发往的命名目的地。组织在 claude.ai 管理设置里创建，每个环境分组一组 runner。</li>
+<li><strong>Runner（运行器）</strong>：跑在你网络内主机上的程序，负责执行会话，思路和自托管 CI runner 一样。</li>
+<li><strong>Session（会话）</strong>：开发者发起的一个 Claude Code 任务。</li>
+<li><strong>自托管 Agent Proxy</strong>：你在自己网络里跑的代理，给会话的请求加上保存好的凭证。默认就该用一个，除非它的限制让你用不了。它在公开测试，需要 Claude Tag，并且会把请求详情发给 Anthropic。</li>
+</ul>
+<p>开发者发起云端会话时，界面会出现环境选择器，列出 Anthropic 托管环境和你组织创建的环境。如果选了你的，Anthropic 的控制面把会话放进你环境的队列，一个 runner 认领它、克隆开发者选的仓库、在你的主机上启动 Claude Code 进程来跑。Runner 用你配置的凭证向 git 主机认证。会话从你网络内部访问内部服务，git 主机在内网时也一样；发往 Anthropic 的流量——队列轮询、会话事件流、默认的模型推理——都是出站 HTTPS 到 <code>api.anthropic.com</code>。Anthropic 从不连入你的网络。下面这张图是没有 Agent Proxy 时的网络路径：</p>
+<p><img loading="lazy" decoding="async" alt="配图1" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNjgwIDMyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxtYXJrZXIgaWQ9ImFycm93IiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI3IiBtYXJrZXJIZWlnaHQ9IjciIG9yaWVudD0iYXV0by1zdGFydC1yZXZlcnNlIj4KICAgICAgPHBhdGggZD0iTTAsMCBMMTAsNSBMMCwxMCBaIiBmaWxsPSIjNzU3NTc1Ii8+CiAgICA8L21hcmtlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY4MCIgaGVpZ2h0PSIzMjAiIGZpbGw9IiNGRkZGRkYiIHJ4PSI2Ii8+CgogIAogIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIyNzIiIGZpbGw9IiNGQUZBRkEiIHN0cm9rZT0iIzc1NzU3NSIgc3Ryb2tlLXdpZHRoPSIxIiByeD0iNiIvPgogIDx0ZXh0IHg9IjQwIiB5PSI0NiIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzc1NzU3NSI+WW91ciBuZXR3b3JrPC90ZXh0PgoKICAKICA8cmVjdCB4PSI0NCIgeT0iNjQiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjRThFOEU0IiBzdHJva2U9IiNENEEyN0YiIHN0cm9rZS13aWR0aD0iMS41IiByeD0iNiIvPgogIDx0ZXh0IHg9IjE0NCIgeT0iODYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxRTFFMUUiPlJ1bm5lcjwvdGV4dD4KICA8cmVjdCB4PSI2MCIgeT0iOTgiIHdpZHRoPSIxNjgiIGhlaWdodD0iMzIiIGZpbGw9IiNENEU0RDgiIHJ4PSI0Ii8+CiAgPHRleHQgeD0iMTQ0IiB5PSIxMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxRTFFMUUiPkNsYXVkZSBDb2RlPC90ZXh0PgogIDxyZWN0IHg9IjYwIiB5PSIxNDAiIHdpZHRoPSIxNjgiIGhlaWdodD0iMzIiIGZpbGw9IiNENEU0RDgiIHJ4PSI0Ii8+CiAgPHRleHQgeD0iMTQ0IiB5PSIxNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxRTFFMUUiPkNsYXVkZSBDb2RlPC90ZXh0PgoKICAKICA8cmVjdCB4PSI0NCIgeT0iMjQwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjQwIiBmaWxsPSIjRkZGOEUxIiByeD0iNiIvPgogIDx0ZXh0IHg9IjE0NCIgeT0iMjY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUUxRTFFIj5HaXQgaG9zdDwvdGV4dD4KCiAgCiAgPHJlY3QgeD0iNDQwIiB5PSI2NCIgd2lkdGg9IjIxNiIgaGVpZ2h0PSIyMTYiIGZpbGw9IiNFREU4RjQiIHJ4PSI2Ii8+CiAgPHRleHQgeD0iNTQ4IiB5PSI5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InVpLW1vbm9zcGFjZSwgbW9ub3NwYWNlIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUUxRTFFIj5hcGkuYW50aHJvcGljLmNvbTwvdGV4dD4KICA8cmVjdCB4PSI0NTYiIHk9IjEwNiIgd2lkdGg9IjE4NCIgaGVpZ2h0PSIzNiIgZmlsbD0iI0ZGRkZGRiIgcng9IjQiLz4KICA8dGV4dCB4PSI1NDgiIHk9IjEyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzFFMUUxRSI+UXVldWU8L3RleHQ+CiAgPHJlY3QgeD0iNDU2IiB5PSIxNTQiIHdpZHRoPSIxODQiIGhlaWdodD0iMzYiIGZpbGw9IiNGRkZGRkYiIHJ4PSI0Ii8+CiAgPHRleHQgeD0iNTQ4IiB5PSIxNzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxRTFFMUUiPlNlc3Npb24gc3RyZWFtPC90ZXh0PgogIDxyZWN0IHg9IjQ1NiIgeT0iMjAyIiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjM2IiBmaWxsPSIjRkZGRkZGIiByeD0iNCIvPgogIDx0ZXh0IHg9IjU0OCIgeT0iMjI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjMUUxRTFFIj5JbmZlcmVuY2U8L3RleHQ+CgogIAogIDxnIHN0cm9rZT0iIzc1NzU3NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiPgogICAgPGxpbmUgeDE9IjI0NCIgeTE9Ijg0IiB4Mj0iNDUwIiB5Mj0iMTI0IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogICAgPGxpbmUgeDE9IjIyOCIgeTE9IjExNCIgeDI9IjQ1MCIgeTI9IjE3MiIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICAgIDxsaW5lIHgxPSIyMjgiIHkxPSIxNTYiIHgyPSI0NTAiIHkyPSIyMjAiIG1hcmtlci1lbmQ9InVybCgjYXJyb3cpIi8+CiAgICA8bGluZSB4MT0iMTAwIiB5MT0iMjE0IiB4Mj0iMTAwIiB5Mj0iMjM0IiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgogICAgPGxpbmUgeDE9IjE4MCIgeTE9IjE3MiIgeDI9IjE4MCIgeTI9IjIzNCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KICA8L2c+CiAgPHRleHQgeD0iMzQwIiB5PSI5NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzc1NzU3NSI+cG9sbHM8L3RleHQ+CiAgPHRleHQgeD0iOTIiIHk9IjIzMCIgdGV4dC1hbmNob3I9ImVuZCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzc1NzU3NSI+Y2xvbmUsIHB1c2g8L3RleHQ+Cjwvc3ZnPgo=" /></p>
+<p>图里两个 Claude Code 框是会话进程：一个 runner 同时执行两个会话，上限是它配置的容量。Runner 一次只服务一个 owner，认领第一个会话时就锁定该 owner，不同 owner 的检出代码不会混在一起。你可以自己启动 runner 并保持运行，也可以用自动扩缩编排器——一个你自己托管的第二进程，在会话排队时启动 runner。不管哪种，环境设置一次，就会出现在每个支持界面的选择器里。</p>
+<h2 id="sec-5">可用范围与限制</h2>
+<p>规划推广前先核对这些：</p>
+<ul>
+<li><strong>套餐</strong>：Team 和 Enterprise 组织公开测试。自托管环境默认关闭；Owner 在 claude.ai 的 Cloud environments 管理页打开「Allow self-hosted environments」，前提是组织已启用云端会话。</li>
+<li><strong>Zero Data Retention 与 HIPAA</strong>：启用了零数据保留或 HIPAA 配置的组织不可用。</li>
+<li><strong>模型推理</strong>：会话默认用 Anthropic API，也可以把 runner 配成把模型请求发往 Amazon Bedrock 或 Google Cloud 的 Agent Platform。两种情况下会话内容都去 Anthropic。配成后者的 runner 上，claude.ai 的服务端设置和组织策略到不了会话。</li>
+<li><strong>界面</strong>：从 claude.ai/code、移动和桌面 App、云端定时任务、终端（<code>claude --cloud</code> 或 <code>--environment</code> 派发）发起的会话都能跑在自托管环境。Claude Tag 会话也可以，但其中的 Claude Tag bundles 只能经自托管 Agent Proxy 使用。Claude Security 和 Code Review 会话还不能路由过去，这两个界面的支持另行跟进。</li>
+<li><strong>仓库</strong>：会话从 GitHub 或 GitHub Enterprise Server 检出仓库；用 <code>--environment</code> 派发的会话也可以用其他 git 主机。</li>
+<li><strong>计费</strong>：自托管环境里的会话消耗组织的 Claude Code 用量，和 Anthropic 托管环境一样。</li>
+<li><strong>Ultrareview</strong>：「Allow self-hosted environments」打开时，Claude Code 拒绝启动 ultrareview。</li>
+</ul>
+<h2 id="sec-6">为什么自托管</h2>
+<p>多数团队用 Anthropic 托管环境更好，不用跑、不用维护任何基础设施。自托管适合那些网络、工具链或合规要求必须把会话执行留在自己控制的基础设施上的团队。如果你是这种团队，要算上运维所有权的账：runner 镜像你建你维护，机群你运营，网络你控制。换来的是内网访问、自定义工具链和合规控制：</p>
+<ul>
+<li><strong>内网访问</strong>：会话在你的网络里跑，能访问内部服务、数据库和制品库，不用把它们暴露到公网</li>
+<li><strong>自定义工具链</strong>：在 runner 镜像里预装编译器、SDK 和内部 CLI，每个会话一开始就能构建</li>
+<li><strong>合规</strong>：仓库检出和构建产物留在你控制的基础设施上。会话内容仍然发往 <code>api.anthropic.com</code>。</li>
+</ul>
+<h2 id="sec-7">环境、runner 与会话</h2>
+<p>环境在 claude.ai 管理设置的 Cloud environments 页管理；runner 是你在自己基础设施上启动和管理的进程。</p>
+<h3 id="sec-8">核心概念</h3>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Environment</td>
+<td>你一组 runner 的命名分组，在 claude.ai 设置里创建。会话路由到环境，不是某个单独的 runner。</td>
+</tr>
+<tr>
+<td>Environment secret</td>
+<td>runner 用来认证和注册环境的单一共享凭证。创建环境时只显示一次，管理界面里叫 environment key。</td>
+</tr>
+<tr>
+<td>Runner</td>
+<td>你部署的长驻进程。注册到环境、拿到 runner token、轮询会话。</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>一个 Claude Code 任务，从 claude.ai、移动 App 或其他 Anthropic 界面发起。每个会话是 runner 拉起的一个子进程。</td>
+</tr>
+</tbody>
+</table>
+<p>在 API 字段、token 声明和指标名里，environment 写作 <code>pool</code>，环境 ID 是 <code>pool_id</code>。Runner 一次只服务一个 owner：认领的第一个会话把 runner 锁定到该会话的 owner，之后只跑这个 owner 的会话，上限为配置的容量。Owner 是谁取决于会话怎么发起：</p>
+<ul>
+<li><strong>用户发起的会话</strong>：owner 是该用户账号。</li>
+<li><strong>Claude Tag 频道会话</strong>：Claude 运行时不挂用户账号，owner 是发起它的 Claude Tag agent。同一 agent 发起的每个频道会话 owner 相同，不管 Slack 消息是谁发的。</li>
+</ul>
+<p>所以最小机群规模，就是你预计同时活跃的 owner 数，用户和 Claude Tag agent 都算。</p>
+<h3 id="sec-9">会话生命周期</h3>
+<p>开发者发起会话并选了你的环境后，Anthropic 控制面把会话放进环境队列。接下来：</p>
+<ol>
+<li>有空余容量的 runner 认领会话并持有租约。</li>
+<li>Runner 把仓库克隆进工作目录，拉起子 Claude Code 进程。</li>
+<li>子进程经 HTTPS 回流事件，runner 继续轮询；每次轮询刷新租约，也兼作心跳。</li>
+<li>Runner 若停止轮询，租约约 60 秒后过期，服务端随后把会话重排给另一个 runner，可能要几分钟，有时更久。</li>
+</ol>
+<p>Runner 给每次轮询请求 10 秒。请求超时、丢失，或响应解析不了时，runner 继续服务现有会话，一两秒后重试，而不是等下一次定时轮询。比如拦截代理拿自己的页面回答轮询，就会产生解析不了的响应。之后每次再失败，重试间隔翻倍，上限 20 秒；租约快过期时则缩短间隔。</p>
+<h3 id="sec-10">Runner 生命周期</h3>
+<p>Runner 认领的第一个会话把它锁定到该会话的 owner，之后按 <code>--capacity</code> 并发跑这个 owner 的会话。有活跃会话、没收到关机信号、没到退役时间时，runner 继续认领锁定 owner 的排队工作。会话跑完之后怎样，取决于 <code>--drain-grace-sec</code>：</p>
+<ul>
+<li><strong>默认 0</strong>：活跃会话一结束 runner 就退出，不再轮询，让它上面的编排器（如 Kubernetes）用干净磁盘重启，准备服务任何 owner。</li>
+<li><strong>正数</strong>：runner 继续轮询锁定 owner 的队列那么多秒再退出。</li>
+</ul>
+<p>这套生命周期把每个 owner 的检出代码隔离开，不需要 runner 在 owner 之间删磁盘状态。基础设施怎么停 runner，决定要不要 <code>--retire-at</code>。发 SIGTERM 的杀法不需要这个标志：runner 按关机时序排空，或在设了 <code>--defer-shutdown-max-min</code> 时继续服务已持有的会话。如果基础设施在已知时刻无信号销毁主机，或宽限期短到排不空——比如沙箱寿命上限或抢占实例回收——就传 <code>--retire-at &lt;epoch 秒&gt;</code>，设在那个时刻前几分钟。到退役时间时：</p>
+<ol>
+<li>Runner 停止接新工作。</li>
+<li>Runner 经与 <code>--release-idle-session-min</code> 相同的释放路径释放每个活跃会话，用户发下一条消息时会话在新 runner 上恢复。释放时机看会话状态：轮次进行中的，等该轮结束再释放；后台任务还在跑的，最多等 60 秒，然后照样释放。</li>
+<li>全部会话释放后 runner 以 0 退出。</li>
+</ol>
+<p>熬不过杀机的轮次还是会丢。没有 <code>--retire-at</code> 时，无信号杀机和崩溃没区别：控制面记为 worker 丢失而不是干净释放，会话重排给另一个 runner。</p>
+<h3 id="sec-11">网络路径</h3>
+<p>Runner 和它的会话有几种出站连接，不需要 Anthropic 的任何入站连接：</p>
+<ul>
+<li><strong>控制面</strong>：runner 轮询 <code>api.anthropic.com</code> 取工作、上报设置进度和失败事件，全是出站 HTTPS。轮询兼作 runner 心跳。</li>
+<li><strong>Git</strong>：runner 经 HTTPS 或 SSH 从 git 主机克隆和推送，用你的部署提供的凭证认证。用 Anthropic git 代理时，github.com 仓库的 git 流量改走 <code>api.anthropic.com</code>。</li>
+<li><strong>会话子进程</strong>：子 Claude Code 进程保持到 <code>api.anthropic.com</code> 的事件流，自己发出模型推理和会话中 git 命令的出站调用。用 Anthropic 托管 git 的会话里，子进程开一条到 <code>api.anthropic.com</code> 的 WebSocket，承载 <code>git</code> 和 <code>gh</code> 的 github.com 流量。</li>
+<li><strong>SCM connector</strong>：可选编排器的 SCM connector 不可用时，它的隧道不开。隧道是到 <code>api.anthropic.com</code> 的 WebSocket 连接。</li>
+</ul>
+<p>默认模型推理用 Anthropic API，控制面把 API 端点下发给每个会话，会话用 Anthropic 签发的会话级 OAuth token 认证。企业出站代理受支持：runner 和可选的自动扩缩编排器遵守 <code>HTTPS_PROXY</code>、<code>NO_PROXY</code> 等代理与 mTLS 环境变量，在每个进程的环境里设置即可，会话从 runner 继承。会话流用 HTTPS 上的 server-sent events，路径上的代理不能缓冲响应。</p>
+<ul>
+<li><strong>代理认证</strong>：代理若要求 <code>Proxy-Authorization</code> 头，runner 可以给它开的每条到代理的连接加上。</li>
+<li><strong>长驻响应</strong>：runner 认领了会话但 Claude 一直不回第一条消息，可能是你的代理在缓冲。</li>
+</ul>
+<h4>带自托管 Agent Proxy 的网络路径</h4>
+<p>把 runner 指向自托管 Agent Proxy 后，runner 默认经它注册和轮询。该 runner 上的 Claude Code 把每个会话的请求都发给 Agent Proxy，包括发往 <code>api.anthropic.com</code> 的。每个 runner 都要应用 runner 出站规则，因为只有这条规则能阻止会话直连其他主机。下图是带 Agent Proxy 的网络路径：</p>
+<p><img loading="lazy" decoding="async" alt="配图2" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNzIwIDMyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGRlZnM+PG1hcmtlciBpZD0iYXJyb3ciIHZpZXdCb3g9IjAgMCAxMCAxMCIgcmVmWD0iOSIgcmVmWT0iNSIgbWFya2VyV2lkdGg9IjciIG1hcmtlckhlaWdodD0iNyIgb3JpZW50PSJhdXRvLXN0YXJ0LXJldmVyc2UiPjxwYXRoIGQ9Ik0wLDAgTDEwLDUgTDAsMTAgWiIgZmlsbD0iIzc1NzU3NSIvPjwvbWFya2VyPjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjcyMCIgaGVpZ2h0PSIzMjAiIGZpbGw9IiNGRkZGRkYiIHJ4PSI2Ii8+CjxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyNzIiIGZpbGw9IiNGQUZBRkEiIHN0cm9rZT0iIzc1NzU3NSIgc3Ryb2tlLXdpZHRoPSIxIiByeD0iNiIvPgo8dGV4dCB4PSI0MCIgeT0iNDYiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzc1NzU3NSI+WW91ciBuZXR3b3JrPC90ZXh0Pgo8cmVjdCB4PSI0NCIgeT0iNjAiIHdpZHRoPSIxNzAiIGhlaWdodD0iNDgiIGZpbGw9IiNFOEU4RTQiIHN0cm9rZT0iIzc1NzU3NSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI0IDQiIHJ4PSI2Ii8+Cjx0ZXh0IHg9IjEyOSIgeT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxRTFFMUUiPk9yY2hlc3RyYXRvcjwvdGV4dD4KPHRleHQgeD0iMTI5IiB5PSI5NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzc1NzU3NSI+ZW52aXJvbm1lbnQgc2VjcmV0PC90ZXh0Pgo8cmVjdCB4PSI0NCIgeT0iMTM2IiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjE0NCIgZmlsbD0iI0U4RThFNCIgcng9IjYiLz4KPHRleHQgeD0iMTI5IiB5PSIxNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZvbnQtd2VpZ2h0PSI1MDAiIGZpbGw9IiMxRTFFMUUiPlJ1bm5lcjwvdGV4dD4KPHJlY3QgeD0iNTgiIHk9IjE3MCIgd2lkdGg9IjE0MiIgaGVpZ2h0PSI0OCIgZmlsbD0iI0Q0RTREOCIgcng9IjQiLz4KPHRleHQgeD0iMTI5IiB5PSIxOTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiMxRTFFMUUiPlNlc3Npb248L3RleHQ+Cjx0ZXh0IHg9IjEyOSIgeT0iMjA3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjMUUxRTFFIj5DbGF1ZGUgQ29kZTwvdGV4dD4KPHRleHQgeD0iMTI5IiB5PSIyNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM3NTc1NzUiPnJlcG9zaXRvcnkgY2hlY2tvdXQ8L3RleHQ+CjxyZWN0IHg9IjI3NCIgeT0iMTM2IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjgyIiBmaWxsPSIjRThFOEU0IiBzdHJva2U9IiNENEEyN0YiIHN0cm9rZS13aWR0aD0iMS41IiByeD0iNiIvPgo8dGV4dCB4PSIzNDkiIHk9IjE2MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjUwMCIgZmlsbD0iIzFFMUUxRSI+QWdlbnQgUHJveHk8L3RleHQ+Cjx0ZXh0IHg9IjM0OSIgeT0iMTgyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjNzU3NTc1Ij5BZ2VudCBQcm94eSBrZXk8L3RleHQ+Cjx0ZXh0IHg9IjM0OSIgeT0iMTk4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjNzU3NTc1Ij5zZWNyZXRzIGZpbGU8L3RleHQ+CjxyZWN0IHg9IjQ5NiIgeT0iMzIiIHdpZHRoPSIyMDAiIGhlaWdodD0iMTQwIiBmaWxsPSIjRURFOEY0IiByeD0iNiIvPgo8dGV4dCB4PSI1OTYiIHk9IjU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMUUxRTFFIj5BbnRocm9waWM8L3RleHQ+Cjx0ZXh0IHg9IjU5NiIgeT0iNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJ1aS1tb25vc3BhY2UsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzFFMUUxRSI+YXBpLmFudGhyb3BpYy5jb208L3RleHQ+Cjx0ZXh0IHg9IjU5NiIgeT0iOTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiMxRTFFMUUiPnF1ZXVlIGFuZCB0cmFuc2NyaXB0PC90ZXh0Pgo8dGV4dCB4PSI1OTYiIHk9IjExNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzFFMUUxRSI+cmVxdWVzdCBjaGVja3M8L3RleHQ+Cjx0ZXh0IHg9IjU5NiIgeT0iMTM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjMUUxRTFFIj5HaXRIdWIgcmVsYXk8L3RleHQ+Cjx0ZXh0IHg9IjU5NiIgeT0iMTUyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjMUUxRTFFIj5zYXZlZCBjcmVkZW50aWFsczwvdGV4dD4KPHJlY3QgeD0iNDk2IiB5PSIxOTYiIHdpZHRoPSIyMDAiIGhlaWdodD0iODQiIGZpbGw9IiNGRkY4RTEiIHJ4PSI2Ii8+Cjx0ZXh0IHg9IjU5NiIgeT0iMjMyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNTAwIiBmaWxsPSIjMUUxRTFFIj5TZXJ2aWNlcyBhbmQgaG9zdHM8L3RleHQ+Cjx0ZXh0IHg9IjU5NiIgeT0iMjUwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjMUUxRTFFIj50aGF0IHNlc3Npb25zIGNhbGw8L3RleHQ+CjxnIHN0cm9rZT0iIzc1NzU3NSIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiPgo8bGluZSB4MT0iMTI5IiB5MT0iMTA4IiB4Mj0iMTI5IiB5Mj0iMTMyIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93KSIvPgo8bGluZSB4MT0iMjE0IiB5MT0iNzYiIHgyPSI0OTIiIHkyPSI2MCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KPGxpbmUgeDE9IjIxNCIgeTE9IjE1NiIgeDI9IjI3MCIgeTI9IjE1NiIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KPGxpbmUgeDE9IjIwMCIgeTE9IjE5NCIgeDI9IjI3MCIgeTI9IjE4NCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KPGxpbmUgeDE9IjQyNCIgeTE9IjE2MCIgeDI9IjQ5MiIgeTI9IjE0MCIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KPGxpbmUgeDE9IjQyNCIgeTE9IjIwMCIgeDI9IjQ5MiIgeTI9IjIzMiIgbWFya2VyLWVuZD0idXJsKCNhcnJvdykiLz4KPC9nPgo8dGV4dCB4PSIxMzciIHk9IjEyNSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjNzU3NTc1Ij5zdGFydHM8L3RleHQ+Cjx0ZXh0IHg9IjMzMCIgeT0iNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM3NTc1NzUiPnBvbGxzPC90ZXh0Pgo8dGV4dCB4PSIyNDIiIHk9IjE0OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzc1NzU3NSI+cG9sbHM8L3RleHQ+Cjx0ZXh0IHg9IjI0NCIgeT0iMTc4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic3lzdGVtLXVpLCAtYXBwbGUtc3lzdGVtLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjExIiBmaWxsPSIjNzU3NTc1Ij5yZXF1ZXN0czwvdGV4dD4KPHRleHQgeD0iNDcwIiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiM3NTc1NzUiPmNoZWNrcyw8dHNwYW4geD0iNDcwIiBkeT0iMTMiPkFQSSBjYWxsczwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSI0NzAiIHk9IjIwNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzc1NzU3NSI+Zm9yd2FyZHM8L3RleHQ+Cjwvc3ZnPgo=" /></p>
+<p>注意它与 Anthropic 托管 git、企业出站代理的配合：</p>
+<ul>
+<li><strong>Anthropic 托管 git</strong>：自托管 Agent Proxy 代替会话子进程的 WebSocket，把 GitHub 流量中继给 Anthropic。</li>
+<li><strong>企业出站代理</strong>：自托管 Agent Proxy 和企业出站代理是两回事。Runner 和会话直连 Agent Proxy、忽略 <code>HTTPS_PROXY</code>；runner 的 <code>--agent-proxy-url</code> 不能与 <code>--proxy-authorization-command</code> 或 <code>--proxy-authorization-file</code> 组合。</li>
+</ul>
+<h2 id="sec-12">什么留在你的基础设施上</h2>
+<p>仓库检出、构建产物、密钥，以及会话创建或修改的任何文件，都留在你置备的机器上。对话本身——提示词、响应、工具结果——发往 <code>api.anthropic.com</code>，Anthropic 保存会话记录，方便你从其他支持界面恢复会话。Runner 把模型请求发往 Bedrock 或 Agent Platform 时，对话仍经会话事件流去 <code>api.anthropic.com</code>。自托管环境把会话执行搬进你的网络；控制面仍由 Anthropic 托管：会话编排、排队和 claude.ai 界面继续跑在 Anthropic 的基础设施上。</p>
+<h2 id="sec-13">开始使用</h2>
+<p>自托管环境文档按你要做的事组织：</p>
+<ul>
+<li><strong>快速开始</strong>：装 Claude Code、建环境、启 runner、路由第一个会话</li>
+<li><strong>部署到生产</strong>：安全加固、网络出站、git 凭证、Kubernetes 与 Compose 配方、已知问题与排障</li>
+<li><strong>自托管 Agent Proxy</strong>：在你网络里跑代理，把 Claude Tag bundles 的凭证加到会话请求上</li>
+<li><strong>定制会话</strong>：每会话凭证的包装脚本、生命周期钩子、按需 runner、MCP 服务器与权限</li>
+<li><strong>端到端测试</strong>：CI 冒烟测试，推广前验证 runner 镜像</li>
+<li><strong>参考</strong>：每个 CLI 标志、环境变量、指标和健康端点</li>
+<li><strong>验证会话身份</strong>：从你自己的服务校验会话 token 再授权访问</li>
+</ul></article>
+<nav class="pager"><a href="2026-12-25-26.html"><span class="dir">← 上一篇</span>Google 2026 年最实用的 70 个技巧与提示词</a><a href="2026-12-24-24.html"><span class="dir">下一篇 →</span>为全部数学建一座「黄金库」的工具</a></nav>
+<a class="back-fab" href="../index.html">← 返回列表</a>
+<footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
+</div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
+})();
+</script>
+</body>
+</html>

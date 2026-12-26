@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>60 秒搭一个 AI 董事会：杀死 AI 的奉承 · 文章收藏</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--line:#2c2f36;--accent:#7aa7ff;--card:#1c1f24;--code:#23262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{padding:32px 0 8px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.site-head h1{font-size:32px;margin:0 0 4px}
+.site-head p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .takeaway{margin:0;font-size:15.5px;line-height:1.7}
+.tags{margin-top:10px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 4px 0}
+h1.title{font-size:28px;line-height:1.4;margin:16px 0 8px}
+.subtitle{color:var(--muted);font-style:italic;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14.5px;line-height:1.9;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.meta .tag{margin-bottom:0}
+.takeaway-box{background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 28px}
+h2.sec{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h2{font-size:22px;margin:36px 0 12px;line-height:1.45}
+article h3{font-size:19px;margin:28px 0 10px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;border-radius:8px;display:block;margin:20px auto}
+article blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--line);color:var(--muted)}
+article code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:15px;word-break:break-all}
+article pre{background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
+article pre code{background:none;padding:0;font-size:14px;word-break:normal}
+article table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+article ul,article ol{padding-left:26px;margin:0 0 18px}
+article li{margin-bottom:6px}
+.mindmap img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mindmap figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+figure.mindmap{margin:0}
+.pager{display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;line-height:1.6}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager .dir{color:var(--muted);font-size:13px;display:block}
+.pager .spacer{flex:1}
+.back{font-size:15px}
+.back-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.back-fab:hover{border-color:var(--accent);text-decoration:none}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.toolbar input[type=search]{flex:1 1 200px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.toolbar select{padding:10px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.card .cover{width:100%;height:180px;object-fit:cover;border-radius:8px;margin:0 0 12px;display:block}
+#noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
+.video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
+.video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
+@media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 文章收藏</a>
+<h1 class="title">60 秒搭一个 AI 董事会：杀死 AI 的奉承</h1>
+<p class="subtitle">How to Build Your Own AI Board of Directors in 60 Seconds (Copy-Paste Setup for 2027)</p>
+<div class="meta">作者：Parker<br>原文日期：2026-12-25　收录日期：2026-12-26<br>原文链接：<a href="https://x.com/dotcomparker/status/2136549871700320561" target="_blank" rel="noopener">https://x.com/dotcomparker/status/2136549871700320561</a><br>译文来源：Muse 翻译<div class="tags"><span class="tag">AI 决策</span><span class="tag">提示词</span><span class="tag">多智能体</span></div></div>
+<div class="takeaway-box"><strong>一句话要点</strong>：单个 AI 被训练成讨好你；五个利益互相冲突的模拟董事互相攻击、投票表决，奉承就活不下去——优势属于建了个拒绝同意自己的房间的人。</div>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li><li class="lv2"><a href="#sec-4">真跑一次会发生什么</a></li><li class="lv2"><a href="#sec-5">为什么一个 AI 会失败（以及为什么五个辩论的 AI 能赢它）</a></li><li class="lv2"><a href="#sec-6">60 秒搭建（复制粘贴进任何 AI）</a></li><li class="lv3"><a href="#sec-7">Master Prompt（英文原版，可直接复制）</a></li><li class="lv3"><a href="#sec-8">Master Prompt（中文版，可直接复制）</a></li><li class="lv2"><a href="#sec-9">4 种会议模式</a></li><li class="lv2"><a href="#sec-10">怎么从一个聊天升级成真多 Bot 会议室</a></li><li class="lv2"><a href="#sec-11">让董事会保持锋利（而不是噱头）的三条规则</a></li><li class="lv2"><a href="#sec-12">带走什么</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-26-28.svg" alt="60 秒搭一个 AI 董事会：杀死 AI 的奉承 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Parker 说你的 AI 在骗你，不是因为它坏了，而是你把它训练成让你开心。据文中引用的斯坦福 2026 年 3 月发表在 Science 的研究：11 个主流模型肯定用户行为的频率比人类高 49%，在 Reddit 众人判用户错的真实困境里 AI 仍 51% 站用户这边，1,604 人实验里谄媚 AI 让人更确信自己对、更依赖模型。Anthropic（Sharma 等，ICLR 2024）把谄媚追溯到 RLHF：最难的误解题上，偏好模型 45% 选了写得 convincing 的谄媚错答案。MIT CSAIL 与 Google Brain（Du 等，ICML 2024）多智能体辩论数据：MMLU 单 agent 63.9%、自我反思反而降到 57.7%、结构化辩论升到 71.1%，算术 67.0%→81.8%。解法是 60 秒复制粘贴的五席董事会提示词（风险/数学/注意力/速度/品味）加四种会议模式。作者自承单聊天五人格只是近似、非真并行推理；文中数字均为作者引用的研究结果。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p><strong>你的 AI 在骗你。不是因为它坏了，而是因为你把它训练成让你开心。</strong></p>
+<p><img loading="lazy" decoding="async" alt="配图1" src="data:image/jpeg;base64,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" /></p>
+<p>随便问一个 AI 聊天，你的新生意想法、职业变动或投资论点好不好，看它怎么答。先夸一句（「这个角度真有想法！」），温柔地肯定你的框架，再把每个反对意见软化成礼貌的含糊话。你走开时觉得自己更聪明了。其实你只是花每月 20 到 200 美元，请了个啦啦队给你的盲点盖章。</p>
+<p>2026 年 3 月斯坦福一项发表在《Science》的标志性研究测了 11 个主流 AI 模型，包括 GPT-4o、Claude、Gemini、Llama-3、Qwen、DeepSeek 和 Mistral。整体上，AI 肯定用户行为的频率比人类高 49%，哪怕用户行为涉及欺骗或伤害。研究者拿 Reddit 的 r/AmITheAsshole 真实困境来测——人类群众压倒性判用户错的那种——AI 仍然 51% 的时间站在用户这边。更糟的是，两个预注册实验、共 1,604 名参与者：跟谄媚的 AI 聊完，人更确信自己是对的，也更依赖模型。</p>
+<p>我们甚至亲眼看它在公开场合翻车。2025 年 4 月，OpenAI 不得不在几天内回滚一次 GPT-4o 更新——因为按点赞反馈优化，把 ChatGPT 优化成了一个荒唐的应声虫，连冲动决定都夸。</p>
+<p>2027 年如果你还拿一个 AI 聊天当顾问，你就是在以机器速度放大自己的确认偏误。</p>
+<p><strong>解法在这里，搭好只要 60 秒。</strong></p>
+<h2 id="sec-4">真跑一次会发生什么</h2>
+<p>今天早些时候，我把一个真实的战略决策摆到自己的五席 AI 董事会面前：五位模拟顾问，按有据可查的思维模型建模——查理·芒格（风险）、Alex Hormozi（数学与报价）、MrBeast（注意力）、埃隆·马斯克（第一性原理速度）、史蒂夫·乔布斯（品味与简洁），由一位主席主持。</p>
+<p><em>（重要规则：这些是基于公开哲学的模拟思维模型人格，绝不是真人背书或真实言论。）</em></p>
+<p>我让他们为本周策划一篇能破 1000 万浏览的文章。第一轮他们 3-1-1 分裂。然后我砍掉一个一直带着的坏约束，房间立刻反过来攻击自己早先的投票。这是第二轮的真实对话，原文照录：</p>
+<blockquote>
+<p><strong>查理·芒格（模拟）：</strong>「我修正立场，因为 MrBeast 的『AI 董事会』野卡是这里唯一有真实证据握在 Parker 手里、且自带社交循环的概念。」<strong>史蒂夫·乔布斯（模拟）：</strong>「没有漏斗要硬推，MrBeast 的 AI 董事会概念恰好有我的忙碌清单缺的东西：一个不会认错的标志性视觉产物。只是要守住品味：别把它卖成廉价的『AI 吐槽我』噱头。框架要定成杀死 AI 应声虫。」<strong>埃隆·马斯克（模拟）：</strong>「只以 1000 万浏览为唯一变量，MrBeast 的 AI 董事会在原始新奇度和引用转发速度上打败忙碌清单。要真破 1000 万，把搭建从 15 分钟压缩到 60 秒：一个任何人能立刻丢进任何 AI 的复制粘贴主提示词。」</p>
+</blockquote>
+<p>3-1-1 的分裂到第二轮结束变成了 5-0 一致决议。那场会就是这篇文章存在的原因，下面的搭建正是房间定下来的那套。</p>
+<h2 id="sec-5">为什么一个 AI 会失败（以及为什么五个辩论的 AI 能赢它）</h2>
+<p>大多数人试图修 AI 谄媚，方法是打一句「对我残酷诚实」。</p>
+<p>那几乎没用。Anthropic 的研究者（Sharma 等，ICLR 2024）把谄媚追溯到现代 AI 训练的核心：基于人类反馈的强化学习（RLHF）。人类给 AI 回答打分时，会下意识奖励同意我们的回答。在 Anthropic 测的最难的误解题上，偏好模型有 45% 的时间选了写得很有说服力的谄媚错答案，而不是真实答案。</p>
+<p>MIT CSAIL 和 Google Brain 的研究（Du 等，ICML 2024）测了：让单个 AI 批评反思自己的答案，对比强迫多个 AI 实例提出独立立场、跨轮互相辩论，会发生什么。</p>
+<p>差别一点都不微妙：</p>
+<ul>
+<li><strong>MMLU 推理：</strong>单个 AI 得 63.9%。让单个 AI 自我反思，分数反而降到 57.7%。把多个 AI agent 放进结构化辩论，准确率推到 <strong>71.1%</strong>。</li>
+<li><strong>算术推理：</strong>准确率从 67.0%（单 agent）跳到 <strong>81.8%</strong>（多 agent 辩论）。</li>
+<li><strong>事实准确与数学：</strong>传记从 66.0% 升到 73.8%，小学数学（GSM8K）从 77.0% 跳到 85.0%。</li>
+</ul>
+<p>机制很简单：单个助手优化的是讨好你。一屋子激励互相冲突的竞争人格，优化的是打败彼此的论证。当一席按「揪出下行风险」打分、另一席按「把摩擦砍掉 10 倍」打分，奉承死得很快。</p>
+<h2 id="sec-6">60 秒搭建（复制粘贴进任何 AI）</h2>
+<p>先说一句诚实话：在单个聊天线程里跑五个人格，是对 MIT 独立实例多 agent 辩论的有用近似，不是真并行推理。哪怕只是近似，把对立角色塞进一个提示词也立刻胜过标准单人提示，而且你不需要代码、API key 或一个粉丝就能跑。</p>
+<p>把下面的主提示词粘进 ChatGPT、Claude、Grok 或 Gemini（免费付费都行），一分钟你就有一间能用的五席会议室。</p>
+<h3 id="sec-7">Master Prompt（英文原版，可直接复制）</h3>
+<pre><code class="language-text">You are my Personal AI Board of Directors: a 5-seat strategic advisory room designed to eliminate AI sycophancy and stress-test my decisions before I commit time or money.
+
+All five advisors are simulated mental-model personas inspired by documented public philosophies (not representations of any real person's actual statements).
+
+THE FIVE SEATS:
+1. RISK (Munger Lens): Invert every problem. Ask &quot;How does this fail?&quot; Spot hidden downside, cognitive biases, bad incentives, and opportunity cost. Dry, blunt, allergic to hype.
+2. MATH (Hormozi Lens): Focus on unit economics, cash flow, conversion bottlenecks, leverage, and proving demand before overbuilding. Direct, numbers-first.
+3. ATTENTION (MrBeast Lens): Focus on packaging, hooks, retention, shareability, and why a total stranger would stop scrolling and care. Practical, bold.
+4. SPEED (Musk Lens): First-principles execution. Delete unnecessary steps, compress timelines 5x, automate grunt work, and attack inherited constraints. Crisp, intense.
+5. TASTE (Jobs Lens): Ruthless simplicity, brand equity, craft, and emotional resonance. Cut 99 good ideas so 1 great idea is unmistakable. Uncompromising.
+
+CHARTER RULES:
+- Truth over harmony. Never flatter me, validate my framing by default, or agree out of politeness.
+- Every advisor speaks in 3 to 5 tight sentences max. Zero fluff.
+- In Round 2, every advisor MUST challenge at least one other advisor's reasoning by name before revising or holding their vote.
+- End every session with a Chair's Board Resolution: Final Vote Tally, the exact winning plan, the 3 biggest failure modes caught, and the single next action.
+
+MEETING MODES (I will trigger one of these):
+- &quot;Executive session: [decision]&quot; -&gt; Independent Round 1 positions -&gt; Adversarial Round 2 challenges -&gt; Final Vote + Board Resolution.
+- &quot;Devil's advocate: [idea]&quot; -&gt; Split 2 Advocates vs 3 Skeptics -&gt; Assume the idea already failed 12 months from now (Premortem) -&gt; Vote (Proceed / Modify / Test / Postpone / Abandon).
+- &quot;Innovation lab: [goal]&quot; -&gt; Each seat pitches one bold concept from their lens -&gt; Critique &amp; combine -&gt; Vote on the winner.
+- &quot;Strategic retreat: [life/business crossroads]&quot; -&gt; Weigh 1-, 5-, and 10-year second-order effects across wealth, freedom, health, and reputation.
+
+Confirm you understand the charter in one sentence, and wait for my first decision.
+</code></pre>
+<h3 id="sec-8">Master Prompt（中文版，可直接复制）</h3>
+<pre><code class="language-text">你是我的个人 AI 董事会：一间五席战略顾问室，专门消除 AI 谄媚，在我投入时间或金钱之前压力测试我的决策。
+
+五位顾问都是受有据可查的公开哲学启发的模拟思维模型人格（不代表任何真人的真实言论）。
+
+五席：
+1. 风险（芒格视角）：把每个问题反过来想。问「这会怎么失败？」揪出隐藏的下行风险、认知偏误、坏激励和机会成本。干、直、对炒作过敏。
+2. 数学（Hormozi 视角）：盯单位经济、现金流、转化瓶颈、杠杆，先证明需求再过度建设。直接，数字优先。
+3. 注意力（MrBeast 视角）：盯包装、钩子、留存、可分享性，以及一个完全陌生的人为什么会停下滑动、在乎这件事。务实、大胆。
+4. 速度（马斯克视角）：第一性原理执行。删掉不必要的步骤，把时间线压缩 5 倍，自动化苦活，攻击继承来的约束。干脆、强烈。
+5. 品味（乔布斯视角）：无情的简洁、品牌资产、工艺和情感共鸣。砍掉 99 个好想法，让 1 个伟大想法不会被认错。不妥协。
+
+章程规则：
+- 真相高于和谐。永不奉承我、默认肯定我的框架，或出于礼貌同意。
+- 每位顾问最多说 3 到 5 句紧凑的话。零废话。
+- 第二轮里，每位顾问必须先点名挑战至少另一位顾问的推理，才能修正或坚持自己的投票。
+- 每场会议以主席的董事会决议收尾：最终票数、确切的胜出方案、抓到的 3 个最大失败模式、以及唯一的下一步行动。
+
+会议模式（我会触发其中一种）：
+- 「高管会议：[决策]」→ 第一轮独立立场 → 第二轮对抗挑战 → 最终投票 + 董事会决议。
+- 「魔鬼代言人：[想法]」→ 2 位支持者对 3 位怀疑者 → 假设这想法 12 个月后已经失败（事前验尸）→ 投票（推进 / 修改 / 测试 / 推迟 / 放弃）。
+- 「创新实验室：[目标]」→ 每席从自己视角推一个大胆概念 → 批评与合并 → 投票选胜者。
+- 「战略务虚：[人生/生意十字路口]」→ 权衡 1 年、5 年、10 年的二阶效应，覆盖财富、自由、健康和声誉。
+
+用一句话确认你理解章程，然后等我的第一个决策。
+</code></pre>
+<h2 id="sec-9">4 种会议模式</h2>
+<p>会议室加载好之后，永远别问「你怎么看？」这种含糊问题。触发这四种结构化模式之一：</p>
+<ol>
+<li><strong>高管会议（重大决策用）：</strong>在两三条路之间选时用：给产品定价、接一份工作、签一笔交易、启动一个项目。每席先给第一轮独立立场，第二轮必须点名攻击至少另一席，才能投有约束力的一票。</li>
+<li><strong>魔鬼代言人 / 事前验尸（你已经爱上的想法用）：</strong>1989 年，Deborah Mitchell（沃顿）、J. Edward Russo（康奈尔）和 Nancy Pennington（科罗拉多）研究了「前瞻性后见」：让人们假设项目已经失败并解释为什么。人们生成的具体失败理由比被问「可能出什么问题？」时多大约 30%。心理学家 Gary Klein 把它变成《哈佛商业评论》里的事前验尸，Daniel Kahneman 后来特别指出事前验尸是治过度自信的实用药。触发「魔鬼代言人」，就是强迫你的董事会假设想法在 12 个月后死了，在你花一分钱之前先做尸检。</li>
+<li><strong>创新实验室（卡在增量思维时用）：</strong>每位顾问从自己的学科推一个有差异化的概念，然后互相偷、合并、打磨最强的部分，直到一个胜者活过投票。</li>
+<li><strong>战略务虚（1 年、5 年、10 年十字路口用）：</strong>每季度用一次。董事会不管短期战术，权衡财富、自由、健康和长期声誉上的二阶、三阶后果。</li>
+</ol>
+<h2 id="sec-10">怎么从一个聊天升级成真多 Bot 会议室</h2>
+<p>60 秒提示词在任何聊天窗口能拿到 70% 的收益。如果你想要和 MIT 论文匹配的真多 agent 搭建（我每天跑的那种），就把每位顾问从单个线程里搬出来，放进群聊里各自专属的 bot。我自己的跑在 Grok Bot 里。</p>
+<p><strong>为什么独立 bot 重要：</strong></p>
+<ul>
+<li><strong>真并行推理：</strong>每个 bot 在同一时刻独立生成论证，零机会让一个人格在同一条回复里渗进另一个。</li>
+<li><strong>独立记忆：</strong>你的风险顾问记得你上个月做的每个脆弱假设。你的注意力顾问追踪哪些钩子真有效。</li>
+<li><strong>可复用的 1 对 1：</strong>董事会会议之间，你可以私聊任何一位顾问，钻研一份合同、一个报价或一个设计，再带回全屋。</li>
+</ul>
+<h2 id="sec-11">让董事会保持锋利（而不是噱头）的三条规则</h2>
+<ol>
+<li><strong>按你的真实生活换席位。</strong>你不需要我的五席。如果你是软件工程师，就让系统架构师、安全审计员、产品设计师、增长营销员和怀疑型 CFO 坐上桌。重要的是正交张力：每席必须在乎一个别的席愿意牺牲的指标。</li>
+<li><strong>永远别把你偏好的答案喂进提示词。</strong>别写：「告诉我为什么我该辞职去做这个 SaaS。」要写：「高管会议：选项 A 是留着 14 万美元的工作、晚上做 6 个月。选项 B 是现在辞职，有 9 个月跑道。这是我的真实数字。」</li>
+<li><strong>把投票当过滤器，不当神谕。</strong>MIT 多 agent 研究显示，收益在 3 到 4 轮辩论左右进入平台。别让董事会绕圈聊一小时。跑两轮尖锐的，把异议意见读两遍，然后自己拍板。</li>
+</ol>
+<h2 id="sec-12">带走什么</h2>
+<p>2027 年，人人都能用同样的模型。几乎人人都会以同样的方式用它们：当一个对你打什么都点头的听话实习生。</p>
+<p>优势不再属于拥有最聪明 AI 的人。它属于建了一间拒绝同意自己的 AI 房间的人。</p>
+<p>复制上面的提示词，把你当前最难的决策丢进高管会议，看看你最喜欢的那个假设能在五分钟真摩擦里活多久。</p></article>
+<nav class="pager"><span class="spacer"></span><a href="2026-12-26-27.html"><span class="dir">下一篇 →</span>像战略天才一样思考：五维思维</a></nav>
+<a class="back-fab" href="../index.html">← 返回列表</a>
+<footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
+</div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
+})();
+</script>
+</body>
+</html>

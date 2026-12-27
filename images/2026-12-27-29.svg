@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1466" viewBox="0 0 1600 1466" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1466" fill="#fafaf9"/>
+<path d="M 360 733 C 430 733, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 125, 680 125" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 215, 680 215" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 305, 680 305" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 395, 680 395" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 733 C 430 733, 440 490, 500 490" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 490 C 590 490, 590 555, 680 555" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 490 C 590 490, 590 645, 680 645" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 490 C 590 490, 590 735, 680 735" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 490 C 590 490, 590 825, 680 825" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 733 C 430 733, 440 920, 500 920" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 920 C 590 920, 590 985, 680 985" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 920 C 590 920, 590 1075, 680 1075" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 920 C 590 920, 590 1165, 680 1165" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 920 C 590 920, 590 1255, 680 1255" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 733 C 430 733, 440 1350, 500 1350" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1350 C 590 1350, 590 1401, 680 1401" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="649" width="320" height="168" rx="16" fill="#1c1917"/>
+<text x="200" y="685" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">怎么把更大的活交给 Claude</text>
+<text x="200" y="715" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle"> Code</text>
+<text x="200" y="747" font-size="16" fill="#d6d3d1" text-anchor="middle">交更大的活之前，先让 agent 能自证：</text>
+<text x="200" y="771" font-size="16" fill="#d6d3d1" text-anchor="middle">验证闭环撑起更大授权，人只评审难回滚</text>
+<text x="200" y="795" font-size="16" fill="#d6d3d1" text-anchor="middle">的部分</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">先自证，再授权</text>
+<text x="700" y="145" font-size="15" fill="#44403c">教它运行/测试应用并写成 skill，/verify 与 Stop hook 把「完成了」变成可检查的证据</text>
+<rect x="680" y="176" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="176" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="207" font-size="17" font-weight="700" fill="#1c1917">抬高问题层级</text>
+<text x="700" y="235" font-size="15" fill="#44403c">不说「修这个崩溃」，说「让应用不崩」；前提是它看到的和你一样：报告、版本、复现步骤</text>
+<rect x="680" y="266" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="266" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="297" font-size="17" font-weight="700" fill="#1c1917">给结果，不给步骤</text>
+<text x="700" y="325" font-size="15" fill="#44403c">结果+约束+可测数字，路径放开；数字让它能自己迭代到达标</text>
+<rect x="680" y="356" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="356" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="387" font-size="17" font-weight="700" fill="#1c1917">评审按回滚成本分配</text>
+<text x="700" y="415" font-size="15" fill="#44403c">先问哪个改动错了最难撤销、查了什么、没查什么；其余靠自动检查兜底</text>
+<rect x="500" y="470" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="497" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="516" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="516" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="547" font-size="17" font-weight="700" fill="#1c1917">崩溃 demo（作者）</text>
+<text x="700" y="575" font-size="15" fill="#44403c">12 份报告 11 份归到两个根因，复现修复并补测试，剩下 1 份承认看不懂并列缺的权限</text>
+<rect x="680" y="606" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="606" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="637" font-size="17" font-weight="700" fill="#1c1917">CSV 导出 demo（作者）</text>
+<text x="700" y="665" font-size="15" fill="#44403c">提示词没提瓶颈，3.2 秒优化到约 40 毫秒且输出一致；数字来自个人 demo，非基准</text>
+<rect x="680" y="696" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="696" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="727" font-size="17" font-weight="700" fill="#1c1917">Stop hook 反例</text>
+<text x="700" y="755" font-size="15" fill="#44403c">只许改一文件与必须改第二文件冲突，连续拦截 8 次后第 9 次被覆盖——检查也会和指令打架</text>
+<rect x="680" y="786" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="786" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="817" font-size="17" font-weight="700" fill="#1c1917">定时杂活（作者转述）</text>
+<text x="700" y="845" font-size="15" fill="#44403c">Boris Cherny 几周 388 个 PR、合并 180 个；不必全合并，坏 PR 要回写指令</text>
+<rect x="500" y="900" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="927" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="946" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="946" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="977" font-size="17" font-weight="700" fill="#1c1917">缺的不是能力，是可见性</text>
+<text x="700" y="1005" font-size="15" fill="#44403c">纠正两次写规则；还不行就问「你需要看到什么」——日志、工单、文档接入一次，长期受益</text>
+<rect x="680" y="1036" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1036" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1067" font-size="17" font-weight="700" fill="#1c1917">独立反驳优于自我检查</text>
+<text x="700" y="1095" font-size="15" fill="#44403c">第二个隔离子 agent 试着推翻结论，活下来的才算数；贵，所以留给关键处</text>
+<rect x="680" y="1126" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1126" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1157" font-size="17" font-weight="700" fill="#1c1917">权限用大白话分层</text>
+<text x="700" y="1185" font-size="15" fill="#44403c">soft_deny 可覆盖、hard_deny 不可、真禁区再加权限拒绝——软硬规则各管一段</text>
+<rect x="680" y="1216" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1216" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1247" font-size="17" font-weight="700" fill="#1c1917">介入点就是下个自动化</text>
+<text x="700" y="1275" font-size="15" fill="#44403c">大任务后复盘你在哪一步被迫介入，修掉那一处，再交更大的目标</text>
+<rect x="500" y="1330" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1357" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1376" width="880" height="50" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1376" width="6" height="50" rx="3" fill="#dc2626"/>
+<text x="700" y="1407" font-size="15" fill="#44403c">不要因为怕它失败就把任务砍小：给它验证手段、完整问题和可测结果，把人的评审留给难回滚的改动，一起找到极限。</text>
+</svg>

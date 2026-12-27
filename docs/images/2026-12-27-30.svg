@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1398" viewBox="0 0 1600 1398" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1398" fill="#fafaf9"/>
+<path d="M 360 699 C 430 699, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 125, 680 125" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 215, 680 215" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 305, 680 305" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 395, 680 395" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 485, 680 485" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 699 C 430 699, 440 580, 500 580" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 580 C 590 580, 590 645, 680 645" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 735, 680 735" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 580 C 590 580, 590 825, 680 825" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 699 C 430 699, 440 920, 500 920" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 920 C 590 920, 590 985, 680 985" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 920 C 590 920, 590 1075, 680 1075" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 920 C 590 920, 590 1165, 680 1165" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 699 C 430 699, 440 1260, 500 1260" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1260 C 590 1260, 590 1322, 680 1322" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="615" width="320" height="168" rx="16" fill="#1c1917"/>
+<text x="200" y="651" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Harness、记忆、循环与图：</text>
+<text x="200" y="681" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">可靠 AI Agent 的架构</text>
+<text x="200" y="713" font-size="16" fill="#d6d3d1" text-anchor="middle">测试全过也可能做偏任务：可靠性来自模</text>
+<text x="200" y="737" font-size="16" fill="#d6d3d1" text-anchor="middle">型外围的契约、harness、记忆、循环、</text>
+<text x="200" y="761" font-size="16" fill="#d6d3d1" text-anchor="middle">图、恢复与验证，而不是更好的提示词。</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">先契约，后动手</text>
+<text x="700" y="145" font-size="15" fill="#44403c">目标、约束、验收、交付写成系统能评估的契约；需求与假设分开，假设可变、需求变更要显形为决策边界。</text>
+<rect x="680" y="176" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="176" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="207" font-size="17" font-weight="700" fill="#1c1917">Harness 让失败可观察</text>
+<text x="700" y="235" font-size="15" fill="#44403c">工具返回结构化证据（环境失败≠应用失败），权限靠执行边界强制，不靠指令自觉。</text>
+<rect x="680" y="266" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="266" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="297" font-size="17" font-weight="700" fill="#1c1917">四种存储别混</text>
+<text x="700" y="325" font-size="15" fill="#44403c">上下文是工作视图，记忆跨任务、状态记进度、历史记发生过什么；记忆要有范围、来源和过期。</text>
+<rect x="680" y="356" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="356" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="387" font-size="17" font-weight="700" fill="#1c1917">循环围证据，图管依赖</text>
+<text x="700" y="415" font-size="15" fill="#44403c">产出→检查→解读→修正，成功/预算/停滞分开报；图写明依赖、副作用与合并规则，交接传工作包。</text>
+<rect x="680" y="446" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="446" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="477" font-size="17" font-weight="700" fill="#1c1917">恢复是对账</text>
+<text x="700" y="505" font-size="15" fill="#44403c">结果未知先查外部系统再重试，幂等防重复；检查点是旧信念，恢复要确立现在什么是真的。</text>
+<rect x="500" y="560" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="587" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="606" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="606" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="637" font-size="17" font-weight="700" fill="#1c1917">登录案例贯穿全篇</text>
+<text x="700" y="665" font-size="15" fill="#44403c">从契约 YAML、任务记录、退回单到交接包，每条经验都落到同一故障的处置上，可直接对照套用。</text>
+<rect x="680" y="696" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="696" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="727" font-size="17" font-weight="700" fill="#1c1917">验证五分类</text>
+<text x="700" y="755" font-size="15" fill="#44403c">结构/行为/集成/来源/判断各能确立什么、局限在哪；链接不证明支撑说法，截图漏掉坏交互。</text>
+<rect x="680" y="786" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="786" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="817" font-size="17" font-weight="700" fill="#1c1917">无实测数据</text>
+<text x="700" y="845" font-size="15" fill="#44403c">全文是架构经验总结，没有基准或案例数据；说服力来自失败模式的具体性，不是数字。</text>
+<rect x="500" y="900" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="927" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="946" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="946" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="977" font-size="17" font-weight="700" fill="#1c1917">和「少给规则」不矛盾</text>
+<text x="700" y="1005" font-size="15" fill="#44403c">契约管验收、harness 管边界，模型在结构内自由推理——规则越少越聪明，前提是验证和恢复在结构里兜底。</text>
+<rect x="680" y="1036" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1036" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1067" font-size="17" font-weight="700" fill="#1c1917">个人 agent 的最小版</text>
+<text x="700" y="1095" font-size="15" fill="#44403c">一份任务书、持久记录、有界重试、交付附证据——单人低频场景不需要编排引擎，先把对账和验收做实。</text>
+<rect x="680" y="1126" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1126" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1157" font-size="17" font-weight="700" fill="#1c1917">批准绑定产物</text>
+<text x="700" y="1185" font-size="15" fill="#44403c">验证后改动使裁决失效；这条同样适用于人审：你批准的是某个版本，不是某个意图。</text>
+<rect x="500" y="1240" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1267" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1286" width="880" height="72" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1286" width="6" height="72" rx="3" fill="#dc2626"/>
+<text x="700" y="1317" font-size="15" fill="#44403c">先建最小完整系统：契约、一个 agent、可复现环境、持久记录、有界循环、验证命令、带证据的交付。之后每个部件都为一个</text>
+<text x="700" y="1339" font-size="15" fill="#44403c">能指认的失败而加——成功时看得出为何可接受，失败时指得出什么没解决，恢复时不用重建工作。</text>
+</svg>

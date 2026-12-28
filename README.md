@@ -4,10 +4,11 @@
 
 **[Agent Harness 工具包](harness-toolkit.md)**：构建 agent harness 的最佳实践手册（入门路径·个人 Agent 最小装机清单 + 8 模块 40 条实践 + 16 条提示词精选，含做法/为什么/不适用/来源），网站版见 [harness.html](https://mastery001.github.io/article-collection/harness.html)。
 
-共 31 篇，按收录日期倒序：
+共 32 篇，按收录日期倒序：
 
 | 收录日期 | 文章 | 作者 | 一句话要点 |
 | --- | --- | --- | --- |
+| 2026-12-28 | [给活着的人的黄金时代](articles/2026-12-28-32.md) | Satya Nadella | 黄金时代不看后人惊叹，看当下的人过得好不好、对明天有没有话语权 |
 | 2026-12-27 | [持久型 Agent 的完整设计：36 个机制](articles/2026-12-27-31.md) | Le Don | 持久来自模型外的系统：状态外置、短运行、原子提交、幂等，限制先于能力 |
 | 2026-12-27 | [Harness、记忆、循环与图：可靠 AI Agent 的架构](articles/2026-12-27-30.md) | bubbdex | 可靠不是提示词调出来的：契约、harness、四分记忆、证据循环与依赖图 |
 | 2026-12-27 | [怎么把更大的活交给 Claude Code](articles/2026-12-27-29.md) | Addy Osmani | 先让它能自证，再抬高问题层级、只给结果不给步骤，评审按回滚成本分配 |

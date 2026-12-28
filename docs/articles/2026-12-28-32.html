@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给活着的人的黄金时代 · 文章收藏</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--muted:#666;--line:#e5e5e5;--accent:#2563eb;--card:#fafafa;--code:#f3f4f6}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--fg:#e8e8e8;--muted:#9aa0a6;--line:#2c2f36;--accent:#7aa7ff;--card:#1c1f24;--code:#23262d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;line-height:1.8}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 64px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-head{padding:32px 0 8px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.site-head h1{font-size:32px;margin:0 0 4px}
+.site-head p{color:var(--muted);margin:0 0 16px;font-size:15px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px;color:var(--fg)}
+.card:hover{text-decoration:none;border-color:var(--accent)}
+.card h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+.card .meta{color:var(--muted);font-size:14px;margin:0 0 8px}
+.card .takeaway{margin:0;font-size:15.5px;line-height:1.7}
+.tags{margin-top:10px}
+.tag{display:inline-block;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin:0 6px 4px 0}
+h1.title{font-size:28px;line-height:1.4;margin:16px 0 8px}
+.subtitle{color:var(--muted);font-style:italic;margin:0 0 16px}
+.meta{color:var(--muted);font-size:14.5px;line-height:1.9;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px}
+.meta .tag{margin-bottom:0}
+.takeaway-box{background:var(--card);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:14px 18px;margin:0 0 28px}
+h2.sec{font-size:22px;margin:40px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+article h2{font-size:22px;margin:36px 0 12px;line-height:1.45}
+article h3{font-size:19px;margin:28px 0 10px}
+article p{margin:0 0 18px}
+article img{max-width:100%;height:auto;border-radius:8px;display:block;margin:20px auto}
+article blockquote{margin:20px 0;padding:4px 18px;border-left:4px solid var(--line);color:var(--muted)}
+article code{background:var(--code);border-radius:4px;padding:1px 6px;font-size:15px;word-break:break-all}
+article pre{background:var(--code);border-radius:8px;padding:16px;overflow-x:auto;line-height:1.6}
+article pre code{background:none;padding:0;font-size:14px;word-break:normal}
+article table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;display:block;overflow-x:auto}
+article th,article td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+article ul,article ol{padding-left:26px;margin:0 0 18px}
+article li{margin-bottom:6px}
+.mindmap img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.mindmap figcaption{color:var(--muted);font-size:14px;text-align:center;margin-top:8px}
+figure.mindmap{margin:0}
+.pager{display:flex;gap:16px;margin-top:56px;border-top:1px solid var(--line);padding-top:24px}
+.pager a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;color:var(--fg);font-size:15px;line-height:1.6}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager .dir{color:var(--muted);font-size:13px;display:block}
+.pager .spacer{flex:1}
+.back{font-size:15px}
+.back-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:15px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.back-fab:hover{border-color:var(--accent);text-decoration:none}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.toolbar input[type=search]{flex:1 1 200px;padding:10px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.toolbar select{padding:10px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.card .cover{width:100%;height:180px;object-fit:cover;border-radius:8px;margin:0 0 12px;display:block}
+#noresult{display:none;color:var(--muted);text-align:center;padding:40px 0}
+.video-card{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;margin:20px 0;color:var(--muted)}
+.video-card a{display:block;margin-top:8px;font-size:16px}
+article video{width:100%;height:auto;border-radius:8px;display:block;margin:20px auto;background:#000}
+.video-wrap{position:relative;aspect-ratio:16/9;margin:20px 0;border-radius:8px;overflow:hidden;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-facade{position:absolute;inset:0;width:100%;height:100%;border:0;background:#111;color:#fff;font-size:17px;cursor:pointer}
+.video-facade:hover{background:#1c1c1c}
+article img,.mindmap img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;z-index:99;overflow:hidden;touch-action:none}
+#lightbox.open{display:block}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:88vh;transform:translate(-50%,-50%);user-select:none;-webkit-user-drag:none;cursor:grab}
+#lightbox img:active{cursor:grabbing}
+.lb-btn{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;min-width:44px;height:44px;padding:0 14px;font-size:18px;cursor:pointer;z-index:2}
+.lb-btn:hover{background:rgba(255,255,255,.28)}
+#lb-close{top:16px;right:16px}
+#lb-prev{left:12px;top:50%;transform:translateY(-50%)}
+#lb-next{right:12px;top:50%;transform:translateY(-50%)}
+#lb-bar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;z-index:2}
+#lb-bar .lb-btn{position:static}
+#lb-count{color:#fff;font-size:14px;min-width:64px;text-align:center}
+@media (max-width:600px){body{font-size:16.5px}.wrap{padding:16px 16px 48px}h1.title{font-size:24px}.pager{flex-direction:column}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article h2,article h3,h2.sec{scroll-margin-top:24px}
+/* 目录：窄屏为正文上方的可折叠块，宽屏为左侧固定栏（不挤压 720px 正文） */
+.toc{margin:0 0 28px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.toc-toggle{width:100%;text-align:left;padding:13px 16px;background:none;border:0;color:var(--fg);font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.toc-toggle::after{content:"▾";float:right;color:var(--muted)}
+.toc.open .toc-toggle::after{content:"▴"}
+.toc-panel{display:none;padding:2px 16px 14px}
+.toc.open .toc-panel{display:block}
+.toc-title{display:none}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li{margin:0}
+.toc a{display:block;padding:5px 10px;border-left:2px solid transparent;color:var(--muted);font-size:14.5px;line-height:1.55;border-radius:0 6px 6px 0}
+.toc a:hover{color:var(--accent);text-decoration:none}
+.toc li.lv3 a{padding-left:26px;font-size:14px}
+.toc a.active{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--bg)}
+@media (min-width:1240px){
+.toc{position:fixed;left:max(16px,calc(50% - 612px));top:88px;width:232px;max-height:calc(100vh - 128px);overflow-y:auto;margin:0;border:0;background:transparent;scrollbar-width:thin}
+.toc-toggle{display:none}
+.toc-panel{display:block;padding:0 4px 8px 0}
+.toc-title{display:block;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;padding-left:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">← 文章收藏</a>
+<h1 class="title">给活着的人的黄金时代</h1>
+<p class="subtitle">A Golden Age for the Living</p>
+<div class="meta">作者：Satya Nadella<br>原文日期：2026-12-27　收录日期：2026-12-28<br>原文链接：<a href="https://snscratchpad.com/posts/a-golden-age-for-the-living/" target="_blank" rel="noopener">https://snscratchpad.com/posts/a-golden-age-for-the-living/</a><br>译文来源：Muse 翻译（网上已有汇智网中文全译，本文为自行翻译以保持口语化）<div class="tags"><span class="tag">AI 战略</span><span class="tag">Agent 治理</span><span class="tag">历史</span></div></div>
+<div class="takeaway-box"><strong>一句话要点</strong>：AI 时代算不算黄金时代，不看后人惊不惊叹，看活在当下的人有没有过得更好、对明天有没有更多话语权。</div>
+<nav class="toc" aria-label="目录"><button type="button" class="toc-toggle" aria-expanded="false">目录</button><div class="toc-panel"><div class="toc-title">目录</div><ol><li class="lv2"><a href="#sec-1">思维导图</a></li><li class="lv2"><a href="#sec-2">总结</a></li><li class="lv2"><a href="#sec-3">中文全文</a></li></ol></div></nav>
+<h2 class="sec" id="sec-1">思维导图</h2><figure class="mindmap"><img src="../images/2026-12-28-32.svg" alt="给活着的人的黄金时代 思维导图"><figcaption>点击图片放大查看</figcaption></figure>
+<h2 class="sec" id="sec-2">总结</h2><article><p>Nadella 借 Ada Palmer《发明文艺复兴》反思 AI 时代：1506 年《大卫》《蒙娜丽莎》问世的那个十年，亲历者感受到的却是瘟疫和越来越血腥的战争——留下黄金珍宝的时代，未必是适合活着的时代。他承认自己对 AI 的看法每天都在变，scaling laws 像在发超能力，他却常怀疑这一切是否真让人们过得更好。由此给出五条文艺复兴教训：缩短发明到影响的时滞（AI 已继承云、PC、手机的分发，要重想的是工作方式）；按结果而非 benchmark 衡量进步；把权威留在人手里，把模型和 agent 当内部风险管（独立身份、最小权限、可读记录、紧急刹车）；建会学习的机构，不靠预言或恐慌治理；跨境合作管理风险。结尾落在 agency：黄金时代只对在其中有主动权的人才感觉是黄金时代。需注明：这是观点随笔，历史例子作者自述大量借自 Palmer 的书，文中无实测数据或新研究支撑。</p></article>
+<h2 class="sec" id="sec-3">中文全文</h2><article><p>我最近在读 Ada Palmer 的《发明文艺复兴：黄金时代的神话》（<em>Inventing the Renaissance: The Myth of a Golden Age</em>）。它让我一直在想：AI 这个时代，将来会被怎么记住？更重要的是，它现在正被怎么过。</p>
+<p>Palmer 讲了这么一件事：1506 年，一位朋友写信给马基雅维利，催他继续写他们刚刚熬过的那个十年的历史，好让后来的人知道，那十年到底有多糟。提醒一下，那正是米开朗基罗的《大卫》和达·芬奇的《蒙娜丽莎》诞生的十年！可瘟疫一波接一波回来，战争也打得越来越血腥。</p>
+<p>用 Palmer 的话说：「一个留下黄金珍宝的时代，不一定是一个适合活着的时代。」</p>
+<p>彼特拉克——十四世纪的诗人，文艺复兴运动就是他帮忙启动的——是这样写他自己那个时代的：</p>
+<p><em>「我的命运，是活在多变又令人困惑的风暴里。但对你们来说，也许——如果像我希望和祈愿的那样，你们会在很久以后才出生——会有一个更好的时代到来。这场遗忘的沉睡不会永远持续。等黑暗散去，我们的后代能重新回到从前那纯净的光辉里。」</em></p>
+<p>这个常被当作文艺复兴起点的人，觉得自己正活在黑暗里。</p>
+<p>Palmer 说，文艺复兴到底像不像黄金时代，很大程度上看你读的是谁的记述。我得承认，我自己对眼下这个 AI 时刻的记述，每天都在变。scaling laws 常常感觉像在把超能力交到我们手上，可我有时也会突然问自己：这一切，真的会让人们过得更好吗？</p>
+<p>历史学家将来也许会回头说，这是 AI 的黄金时代。但如果活在这个时代里的人，写出的信和写给马基雅维利的那封一个样，那造出《大卫》《蒙娜丽莎》的技术等价物，又有什么用？</p>
+<p>我们的雄心，不该只是造出让后代惊叹的东西，而应该是改善此刻活着的人的生活。</p>
+<p>文艺复兴里，有些教训能帮我们做今天的选择：</p>
+<ul>
+<li>
+<p><strong>缩短从发明到影响的时滞。</strong> 古腾堡在欧洲开创了用活字金属印刷。但 Palmer 说，印刷这门生意，几十年后才真正跑通——得等印刷商找到办法，把书送到散布在欧洲各地的读者手里，从威尼斯出发的商船，到法兰克福的书市。到了 AI，我们有机会把这个时滞压短。和古腾堡不同，我们继承了现成的分发渠道：云、PC、手机。我们要重新想的，是工作怎么做。AI 版的航线和书市，是让人会用 AI 的技能，加上能给人主动权的产品——让人能改工作产物、改工作流，重组公司和经济。这就是为什么我老回到那「两条前沿」：一条是构建智能的前沿，一条是用智能去构建的前沿。第二条推进得有多快，决定了第一条的好处能被多少人感受到。</p>
+</li>
+<li>
+<p><strong>按结果衡量进步，别按 benchmark。</strong> 彼特拉克和他的朋友们相信，塑造了西塞罗的那种古典教育，能培养出一代把公共利益放在第一位的统治者。Palmer 说，他们指望人「靠潜移默化变得有德」。所以欧洲大把投入手稿、图书馆和家庭教师——可这套教育培养出来的人里，有切萨雷·博吉亚：从小读西塞罗和柏拉图长大，照样成了文艺复兴时期最冷酷的人物之一。今天我们也有自己的「渗透论」：相信只要把巨资砸进更强的模型，社会就会变好。不会的！所以衡量进步，不能只对着模型的智能 benchmark，要对着人和地球真正面对的难题。</p>
+</li>
+<li>
+<p><strong>权威留在人手里。</strong> 文艺复兴的城邦会雇 <em>condottieri</em>，就是按合同卖武艺的雇佣兵队长。马基雅维利警告过，这类武力很危险，因为忠诚从来没保证。弗朗切斯科·斯福尔扎受雇去保卫米兰，最后却统治了米兰。我们部署 AI 时，应该把模型和 agent 当作内部风险来对待，因为任何一个有足够能力、又能接触重要系统的行动者，都可能犯错，也可能被攻陷。我们要把智能的供给和对它的权威分开：控制放在模型之外，每个 agent 有自己的身份，权限只给任务需要的，留一份人能读懂的行动记录，还有一个任何有授权的人都能拉的紧急刹车。智能替我们做了什么，这个责任，我们不能外包。</p>
+</li>
+<li>
+<p><strong>建会学习的机构。</strong> 印刷是那个时代的通用技术，也带来了它自己的焦虑，很多焦虑是有道理的。一种回应是限制知识，比如教会搞的《禁书目录》。弗朗西斯·培根则相反，他鼓励人去检验想法、分享发现，让别人能在上面接着建。Palmer 说，培根的想法启发了 1660 年伦敦皇家学会的创立——一个科学学院，成员做实验、辩论结果、分享发现。几年后，学会选了一句我特别喜欢的格言：<em>Nullius in verba</em>，「不轻信任何人的话」。治理不能靠预言，也不能靠恐慌。我们需要培根那种系统地探究和学习的精神。我们这个月早些时候提出的五个步骤，背后就是这个，包括一个提议：把 AI 事件里的教训，用到我们评估和防护未来系统的方式上。我们不可能第一次就全做对。我们需要的机构，是学习能力能跟着技术能力一起长大的那种。</p>
+</li>
+<li>
+<p><strong>跨境合作。</strong> 1479 年，洛伦佐·德·美第奇跑去那不勒斯，和一直对佛罗伦萨开战的国王谈判。国王的儿媳伊波利塔·玛丽亚·斯福尔扎（也是弗朗切斯科的女儿）帮着促成了谈判。Palmer 把意大利各邦之间那段脆弱和平的功劳记给了她。外交的价值，常常要用「什么事没有发生」来衡量。就算各国在竞相抢 AI 的好处，我们也得一直保持对话，赶在危机逼我们之前，先谈好怎么管跨境风险——就像我们处理航空和事故数据那样。</p>
+</li>
+</ul>
+<p>大约在 1490 年，也就是他去那不勒斯差不多十年之后，美第奇写了一首狂欢节歌，到今天还有人引用：</p>
+<p><em>青春多么可爱，</em></p>
+<p><em>飞逝得多么快。</em></p>
+<p><em>谁想要幸福，</em></p>
+<p><em>现在就幸福吧。</em></p>
+<p><em>明天的事，没有确定。</em></p>
+<p>美第奇对不确定的明天的回答，是抓住今天。我们的回答，应该是让人们对自己的明天有更多话语权。黄金时代，只对那些在里面有主动权的人来说，才感觉是黄金时代。</p>
+<ul>
+<li>这篇文章里的历史例子，我大量借用了 Palmer 的书。她和 Dwarkesh Patel 的对话很值得一听，书本身也能找到。</li>
+</ul></article>
+<nav class="pager"><span class="spacer"></span><a href="2026-12-27-31.html"><span class="dir">下一篇 →</span>持久型 Agent 的完整设计：36 个机制</a></nav>
+<a class="back-fab" href="../index.html">← 返回列表</a>
+<footer>文章收藏 · 思维导图 / 总结 / 中文全文</footer>
+</div>
+<script>
+(function(){
+  var imgs=[].slice.call(document.querySelectorAll('article img,.mindmap img'));
+  if(!imgs.length)return;
+  var box=document.createElement('div');box.id='lightbox';
+  box.innerHTML='<button class="lb-btn" id="lb-close" aria-label="关闭">✕</button>'
+    +'<button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>'
+    +'<img alt="">'
+    +'<button class="lb-btn" id="lb-next" aria-label="下一张">›</button>'
+    +'<div id="lb-bar"><button class="lb-btn" id="lb-out" aria-label="缩小">−</button>'
+    +'<span id="lb-count"></span>'
+    +'<button class="lb-btn" id="lb-in" aria-label="放大">+</button>'
+    +'<button class="lb-btn" id="lb-reset">还原</button></div>';
+  document.body.appendChild(box);
+  var pic=box.querySelector('img'),count=box.querySelector('#lb-count');
+  var idx=0,scale=1,tx=0,ty=0;
+  function apply(){pic.style.transform='translate(calc(-50% + '+tx+'px),calc(-50% + '+ty+'px)) scale('+scale+')';}
+  function reset(){scale=1;tx=0;ty=0;apply();}
+  function show(i){
+    idx=(i+imgs.length)%imgs.length;
+    pic.src=imgs[idx].currentSrc||imgs[idx].src;
+    pic.alt=imgs[idx].alt||'';
+    count.textContent=(idx+1)+' / '+imgs.length;
+    reset();
+  }
+  function open(i){show(i);box.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){box.classList.remove('open');document.body.style.overflow='';pic.removeAttribute('src');}
+  imgs.forEach(function(im,i){im.addEventListener('click',function(){open(i);});});
+  box.querySelector('#lb-close').addEventListener('click',close);
+  box.querySelector('#lb-prev').addEventListener('click',function(){show(idx-1);});
+  box.querySelector('#lb-next').addEventListener('click',function(){show(idx+1);});
+  function zoom(f){scale=Math.min(6,Math.max(0.5,scale*f));if(scale<=1){tx=0;ty=0;}apply();}
+  box.querySelector('#lb-in').addEventListener('click',function(){zoom(1.3);});
+  box.querySelector('#lb-out').addEventListener('click',function(){zoom(1/1.3);});
+  box.querySelector('#lb-reset').addEventListener('click',reset);
+  box.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.12:1/1.12);},{passive:false});
+  pic.addEventListener('dblclick',function(){scale>1?reset():(scale=2.2,apply());});
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='+'||e.key==='=')zoom(1.3);
+    else if(e.key==='-')zoom(1/1.3);
+  });
+  // 拖动平移 + 双指缩放（Pointer Events，鼠标/触摸通用）
+  var pointers={},lastDist=0,lastX=0,lastY=0;
+  pic.addEventListener('pointerdown',function(e){
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    lastX=e.clientX;lastY=e.clientY;
+    pic.setPointerCapture(e.pointerId);
+  });
+  pic.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId])return;
+    pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var pts=Object.values(pointers);
+    if(pts.length===2){
+      var d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);
+      if(lastDist)zoom(d/lastDist);
+      lastDist=d;
+    }else if(pts.length===1&&scale>1){
+      tx+=e.clientX-lastX;ty+=e.clientY-lastY;apply();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  function endPointer(e){delete pointers[e.pointerId];if(Object.keys(pointers).length<2)lastDist=0;}
+  pic.addEventListener('pointerup',endPointer);
+  pic.addEventListener('pointercancel',endPointer);
+})();
+</script><script>
+(function(){
+  var toc=document.querySelector('.toc');
+  if(!toc)return;
+  var btn=toc.querySelector('.toc-toggle');
+  if(btn)btn.addEventListener('click',function(){
+    var open=toc.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var links={};
+  toc.querySelectorAll('a[href^="#"]').forEach(function(a){
+    links[a.getAttribute('href').slice(1)]=a;
+    a.addEventListener('click',function(){
+      if(window.innerWidth<1240){toc.classList.remove('open');
+        if(btn)btn.setAttribute('aria-expanded','false');}
+    });
+  });
+  var heads=[].slice.call(document.querySelectorAll('h2[id],h3[id]'))
+    .filter(function(h){return links[h.id];});
+  if(!heads.length||!('IntersectionObserver' in window))return;
+  var current=null;
+  function setActive(id){
+    if(id===current)return;current=id;
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active',k===id);
+    });
+    var a=links[id];
+    if(a&&window.innerWidth>=1240)
+      a.scrollIntoView({block:'nearest'});
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting)setActive(e.target.id);
+    });
+  },{rootMargin:'-72px 0px -68% 0px',threshold:0});
+  heads.forEach(function(h){io.observe(h);});
+})();
+</script>
+</body>
+</html>

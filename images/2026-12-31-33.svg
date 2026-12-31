@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1646" viewBox="0 0 1600 1646" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<rect width="1600" height="1646" fill="#fafaf9"/>
+<path d="M 360 823 C 430 823, 440 60, 500 60" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<path d="M 500 60 C 590 60, 590 125, 680 125" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 215, 680 215" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 305, 680 305" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 395, 680 395" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 485, 680 485" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 60 C 590 60, 590 575, 680 575" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 823 C 430 823, 440 670, 500 670" fill="none" stroke="#059669" stroke-width="2.5"/>
+<path d="M 500 670 C 590 670, 590 735, 680 735" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 670 C 590 670, 590 825, 680 825" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 670 C 590 670, 590 915, 680 915" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 670 C 590 670, 590 1005, 680 1005" fill="none" stroke="#059669" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 823 C 430 823, 440 1100, 500 1100" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path d="M 500 1100 C 590 1100, 590 1165, 680 1165" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1100 C 590 1100, 590 1255, 680 1255" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1100 C 590 1100, 590 1345, 680 1345" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 500 1100 C 590 1100, 590 1435, 680 1435" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+<path d="M 360 823 C 430 823, 440 1530, 500 1530" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 500 1530 C 590 1530, 590 1581, 680 1581" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.55"/>
+<rect x="40" y="766" width="320" height="114" rx="16" fill="#1c1917"/>
+<text x="200" y="802" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">2027 年的软件工程</text>
+<text x="200" y="834" font-size="16" fill="#d6d3d1" text-anchor="middle">代码奔向免费、注意力成瓶颈：人管意图</text>
+<text x="200" y="858" font-size="16" fill="#d6d3d1" text-anchor="middle">护栏经济账，工厂自己生产</text>
+<rect x="500" y="40" width="150" height="40" rx="20" fill="#2563eb"/>
+<text x="575" y="67" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">核心观点</text>
+<rect x="680" y="86" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="86" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="117" font-size="17" font-weight="700" fill="#1c1917">地基翻转</text>
+<text x="700" y="145" font-size="15" fill="#44403c">旧流程是代码稀缺时代的疤痕，2017 流水线必然卡死</text>
+<rect x="680" y="176" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="176" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="207" font-size="17" font-weight="700" fill="#1c1917">PR 已死，直合主干</text>
+<text x="700" y="235" font-size="15" fill="#44403c">逐行评审塌成 LGTM 表演，靠开关/金丝雀/回滚兜底</text>
+<rect x="680" y="266" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="266" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="297" font-size="17" font-weight="700" fill="#1c1917">结果工程</text>
+<text x="700" y="325" font-size="15" fill="#44403c">只写可测试结果、硬上限、取舍规则、漂移检测</text>
+<rect x="680" y="356" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="356" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="387" font-size="17" font-weight="700" fill="#1c1917">验证是仅剩护城河</text>
+<text x="700" y="415" font-size="15" fill="#44403c">写代码的 agent 不能给自己打分，对抗多模型+harness</text>
+<rect x="680" y="446" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="446" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="477" font-size="17" font-weight="700" fill="#1c1917">云端工厂取代本地 IDE</text>
+<text x="700" y="505" font-size="15" fill="#44403c">人分诊派单，agent 各有身份、审计与机构记忆</text>
+<rect x="680" y="536" width="880" height="78" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="680" y="536" width="6" height="78" rx="3" fill="#2563eb"/>
+<text x="700" y="567" font-size="17" font-weight="700" fill="#1c1917">推理预算取代人头</text>
+<text x="700" y="595" font-size="15" fill="#44403c">扩展杠杆从招人变成 token 到结果的经济学</text>
+<rect x="500" y="650" width="150" height="40" rx="20" fill="#059669"/>
+<text x="575" y="677" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">论证与证据</text>
+<rect x="680" y="696" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="696" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="727" font-size="17" font-weight="700" fill="#1c1917">无数据无引用</text>
+<text x="700" y="755" font-size="15" fill="#44403c">宣言式预测，数字全是修辞假设（10–100 倍、2400 行 diff）</text>
+<rect x="680" y="786" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="786" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="817" font-size="17" font-weight="700" fill="#1c1917">五人月烧 4 万美元胜五十人</text>
+<text x="700" y="845" font-size="15" fill="#44403c">作者设想的场景，非实测案例</text>
+<rect x="680" y="876" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="876" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="907" font-size="17" font-weight="700" fill="#1c1917">Grok Bot/Dots/Devin/Duet</text>
+<text x="700" y="935" font-size="15" fill="#44403c">作者举的控制平面早期形态例子，未给证据</text>
+<rect x="680" y="966" width="880" height="78" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<rect x="680" y="966" width="6" height="78" rx="3" fill="#059669"/>
+<text x="700" y="997" font-size="17" font-weight="700" fill="#1c1917">「别问我怎么知道」</text>
+<text x="700" y="1025" font-size="15" fill="#44403c">论据多是作者个人经验，读者无法核验</text>
+<rect x="500" y="1080" width="150" height="40" rx="20" fill="#d97706"/>
+<text x="575" y="1107" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">延伸思考</text>
+<rect x="680" y="1126" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1126" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1157" font-size="17" font-weight="700" fill="#1c1917">绝对化恰好可证伪</text>
+<text x="700" y="1185" font-size="15" fill="#44403c">「已死/唯一/取代」说满了，一年后逐条对答案</text>
+<rect x="680" y="1216" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1216" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1247" font-size="17" font-weight="700" fill="#1c1917">和收藏里多篇同向</text>
+<text x="700" y="1275" font-size="15" fill="#44403c">验证在执行者之外、批准绑定产物，与 harness 三篇一致</text>
+<rect x="680" y="1306" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1306" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1337" font-size="17" font-weight="700" fill="#1c1917">直合主干的前提很贵</text>
+<text x="700" y="1365" font-size="15" fill="#44403c">没有金丝雀/回滚/开关体系时照抄，等于裸奔上线</text>
+<rect x="680" y="1396" width="880" height="78" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+<rect x="680" y="1396" width="6" height="78" rx="3" fill="#d97706"/>
+<text x="700" y="1427" font-size="17" font-weight="700" fill="#1c1917">注意力瓶颈是真问题</text>
+<text x="700" y="1455" font-size="15" fill="#44403c">就算预测打折，「审不过来」已经是当下现实</text>
+<rect x="500" y="1510" width="150" height="40" rx="20" fill="#dc2626"/>
+<text x="575" y="1537" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">带走什么</text>
+<rect x="680" y="1556" width="880" height="50" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="680" y="1556" width="6" height="50" rx="3" fill="#dc2626"/>
+<text x="700" y="1587" font-size="15" fill="#44403c">当生成免费、注意力最贵，人的工作从生产和检查挪到定目标、设边界、建验证——其余全部让开。</text>
+</svg>
